@@ -1,9 +1,8 @@
-import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState, useRef } from "react";
 import { FaBell } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { UserContext } from "../../context/userContext";
-import avatar from "../assets/avatar.png"; // Default avatar image
+import avatar from "../assets/avatar.png";
 import askpermission from "../assets/DashbordIcons/askpermission.png";
 import contact from "../assets/DashbordIcons/contactus.png";
 import goin from "../assets/DashbordIcons/go-in.png";
@@ -12,94 +11,100 @@ import logbook from "../assets/DashbordIcons/logbook.png";
 import permissions from "../assets/DashbordIcons/permissions.png";
 import settings from "../assets/DashbordIcons/settings.png";
 import DashboardTab from "../components/DashboardTab";
+import axios from "axios";
 
 const Home = () => {
-  const { user, setUser } = useContext(UserContext); // Assuming setUser is available
+  const { user } = useContext(UserContext);
   const navigate = useNavigate();
+  
+  // Room and time tracking states
   const [logs, setLogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [notificationCount, setnotificationCount] = useState([]);
-  const [error, setError] = useState(null); // For error state
-  const [hasFetched, setHasFetched] = useState(false); // Prevent refetch on re-render
-  const [filteredLogsCount, setFilteredLogsCount] = useState(0); // Count for filtered logs
+  const logsRef = useRef([]);
+  const [roomLoading, setRoomLoading] = useState(true);
+  
+  // Notification states
+  const [notificationCount, setNotificationCount] = useState(0);
+  const [permissionCount, setPermissionCount] = useState({ approved: 0, rejected: 0 });
+  const [notificationLoading, setNotificationLoading] = useState(true);
+  const [isDataFetched, setIsDataFetched] = useState(false);
+  
+  // Separate error states
+  const [roomError, setRoomError] = useState(null);
+  const [notificationError, setNotificationError] = useState(null);
 
+  // Fetch notifications and permissions
   useEffect(() => {
-    if (user) {
-      console.log("User context value:", user); // Log the user object from context
-    }
-
-    if (!user || !user._id) {
-      setLoading(false);
-      return;
-    }
-
-    const fetchnotificationCount = async () => {
-      if (hasFetched) return; // Prevent duplicate fetches
-      setLoading(true);
+    const fetchNotifications = async () => {
+      if (!user?._id) {
+        setNotificationLoading(false);
+        return;
+      }
 
       try {
-        console.log("Fetching notificationCount for userId:", user._id); // Log user._id when fetching logs
-        const response = await axios.get(`/api/contactus/user/${user._id}`);
-        const logData = response.data;
+        setNotificationLoading(true);
+        const token = localStorage.getItem("token");
 
-        // Log the user-related objId from ContactUs data for comparison
-        logData.forEach((log) => {
-          console.log(`ContactUs log objId (user reference): ${log.user.objId}, Reply: ${log.reply}`);
+        // Fetch permissions
+        const permissionResponse = await axios.get("/api/permission/my-requests", {
+          headers: { Authorization: `Bearer ${token}` },
+          withCredentials: true,
         });
 
-        // Filter notificationCount to show only those where user._id matches the log user.objId and reply is not null and that userStatus == unread 
-        const filterednotificationCount = logData.filter(
-          (log) => log.user.objId.toString() === user._id && log.reply !== null && log.userstatus === "unread"
-        );
-        console.log("Filtered notificationCount based on matching objId and non-null reply:", filterednotificationCount);
+        if (permissionResponse.status === 200) {
+          const approvedCount = permissionResponse.data.filter(p => p.status === "Approved").length;
+          const rejectedCount = permissionResponse.data.filter(p => p.status === "Rejected").length;
+          setPermissionCount({ approved: approvedCount, rejected: rejectedCount });
+        }
 
-        setnotificationCount(filterednotificationCount.reverse());
-        setFilteredLogsCount(filterednotificationCount.length); // Set the count of filtered logs
-        setError(null);
-        setHasFetched(true);
-      } catch (error) {
-        console.error("Error fetching notificationCount:", error);
+        // Fetch notifications
+        const logResponse = await axios.get(`/api/contactus/user/${user._id}`);
+        const logData = logResponse.data;
+        const filteredNotificationCount = logData.filter(
+          (log) => log.user.objId.toString() === user._id && 
+                   log.reply !== null && 
+                   log.userstatus === "unread"
+        );
+        setNotificationCount(filteredNotificationCount.length);
+        setIsDataFetched(true);
+      } catch (err) {
+        setNotificationError("Failed to fetch notifications");
+        console.error("Notification fetch error:", err);
       } finally {
-        setLoading(false);
+        setNotificationLoading(false);
       }
     };
 
-    fetchnotificationCount();
-  }, [user, hasFetched]);
+    fetchNotifications();
+  }, [user?._id]);
 
-  // Get current date and day in a formatted string
-  const getCurrentDateAndDay = () => {
-    const date = new Date();
-    const options = { weekday: "long", day: "numeric", month: "long" };
-    return date.toLocaleDateString("en-US", options);
-  };
-  
+  // Fetch room logs separately
   useEffect(() => {
-    console.log("User context value:", user); // Debug: log the user object to verify
-
-    if (!user || !user.userId) {
-      console.warn("User or userId is not available."); // Debug: warn if userId is missing
-      setLoading(false);
+    if (!user?.userId) {
+      setRoomLoading(false);
       return;
     }
 
-    const fetchLogs = async () => {
+    const fetchRoomLogs = async () => {
       try {
-        console.log("Fetching logs for userId:", user.userId); // Debug: log userId being fetched
         const response = await axios.get(`/api/history/get-history?userId=${user.userId}`);
         const logData = response.data;
+        logsRef.current = logData;
         setLogs(logData);
       } catch (error) {
-        console.error("Error fetching logs:", error); // Debug: log error details
+        setRoomError("Failed to fetch room history");
+        console.error("Room logs fetch error:", error);
       } finally {
-        setLoading(false);
+        setRoomLoading(false);
       }
     };
 
-    fetchLogs();
-  }, [user]);
+    if (logsRef.current.length === 0) {
+      fetchRoomLogs();
+    } else {
+      setLogs(logsRef.current);
+    }
+  }, [user?.userId]);
 
-  // Find the latest log based on entryTime
   const latestLog = logs.reduce((latest, log) => {
     if (!latest || new Date(log.entryTime) > new Date(latest.entryTime)) {
       return log;
@@ -109,7 +114,6 @@ const Home = () => {
 
   return (
     <div>
- 
       <div>
         {/* Header */}
         <div className="flex justify-between items-center mb-4">
@@ -123,31 +127,27 @@ const Home = () => {
           </div>
           <div className="flex items-center space-x-4">
             <div className="relative">
-              <button
-                onClick={() => navigate("/notification")}
+              <button 
+                onClick={() => navigate("/notification")} 
                 className="text-yellow-400 text-3xl mt-1"
               >
                 <FaBell />
-                {filteredLogsCount > 0 && (
+                { (
                   <span className="absolute top-0 right-0 text-xs text-white bg-red-500 rounded-full w-4 h-4 flex items-center justify-center">
-                    {filteredLogsCount}
+                    {notificationCount + permissionCount.approved + permissionCount.rejected}
                   </span>
                 )}
               </button>
             </div>
             <img
-              src={user?.profilePicture || avatar} // Fallback to default avatar
+              src={user?.profilePicture || avatar}
               alt="User Avatar"
               className="w-12 h-12 rounded-full object-cover cursor-pointer"
               onClick={() => navigate("/profile")}
-              onError={(e) => {
-                e.target.onerror = null; // Prevent infinite loop
-                e.target.src = avatar; // Set fallback avatar
-              }}
+              onError={(e) => (e.target.src = avatar)}
             />
           </div>
         </div>
-
         {/* Show message if face registration is not complete (user.faceCount = 0) */}
         {user?.faceCount === 0 && (
           <div className="bg-red-200 text-red-700 p-4 mb-6 rounded-lg">
@@ -160,19 +160,26 @@ const Home = () => {
             </button>
           </div>
         )}
-
-        {/* Latest Log Section */}
-        {loading ? (
+        {/* Room Information */}
+        {roomLoading ? (
           <p className="text-center text-gray-500"></p>
+        ) : roomError ? (
+          <p className="text-center text-red-500">{roomError}</p>
         ) : latestLog ? (
           <div>
             <p className="text-gray-600 dark:text-slate-300 mb-2">Dashboard</p>
             <div className="bg-slate-700 dark:bg-slate-900 text-white rounded-lg p-4 mb-6">
               <div className="flex justify-between items-center">
-                <span className="text-sm">{getCurrentDateAndDay()}</span>
+                <span className="text-sm">
+                  {new Date().toLocaleDateString("en-US", { 
+                    weekday: "long", 
+                    day: "numeric", 
+                    month: "long" 
+                  })}
+                </span>
                 <i className="fas fa-calendar-alt"></i>
               </div>
-              <p className="mt-2">Room:&nbsp;&nbsp; {latestLog.roomName || "Unknown Room"}</p>
+              <p className="mt-2">Room: {latestLog.roomName || "Unknown Room"}</p>
               <p>
                 Last In Time:&nbsp;
                 {latestLog.entryTime
@@ -197,50 +204,15 @@ const Home = () => {
           <p className="text-center text-gray-500"></p>
         )}
 
-        {/* Reusable Dashboard Tabs */}
+        {/* Dashboard Tabs */}
         <div className="space-y-4">
-          <DashboardTab
-            title="Go In"
-            description="Scan the QR and Face"
-            href="/entrancepage"
-            image={goin}
-          />
-          <DashboardTab
-            title="Leave"
-            description="Mark the Leave"
-            href="/markleave"
-            image={leave}
-          />
-          <DashboardTab
-            title="Ask Permission"
-            description="Ask permission for Access room"
-            href="/askpermission"
-            image={askpermission}
-          />
-          <DashboardTab
-            title="My Permissions"
-            description="Permissions I submitted"
-            href="/mypermissions"
-            image={permissions}
-          />
-          <DashboardTab
-            title="Log Book"
-            description="Accessed doors logs"
-            href="/mylogbook"
-            image={logbook}
-          />
-          <DashboardTab
-            title="Settings"
-            description="Account and App settings"
-            href="/settings"
-            image={settings}
-          />
-          <DashboardTab
-            title="Contact Us"
-            description="Contact us for Emergency"
-            href="/contactus"
-            image={contact}
-          />
+          <DashboardTab title="Go In" description="Scan the QR and Face" href="/entrancepage" image={goin} />
+          <DashboardTab title="Leave" description="Mark the Leave" href="/markleave" image={leave} />
+          <DashboardTab title="Ask Permission" description="Ask permission for Access room" href="/askpermission" image={askpermission} />
+          <DashboardTab title="My Permissions" description="Permissions I submitted" href="/mypermissions" image={permissions} />
+          <DashboardTab title="Log Book" description="Accessed doors logs" href="/mylogbook" image={logbook} />
+          <DashboardTab title="Settings" description="Account and App settings" href="/settings" image={settings} />
+          <DashboardTab title="Contact Us" description="Contact us for Emergency" href="/contactus" image={contact} />
         </div>
       </div>
     </div>
