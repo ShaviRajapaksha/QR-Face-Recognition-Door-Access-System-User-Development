@@ -30,7 +30,7 @@ Ensure you have the following installed:
 
 ### Clone the Repository
 ```sh
-git clone https://github.com/yourusername/SecurepassAI-User-Development.git
+git clone https://github.com/IT20272654/QR-Face-Recognition-Door-Access-System-User-Development.git
 cd SecurepassAI-User-Development
 ```
 
