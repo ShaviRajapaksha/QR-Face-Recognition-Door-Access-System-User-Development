@@ -15,7 +15,7 @@ const loginUser = async (req, res) => {
     }
 
     // Check if the company is inactive
-    if (user.company.status === 'inactive') {
+    if (user.company.status !== 'active') {
       return res.status(401).json({ error: 'Your company is inactive or blocked. Please contact support.' });
     }
 
