@@ -9,9 +9,14 @@ const loginUser = async (req, res) => {
     const { email, password } = req.body;
 
     // Check if user exists
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email }).populate('company');
     if (!user) {
-      return res.status(401).json({ error: 'Invalid email or password' });
+      return res.status(401).json({ error: 'User Does not exist' });
+    }
+
+    // Check if the company is inactive
+    if (user.company.status === 'inactive') {
+      return res.status(401).json({ error: 'Your company is inactive or blocked. Please contact support.' });
     }
 
     // Compare the password

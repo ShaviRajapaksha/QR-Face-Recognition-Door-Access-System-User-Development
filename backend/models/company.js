@@ -6,6 +6,13 @@ const companySchema = new Schema({
   address: { type: String, required: true },
   locations: [{ type: String }],
   admins: [{ type: Schema.Types.ObjectId, ref: 'AdminUser' }],
+  status: { 
+    type: String, 
+    enum: ['active', 'inactive'], 
+    default: 'inactive',  // Default value is 'active', you can change this as needed
+    required: true 
+  },
+
 }, { timestamps: true });
 
 const Company = mongoose.model('Company', companySchema);
