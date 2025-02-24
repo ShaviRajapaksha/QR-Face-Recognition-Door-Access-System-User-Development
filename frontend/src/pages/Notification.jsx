@@ -45,13 +45,13 @@ export default function Notification() {
 
             setNotifications(logData);
           } catch (err) {
-            console.error("Error fetching notifications:", err);
+            //console.error("Error fetching notifications:", err);
             // Notifications fetch failed, but we don't set an error state
             // because permissions should still be displayed
           }
         }
       } catch (err) {
-        console.error("Error fetching permissions:", err);
+        //console.error("Error fetching permissions:", err);
         setError("Failed to fetch permissions. Please try again later.");
       } finally {
         setLoading(false);
@@ -117,8 +117,10 @@ export default function Notification() {
                 <div className="bg-gray-50 dark:bg-slate-800 p-4 rounded-md">
                   {item.type === "permission" ? (
                     <p className="text-sm text-gray-600 dark:text-gray-400">
-                      <span className="font-medium">Your permission is </span>{item.status}.
-                    </p>
+                    <span className="font-medium">
+                      Your request for {item.roomName} access is  
+                    </span> 
+                    <span className="font-semibold"> {item.status}.</span>                  </p>
                   ) : (
                     <p className="text-sm text-gray-600 dark:text-gray-400 pb-6">
                       <span className="font-medium">Message:</span> {item.message}

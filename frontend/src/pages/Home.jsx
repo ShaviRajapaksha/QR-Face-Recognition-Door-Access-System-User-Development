@@ -68,7 +68,6 @@ const Home = () => {
         setIsDataFetched(true);
       } catch (err) {
         setNotificationError("Failed to fetch notifications");
-        console.error("Notification fetch error:", err);
       } finally {
         setNotificationLoading(false);
       }
@@ -92,7 +91,6 @@ const Home = () => {
         setLogs(logData);
       } catch (error) {
         setRoomError("Failed to fetch room history");
-        console.error("Room logs fetch error:", error);
       } finally {
         setRoomLoading(false);
       }
