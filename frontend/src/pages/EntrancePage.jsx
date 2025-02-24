@@ -1,5 +1,4 @@
 import axios from "axios";
-import mqtt from "mqtt";
 import React, { useContext, useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { FaQrcode } from "react-icons/fa";
@@ -26,8 +25,6 @@ const EntrancePage = () => {
   const [hasAccess, setHasAccess] = useState(false);
   const [showFaceScan, setShowFaceScan] = useState(false);
   const [faceVerified, setFaceVerified] = useState(false);
-  const [client, setClient] = useState(null);
-  const [isConnected, setIsConnected] = useState(false);
   const [scanEnabled, setScanEnabled] = useState(false);
 
   const navigate = useNavigate();
@@ -43,31 +40,6 @@ const EntrancePage = () => {
       setHasAccess(false);
       setShowFaceScan(false);
       setFaceVerified(false);
-    };
-  }, []);
-
-  useEffect(() => {
-    // Set up MQTT connection
-    const mqttClient = mqtt.connect(import.meta.env.VITE_MQTT_URL, {
-      clientId: `mqttjs_${Math.random().toString(16).slice(2, 10)}`,
-    });
-
-    mqttClient.on("connect", () => {
-      console.log("Connected to MQTT broker");
-      setIsConnected(true);
-    });
-
-    mqttClient.on("error", (err) => {
-      console.error("Connection error: ", err);
-    });
-
-    setClient(mqttClient);
-
-    // Cleanup on component unmount
-    return () => {
-      if (mqttClient) {
-        mqttClient.end();
-      }
     };
   }, []);
 
@@ -88,6 +60,7 @@ const EntrancePage = () => {
 
       setScanEnabled(isValidAccess);
     }
+    
   }, [user]);
 
   const handleScanSuccess = async (code) => {
@@ -124,43 +97,84 @@ const EntrancePage = () => {
       return;
     }
   
-    if (isConnected) {
-      const topic = "door/access"; // Static topic remains
-      const message = JSON.stringify({ action: doorCode }); // Send doorCode as action
-      client.publish(topic, message, { qos: 0 }, (error) => {
-        if (error) {
-          console.error("Publish error: ", error);
-        } else {
-          console.log("Message published:", message);
-          navigate("/");
-        }
-      });
-    } else {
-      console.log("MQTT client is not connected");
+    const deviceCode = String(doorCode); // Ensure doorCode is a string
+  
+    try {
+      // Step 1: Unlock the door
+      const unlockPayload = {
+        status: "2", // Unlocking
+        DeviceCode: deviceCode,
+      };
+  
+      const unlockResponse = await axios.patch(
+        "/entrance/apislt/api/user/btnclick",
+        unlockPayload,
+        { withCredentials: true }
+      );
+  
+      if (unlockResponse.status === 200) {
+        console.log("Door unlocked successfully, user can enter now.");
+        toast.success("You can enter now!");
+        navigate("/");
+  
+        // Step 1.1: Automatically lock the door after 10 seconds
+        setTimeout(async () => {
+          try {
+            const lockPayload = {
+              status: "0", // Locking the door
+              DeviceCode: deviceCode,
+            };
+  
+            const lockResponse = await axios.patch(
+              "/entrance/apislt/api/user/btnclick",
+              lockPayload,
+              { withCredentials: true }
+            );
+  
+            if (lockResponse.status === 200) {
+              console.log("Door locked automatically after 10 seconds.");
+              // toast.info("The door has been locked.");
+            } else {
+              console.error("Failed to lock the door automatically.");
+              // toast.error("Failed to lock the door automatically.");
+            }
+          } catch (error) {
+            console.error("Error locking the door automatically:", error);
+            // toast.error("An error occurred while locking the door.");
+          }
+        }, 10000); // 10-second delay
+      } else {
+        toast.error("Failed to unlock the door.");
+        return;
+      }
+    } catch (error) {
+      console.error("Error unlocking door:", error);
+      toast.error("An error occurred while unlocking the door.");
     }
   
+    // Step 2: Save unlock history
     const createdAt = new Date().toISOString();
   
     try {
-      const response = await axios.post("/api/history/add-history", {
-        doorCode,
+      const historyPayload = {
+        doorCode: deviceCode, // Ensure doorCode is a string
         createdAt,
         location,
         roomName,
-        userId: user.userId,
-      });
+        userId: String(user?.userId), // Ensure userId is a string
+      };
   
-      if (response.status === 201) {
-        toast.success("You can enter now!");
-        navigate("/");
-      } else {
-        toast.error("Failed to unlock door or save history.");
+      const historyResponse = await axios.post("/api/history/add-history", historyPayload);
+  
+      if (historyResponse.status !== 201) {
+        toast.error("Failed to save unlock history.");
       }
     } catch (error) {
       console.error("Error saving to history:", error);
-      toast.error("An error occurred while unlocking the door.");
+      toast.error("An error occurred while saving history.");
     }
   };
+  
   
   const startScanning = () => {
     setDoorCode("");
@@ -284,9 +298,9 @@ const EntrancePage = () => {
             <div className="flex justify-center">
               <button
                 onClick={handleUnlockDoor}
-                disabled={!faceVerified || !isConnected}
+                disabled={!faceVerified}
                 className={`${
-                  faceVerified ? "bg-green-500 hover:bg-green-600 hover:animate-pulse py-4 mt-4 text-lg transition duration-200  ease-in-out hover:scale-110 border-2 border-green-400 shadow-[0_4px_15px_rgba(0,0,0,0.2)]" : "bg-gray-300 dark:bg-slate-600 cursor-not-allowed mt-3 py-2"
+                  faceVerified ? "bg-green-500 hover:bg-green-600 hover:animate-pulse py-4 mt-4 text-lg transition duration-200 ease-in-out hover:scale-110 border-2 border-green-400 shadow-[0_4px_15px_rgba(0,0,0,0.2)]" : "bg-gray-300 dark:bg-slate-600 cursor-not-allowed mt-3 py-2"
                 } text-white font-sans py-3 rounded-full mb-2 w-40`}
               >
                 Unlock Door
