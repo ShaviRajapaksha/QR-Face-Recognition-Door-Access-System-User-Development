@@ -21,19 +21,30 @@ const SignIn = () => {
         password,
       });
 
+      // Check if there is an error from the backend
       if (data.error) {
-        return toast.error(data.error);
-      } else if (data.token) {
+        toast.error(data.error);
+        return;
+      }
+  
+      if (data.token) {
         toast.success('Logged in successfully');
-        localStorage.setItem('token', data.token); // Store the token in local storage
-        setUser(data.user); // Set the user context
-        navigate('/'); // Navigate to the home page
+        localStorage.setItem('token', data.token);
+        setUser(data.user); // Store the user data in context
+        navigate('/'); // Redirect to the homepage
       } else {
         toast.error('Login failed. No token received.');
       }
     } catch (error) {
-      console.log(error);
-      toast.error('Invalid email or password');
+      // Handling errors that might not come with a 'data.error' field
+      if (error.response && error.response.data && error.response.data.error) {
+        // If error response contains error field, show it
+        toast.error(error.response.data.error);
+      } else {
+        // Fallback generic error
+        console.error(error);
+        toast.error('Something went wrong, please try again');
+      }
     }
   };
 
