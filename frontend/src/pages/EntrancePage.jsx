@@ -186,7 +186,7 @@ const EntrancePage = () => {
   };
 
   const handleBackNavigation = () => {
-    navigate(-1);
+    navigate("/");
   };
 
   return (
