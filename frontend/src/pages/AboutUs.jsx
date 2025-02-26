@@ -6,7 +6,7 @@ import logo from "../assets/logo.svg";
 const AboutUs = () => {
   const navigate = useNavigate();
   const handleBackNavigation = () => {
-    navigate("/"); // Go back to the previous page
+    navigate(-1); // Go back to the previous page
   };
 
   const items = [

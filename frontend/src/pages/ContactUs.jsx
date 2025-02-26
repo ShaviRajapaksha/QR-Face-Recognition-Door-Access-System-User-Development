@@ -48,7 +48,7 @@ const ContactUs = () => {
   };
 
   const handleBackNavigation = () => {
-    navigate("/");
+    navigate(-1);
   };
 
   return (

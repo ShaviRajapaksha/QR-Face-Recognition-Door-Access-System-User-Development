@@ -39,7 +39,7 @@ const ChangePassword = () => {
   };
 
   const handleBackNavigation = () => {
-    navigate("/");
+    navigate(-1);
   };
 
   return (
