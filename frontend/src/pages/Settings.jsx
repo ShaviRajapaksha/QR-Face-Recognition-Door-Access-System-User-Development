@@ -6,7 +6,7 @@ const Settings = () => {
     const navigate = useNavigate();
 
     const handleBackNavigation = () => {
-        navigate(-1);
+        navigate("/");
     };
 
   return (
