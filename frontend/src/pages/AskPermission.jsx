@@ -140,7 +140,7 @@ const AskPermission = () => {
   };
 
   const handleBackNavigation = () => {
-    navigate(-1);
+    navigate("/");
 };
 
   // Get today's date in the local time zone (yyyy-mm-dd format)
