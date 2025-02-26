@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 const Languages = () => {
     const navigate = useNavigate();
     const handleBackNavigation = () => {
-    navigate(-1); // Go back to the previous page
+    navigate("/"); // Go back to the previous page
   };
 
   return (
