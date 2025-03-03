@@ -3,7 +3,7 @@
         reverse_proxy backend:8080
     }
 
-    handle /entrance/* {
+    handle_path /entrance/* {
         reverse_proxy https://securegate.slt.lk
     }
 
