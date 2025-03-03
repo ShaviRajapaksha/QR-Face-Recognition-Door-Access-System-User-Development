@@ -140,7 +140,7 @@ const AskPermission = () => {
   };
 
   const handleBackNavigation = () => {
-    navigate(-1);
+    navigate("/");
 };
 
   // Get today's date in the local time zone (yyyy-mm-dd format)
@@ -193,7 +193,7 @@ const AskPermission = () => {
             </select>
           </div>
 
-          <div>
+          {/* <div>
             <input
               type="text"
               id="roomName"
@@ -203,7 +203,7 @@ const AskPermission = () => {
               readOnly
               className="w-full px-4 py-2 rounded-lg text-blue-900 text-center dark:bg-slate-700 dark:text-white bg-blue-100"
             />
-          </div>
+          </div> */}
 
           <div>
             <input

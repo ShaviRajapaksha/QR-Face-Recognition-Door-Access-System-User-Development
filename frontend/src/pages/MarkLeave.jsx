@@ -57,38 +57,101 @@ export default function MarkLeave() {
       console.error("User not logged in or missing userId");
       return;
     }
-
+  
+    if (!latestLog || !latestLog.doorCode) {
+      toast.error("No door code available. Please scan a QR code first.");
+      return;
+    }
+  
     const currentTime = new Date().toISOString(); // Current timestamp
-
+    const doorCode = String(latestLog.doorCode); // Ensure doorCode is a string
+    const roomName = latestLog.roomName;
+  
     try {
-      const response = await axios.post("/api/history/update-exit-time", {
-        userId: user.userId,
+      // Step 1: Unlock the door
+      const unlockPayload = {
+        status: "2", // Ensure status is a string
+        DeviceCode: doorCode, // Ensure doorCode is a string
+      };
+  
+      const unlockResponse = await axios.patch(
+        "/entrance/apislt/api/user/btnclick",
+        unlockPayload,
+        { withCredentials: true }
+      );
+  
+      if (unlockResponse.status === 200) {
+        console.log(`${roomName} unlocked successfully. User can leave now.`);
+        toast.success("You can leave now!");
+  
+        // Step 1.1: Automatically lock the door after 10 seconds
+        setTimeout(async () => {
+          try {
+            const lockPayload = {
+              status: "0", // Locking the door
+              DeviceCode: doorCode, // Use the same door code
+            };
+  
+            const lockResponse = await axios.patch(
+              "/entrance/apislt/api/user/btnclick",
+              lockPayload,
+              { withCredentials: true }
+            );
+  
+            if (lockResponse.status === 200) {
+              console.log(`${roomName} locked automatically after 10 seconds.`);
+              // toast.info(`${roomName} has been locked.`);
+            } else {
+              console.error("Failed to lock the door automatically.");
+              // toast.error("Failed to lock the door automatically.");
+            }
+          } catch (error) {
+            console.error("Error locking the door automatically:", error);
+            // toast.error("An error occurred while locking the door.");
+          }
+        }, 10000); // 10-second delay
+      } else {
+        toast.error("Failed to unlock the door.");
+        return;
+      }
+  
+      // Step 2: Update exit time in history
+      const exitPayload = {
+        userId: String(user.userId), // Ensure userId is a string
         exitTime: currentTime,
-      });
-
-      if (response.data.success) {
+      };
+  
+      const exitResponse = await axios.post("/api/history/update-exit-time", exitPayload);
+  
+      if (exitResponse.data.success) {
         toast.success("Exit time updated successfully!");
-        setHasLeftRoom(true); // Mark as left
-        navigate("/"); // Redirect user
-        // Optionally update the logs
+        navigate("/"); // Redirect to home page
+  
+        // Step 2.1: Manually update the `latestLog` state with the new exit time
+        setLatestLog((prevLog) => ({
+          ...prevLog,
+          exitTime: currentTime, // Use the current time as exit time
+        }));
+  
+        // Step 2.2: Update the logs array
         setLogs((prevLogs) =>
           prevLogs.map((log) =>
-            log._id === response.data.updatedHistory._id
-              ? { ...log, exitTime: response.data.updatedHistory.exitTime }
+            log._id === exitResponse.data.updatedHistory._id
+              ? { ...log, exitTime: currentTime }
               : log
           )
         );
-        setLatestLog((prevLog) => ({
-          ...prevLog,
-          exitTime: response.data.updatedHistory.exitTime,
-        }));
+  
+        setHasLeftRoom(true); // Mark as left
       } else {
         toast.error("Failed to update exit time.");
       }
     } catch (error) {
-      console.error("Error updating exit time:", error);
+      console.error("Error handling leave process:", error);
+      toast.error("An error occurred while leaving.");
     }
   };
+  
 
   const calculateDuration = (entryTime) => {
     const entryDate = new Date(entryTime);

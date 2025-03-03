@@ -3,6 +3,10 @@
         reverse_proxy backend:8080
     }
 
+    handle_path /entrance/* {
+        reverse_proxy https://securegate.slt.lk
+    }
+
     handle {
         root * /srv
         try_files {path} /index.html
