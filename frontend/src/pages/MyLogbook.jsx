@@ -53,7 +53,7 @@ export default function MyLogbook() {
     <div>
       {/* Title Section */}
       <div className="title flex items-center space-x-2 mb-8 dark:text-white">
-        <Link to="/">
+        <Link to="/home">
           <GoChevronLeft className="cursor-pointer" />
         </Link>
         <span className="font-semibold">My LogBook</span>

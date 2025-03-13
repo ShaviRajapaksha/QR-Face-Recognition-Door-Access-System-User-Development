@@ -1,0 +1,316 @@
+import logo_landing from "../assets/logo_landing.png";
+import { useState } from 'react';
+import { HashLink as Link } from 'react-router-hash-link';
+import { BrowserRouter as Router } from 'react-router-dom';
+import { LockClosedIcon, FingerPrintIcon, UserGroupIcon, ChartBarIcon, DevicePhoneMobileIcon } from '@heroicons/react/24/outline';
+import { toast, Toaster } from 'react-hot-toast';
+
+function UnLimitedFeatures() {
+
+    const [formData, setFormData] = useState({
+        company: '',
+        address: '',
+        admins: {
+          admin1: { firstName: '', lastName: '', email: '' },
+          admin2: { firstName: '', lastName: '', email: '' }
+        }
+      });
+        const [isSubmitting, setIsSubmitting] = useState(false);
+      
+        const features = [
+          { icon: FingerPrintIcon, title: "Face Recognition", desc: "Biometric authentication for secure entry" },
+          { icon: UserGroupIcon, title: "Role-Based Access", desc: "Multi-level admin controls" },
+          { icon: LockClosedIcon, title: "Automated Permissions", desc: "Schedule access by time/location" },
+          { icon: ChartBarIcon, title: "Audit Logs", desc: "Real-time entry/exit tracking" },
+          { icon: DevicePhoneMobileIcon, title: "Mobile App", desc: "Manage access remotely" },
+          { icon: DevicePhoneMobileIcon, title: "Mobile App", desc: "Manage access remotely" }
+        ];
+      
+        const testimonials = [
+          { text: "Reduced our security costs by 40%", author: "Tech Corp CIO" },
+          { text: "Most reliable access system we've used", author: "SecureCo CTO" }
+        ];
+      
+        const handleSubmit = async (e) => {
+          e.preventDefault();
+          setIsSubmitting(true);
+        
+          try {
+            const response = await fetch('api/guest/create-company-request', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                name: formData.company,
+                address: formData.address,
+                admins: [
+                  formData.admins.admin1,
+                  formData.admins.admin2
+                ]
+              }),
+            });
+        
+            const data = await response.json(); // Add this line to parse the response
+        
+            if (!response.ok) {
+              throw new Error(data.error || 'Submission failed');
+            }
+        
+            // Clear form on success
+            setFormData({
+              company: '',
+              address: '',
+              admins: {
+                admin1: { firstName: '', lastName: '', email: '' },
+                admin2: { firstName: '', lastName: '', email: '' }
+              }
+            });
+        
+            // Success toast - now using the properly parsed data
+            toast.success(data.message || 'Company request created successfully!', {
+              duration: 4000,
+              position: 'top-center',
+              icon: '✅',
+            });
+        
+          } catch (error) {
+            // Improved error handling
+            const errorMessage = error.message || 'Failed to submit request. Please try again.';
+            toast.error(errorMessage, {
+              duration: 4000,
+              position: 'top-center',
+              icon: '❌',
+            });
+          } finally {
+            setIsSubmitting(false);
+          }
+        };
+  return (
+      <div className="min-h-screen bg-gray-50">
+      <Toaster />
+        {/* Header */}
+        <nav className="bg-white px-5 shadow-sm sticky top-0 z-50">
+                  <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-1">
+                    <div className="flex justify-between h-16 items-center">
+                      <div className="flex-shrink-0 flex items-center">
+                      <a href="/" className="flex items-center space-x-2">
+                        <img src={logo_landing} alt="logo_landing" className="rounded-lg w-14" />
+                        <span className="text-2xl font-bold text-[#184b81]">SecurePass AI</span>
+                      </a>
+                      </div>
+              
+              <div className="hidden md:flex items-center space-x-8">
+                <Link to="#features" className="text-gray-700 hover:text-[#184b81]">Features</Link>
+                <Link to="#pricing" className="text-gray-700 hover:text-[#184b81]">Pricing</Link>
+                <button className="bg-[#184b81] text-white px-6 py-2 rounded-lg hover:bg-[#133a66]" onClick={() => window.location.href = '/freetrial'}>
+                  Try Free Trial
+                </button>
+              </div>
+            </div>
+          </div>
+        </nav>
+      
+{/* Request Form Section */}
+    <section className="bg-blue-900 text-white py-20">
+         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div className="text-center mb-12">
+             <h2 className="text-3xl font-bold mb-4">Get Started Unlimited Plan</h2>
+             <p className="text-blue-200">Set up your company's secure access system today</p>
+           </div>
+          
+           <form onSubmit={handleSubmit} className="space-y-6">
+             {/* Company Information */}
+             <div className="grid md:grid-cols-2 gap-6">
+               <input
+                type="text"
+                placeholder="Company Name"
+                className="p-3 rounded-lg bg-blue-800 border border-blue-700"
+                required
+                value={formData.company}
+                onChange={(e) => setFormData({...formData, company: e.target.value})}
+              />
+              <input
+                type="text"
+                placeholder="Company Address"
+                className="p-3 rounded-lg bg-blue-800 border border-blue-700"
+                required
+                value={formData.address}
+                onChange={(e) => setFormData({...formData, address: e.target.value})}
+              />
+            </div>
+
+            {/* Admin 1 Details */}
+            <div className="bg-blue-800 p-6 rounded-xl">
+              <h3 className="text-lg font-semibold mb-4">Primary Admin Details</h3>
+              <div className="grid md:grid-cols-3 gap-4">
+                <input
+                  type="text"
+                  placeholder="First Name"
+                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
+                  required
+                  value={formData.admins.admin1.firstName}
+                  onChange={(e) => setFormData({
+                    ...formData,
+                    admins: {
+                      ...formData.admins,
+                      admin1: {
+                        ...formData.admins.admin1,
+                        firstName: e.target.value
+                      }
+                    }
+                  })}
+                />
+                <input
+                  type="text"
+                  placeholder="Last Name"
+                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
+                  required
+                  value={formData.admins.admin1.lastName}
+                  onChange={(e) => setFormData({
+                    ...formData,
+                    admins: {
+                      ...formData.admins,
+                      admin1: {
+                        ...formData.admins.admin1,
+                        lastName: e.target.value
+                      }
+                    }
+                  })}
+                />
+                <input
+                  type="email"
+                  placeholder="Admin Email"
+                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
+                  required
+                  value={formData.admins.admin1.email}
+                  onChange={(e) => setFormData({
+                    ...formData,
+                    admins: {
+                      ...formData.admins,
+                      admin1: {
+                        ...formData.admins.admin1,
+                        email: e.target.value
+                      }
+                    }
+                  })}
+                />
+              </div>
+            </div>
+
+            {/* Admin 2 Details */}
+            <div className="bg-blue-800 p-6 rounded-xl">
+              <h3 className="text-lg font-semibold mb-4">Secondary Admin Details</h3>
+              <div className="grid md:grid-cols-3 gap-4">
+                <input
+                  type="text"
+                  placeholder="First Name"
+                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
+                  required
+                  value={formData.admins.admin2.firstName}
+                  onChange={(e) => setFormData({
+                    ...formData,
+                    admins: {
+                      ...formData.admins,
+                      admin2: {
+                        ...formData.admins.admin2,
+                        firstName: e.target.value
+                      }
+                    }
+                  })}
+                />
+                <input
+                  type="text"
+                  placeholder="Last Name"
+                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
+                  required
+                  value={formData.admins.admin2.lastName}
+                  onChange={(e) => setFormData({
+                    ...formData,
+                    admins: {
+                      ...formData.admins,
+                      admin2: {
+                        ...formData.admins.admin2,
+                        lastName: e.target.value
+                      }
+                    }
+                  })}
+                />
+                <input
+                  type="email"
+                  placeholder="Admin Email"
+                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
+                  required
+                  value={formData.admins.admin2.email}
+                  onChange={(e) => setFormData({
+                    ...formData,
+                    admins: {
+                      ...formData.admins,
+                      admin2: {
+                        ...formData.admins.admin2,
+                        email: e.target.value
+                      }
+                    }
+                  })}
+                />
+              </div>
+            </div>
+
+            
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className={`w-full ${
+                isSubmitting ? 'bg-blue-400' : 'bg-blue-600 hover:bg-blue-700'
+              } text-white py-4 rounded-lg font-semibold transition-colors`}
+            >
+              {isSubmitting ? 'Submitting...' : 'Request for Free Trial'}
+            </button>
+            
+          </form>
+        </div>
+      </section>
+
+      {/* Footer Section */}  
+      <footer class="bg-[#184b81] text-white py-8">
+          <div class="container mx-auto px-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                  <div>
+                      <h4 class="text-lg font-bold mb-4">SecurePass AI</h4>
+                      <p>SecurePass AI is the all-in-one solution for productivity and team collaboration.</p>
+                  </div>
+                  <div>
+                      <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                      <ul class="space-y-2">
+                          <li><a href="#" class="hover:text-gray-300">Features</a></li>
+                          <li><a href="#" class="hover:text-gray-300">Pricing</a></li>
+                      </ul>
+                  </div>
+                  <div>
+                      <h4 class="text-lg font-bold mb-4">Contact Us</h4>
+                      <ul class="space-y-2">
+                          <li><a href="#" class="hover:text-gray-300">support@digitallab.com</a></li>
+                          <li><a href="#" class="hover:text-gray-300">123456789</a></li>
+                      </ul>
+                  </div>
+                  <div>
+                      <h4 class="text-lg font-bold mb-4">Follow Us</h4>
+                      <div class="flex space-x-4">
+                          <a href="#" class="hover:text-blue-400"><i class="fab fa-facebook fa-lg"></i></a>
+                          <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter fa-lg"></i></a>
+                          <a href="#" class="hover:text-pink-500"><i class="fab fa-instagram fa-lg"></i></a>
+                      </div>
+                  </div>
+              </div>
+              <div class="text-center mt-8">
+                  <p>© 2025 SecurePass AI. All rights reserved.</p>
+              </div>
+          </div>
+      </footer>
+
+    </div>
+  )
+}
+
+export default UnLimitedFeatures
