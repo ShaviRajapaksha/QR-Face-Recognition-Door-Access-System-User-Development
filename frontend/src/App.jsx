@@ -29,7 +29,10 @@ import SignIn from "./pages/SignIn";
 import Success from "./pages/Success";
 import ThemeToggle from "./pages/ThemeToggle";
 import TypeCode from "./pages/TypeCode";
-
+import FreeTrial from './pages/FreeTrial';
+import LimitedFeatures from './pages/LimitedFeatures';
+import UnLimitedFeatures from './pages/UnlimitedFeatures';
+import LandingPage from './pages/LandingPage';
 // axios.defaults.baseURL = import.meta.env.VITE_API_URL;
 axios.defaults.withCredentials = true;
 
@@ -60,8 +63,13 @@ function App() {
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/verify-code" element={<TypeCode />} />
 
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/freetrial" element={<FreeTrial />} />
+            <Route path="/limitedfeatures" element={<LimitedFeatures />} />
+            <Route path="/unlimitedfeatures" element={<UnLimitedFeatures />} />
+
             <Route
-              path="/"
+              path="/home"
               element={
                 <ProtectedRoute>
                   <Home />

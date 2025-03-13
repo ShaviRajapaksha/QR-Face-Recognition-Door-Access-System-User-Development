@@ -115,7 +115,7 @@ const EntrancePage = () => {
       if (unlockResponse.status === 200) {
         console.log("Door unlocked successfully, user can enter now.");
         toast.success("You can enter now!");
-        navigate("/");
+        navigate('/home');
   
         // Step 1.1: Automatically lock the door after 10 seconds
         setTimeout(async () => {
@@ -186,7 +186,7 @@ const EntrancePage = () => {
   };
 
   const handleBackNavigation = () => {
-    navigate("/");
+    navigate('/home');
   };
 
   return (
