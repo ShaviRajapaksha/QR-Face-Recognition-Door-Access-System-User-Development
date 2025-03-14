@@ -38,7 +38,7 @@ const Profile = () => {
   }
 
   const handleBackNavigation = () => {
-    navigate('/');
+    navigate('/home');
   };
 
   return (
