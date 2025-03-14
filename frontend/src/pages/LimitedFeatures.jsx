@@ -90,26 +90,30 @@ function LimitedFeatures() {
       <div className="min-h-screen bg-gray-50">
       <Toaster />
         {/* Header */}
-        <nav className="bg-white px-5 shadow-sm sticky top-0 z-50">
-          <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-1">
-            <div className="flex justify-between h-16 items-center">
-              <div className="flex-shrink-0 flex items-center">
+        <nav className="bg-white px-5 shadow-sm sticky top-0 z-50 ">
+        <div className="max-w-screen-2xl mx-auto sm:px-6 lg:px-1">
+          <div className="flex justify-between h-16 items-center">
+            <div className="flex-shrink-0 flex items-center mx-auto sm:mx-0">
               <a href="/" className="flex items-center space-x-2">
                 <img src={logo_landing} alt="logo_landing" className="rounded-lg w-14" />
                 <span className="text-2xl font-bold text-[#184b81]">SecurePass AI</span>
               </a>
-              </div>
-              
-              <div className="hidden md:flex items-center space-x-8">
-                <Link to="#features" className="text-gray-700 hover:text-[#184b81]">Features</Link>
-                <Link to="#pricing" className="text-gray-700 hover:text-[#184b81]">Pricing</Link>
-                <button className="bg-[#184b81] text-white px-6 py-2 rounded-lg hover:bg-[#133a66]" onClick={() => window.location.href = '/freetrial'}>
-                  Try Free Trial
-                </button>
-              </div>
+            </div>
+            
+            {/* Navigation Links & Button - Hidden on Mobile, Visible on md+ */}
+            <div className="hidden md:flex items-center space-x-4 lg:space-x-8">
+              <Link to="#home" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Home</Link>
+              <Link to="#features" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Features</Link>
+              <Link to="#pricing" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Pricing</Link>
+              <Link to="#about" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">About Us</Link>
+              <Link to="#ourteam" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Our Team</Link>
+              <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#133a66] whitespace-nowrap" onClick={() => window.location.href = '/signin'}>
+                Log in
+              </button>
             </div>
           </div>
-        </nav>
+        </div>
+      </nav>
       
 {/* Request Form Section */}
     <section className="bg-blue-900 text-white py-20">
@@ -272,38 +276,39 @@ function LimitedFeatures() {
         </div>
       </section>
 
+
       {/* Footer Section */}  
-      <footer class="bg-[#184b81] text-white py-8">
-          <div class="container mx-auto px-4">
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <footer className="bg-[#184b81] text-white py-8">
+          <div className="container mx-auto px-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                   <div>
-                      <h4 class="text-lg font-bold mb-4">SecurePass AI</h4>
+                      <h4 className="text-lg font-bold mb-4">SecurePass AI</h4>
                       <p>SecurePass AI is the all-in-one solution for productivity and team collaboration.</p>
                   </div>
                   <div>
-                      <h4 class="text-lg font-bold mb-4">Quick Links</h4>
-                      <ul class="space-y-2">
-                          <li><a href="#" class="hover:text-gray-300">Features</a></li>
-                          <li><a href="#" class="hover:text-gray-300">Pricing</a></li>
+                      <h4 className="text-lg font-bold mb-4">Quick Links</h4>
+                      <ul className="space-y-2">
+                          <li><a href="#features" className="hover:text-gray-300">Features</a></li>
+                          <li><a href="#pricing" className="hover:text-gray-300">Pricing</a></li>
                       </ul>
                   </div>
                   <div>
-                      <h4 class="text-lg font-bold mb-4">Contact Us</h4>
-                      <ul class="space-y-2">
-                          <li><a href="#" class="hover:text-gray-300">support@digitallab.com</a></li>
-                          <li><a href="#" class="hover:text-gray-300">123456789</a></li>
+                      <h4 className="text-lg font-bold mb-4">Contact Us</h4>
+                      <ul className="space-y-2">
+                          <li><a href="#" className="hover:text-gray-300">support@sltmobitel.com</a></li>
+                          <li><a href="#" className="hover:text-gray-300">+94 11 32321313</a></li>
                       </ul>
                   </div>
                   <div>
-                      <h4 class="text-lg font-bold mb-4">Follow Us</h4>
-                      <div class="flex space-x-4">
-                          <a href="#" class="hover:text-blue-400"><i class="fab fa-facebook fa-lg"></i></a>
-                          <a href="#" class="hover:text-blue-400"><i class="fab fa-twitter fa-lg"></i></a>
-                          <a href="#" class="hover:text-pink-500"><i class="fab fa-instagram fa-lg"></i></a>
+                      <h4 className="text-lg font-bold mb-4">Follow Us</h4>
+                      <div className="flex space-x-4">
+                          <a href="#" className="hover:text-blue-400"><i className="fab fa-facebook fa-lg"></i></a>
+                          <a href="#" className="hover:text-blue-400"><i className="fab fa-twitter fa-lg"></i></a>
+                          <a href="#" className="hover:text-pink-500"><i className="fab fa-instagram fa-lg"></i></a>
                       </div>
                   </div>
               </div>
-              <div class="text-center mt-8">
+              <div className="text-center mt-8">
                   <p>© 2025 SecurePass AI. All rights reserved.</p>
               </div>
           </div>
