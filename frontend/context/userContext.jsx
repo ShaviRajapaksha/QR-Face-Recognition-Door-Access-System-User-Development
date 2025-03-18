@@ -13,6 +13,8 @@ export const UserContextProvider = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation(); // Get the current route
 
+  const allowedPaths = ['/signin', '/limitedfeatures', '/unlimitedfeatures', '/freetrial']; // Add more pages as needed
+
   useEffect(() => {
     const fetchUser = async () => {
       const token = localStorage.getItem('token');
@@ -26,7 +28,7 @@ export const UserContextProvider = ({ children }) => {
             // Token is expired
             localStorage.removeItem('token');
             setUser(null);
-            if (location.pathname !== '/signin') {
+            if (!allowedPaths.includes(location.pathname)) {
               navigate('/');
             }
           } else {
@@ -38,12 +40,12 @@ export const UserContextProvider = ({ children }) => {
         } catch (error) {
           console.log('Error fetching user:', error);
           setUser(null);
-          if (location.pathname !== '/signin') {
+          if (!allowedPaths.includes(location.pathname)) {
             navigate('/');
           }
         }
       } else {
-        if (location.pathname !== '/signin') {
+        if (!allowedPaths.includes(location.pathname)) {
           navigate('/');
         }
       }

@@ -1,13 +1,73 @@
+import avatar from "../assets/avatar.png";
 import logo_landing from "../assets/logo_landing.png";
+import UI4 from "../assets/UI4.jpg";
+import logo from "../assets/logo.png";
 import { useState } from 'react';
 import { HashLink as Link } from 'react-router-hash-link';
 import { BrowserRouter as Router } from 'react-router-dom';
-import { LockClosedIcon, FingerPrintIcon, UserGroupIcon, ChartBarIcon, DevicePhoneMobileIcon } from '@heroicons/react/24/outline';
+import { LockClosedIcon, UserIcon, UserGroupIcon, ChartBarIcon, DevicePhoneMobileIcon, QrCodeIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import { toast, Toaster } from 'react-hot-toast';
+import { Menu, X } from "lucide-react";
+import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
 
-function LimitedFeatures() {
 
-    const [formData, setFormData] = useState({
+
+export default function LimitedFeatures() {
+
+
+const [formData, setFormData] = useState({
+  company: '',
+  address: '',
+  admins: {
+    admin1: { firstName: '', lastName: '', email: '' },
+    admin2: { firstName: '', lastName: '', email: '' }
+  }
+});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+const features = [
+  { icon: UserIcon, title: "Face Recognition", desc: "Biometric authentication for secure entry" },  // Updated to UserIcon
+  { icon: UserGroupIcon, title: "Role-Based Access", desc: "Multi-level admin controls" },
+    { icon: LockClosedIcon, title: "Automated Permissions", desc: "Schedule access by time/location" },
+    { icon: UserCircleIcon, title: "Easy to Use", desc: "Simple, user-friendly interface" },  // Updated to Easy to Use
+    { icon: DevicePhoneMobileIcon, title: "Mobile App", desc: "Manage access remotely" },
+    { icon: QrCodeIcon, title: "QR Code Access", desc: "Scan QR codes for entry" } // Updated to QR Code feature
+];
+
+
+  const testimonials = [
+    { text: "Reduced our security costs by 40%", author: "Tech Corp CIO" },
+    { text: "Most reliable access system we've used", author: "SecureCo CTO" }
+  ];
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+  
+    try {
+      const response = await fetch('api/guest/create-company-request', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.company,
+          address: formData.address,
+          admins: [
+            formData.admins.admin1,
+            formData.admins.admin2
+          ]
+        }),
+      });
+  
+      const data = await response.json(); // Add this line to parse the response
+  
+      if (!response.ok) {
+        throw new Error(data.error || 'Submission failed');
+      }
+  
+      // Clear form on success
+      setFormData({
         company: '',
         address: '',
         admins: {
@@ -15,105 +75,81 @@ function LimitedFeatures() {
           admin2: { firstName: '', lastName: '', email: '' }
         }
       });
-        const [isSubmitting, setIsSubmitting] = useState(false);
-      
-        const features = [
-          { icon: FingerPrintIcon, title: "Face Recognition", desc: "Biometric authentication for secure entry" },
-          { icon: UserGroupIcon, title: "Role-Based Access", desc: "Multi-level admin controls" },
-          { icon: LockClosedIcon, title: "Automated Permissions", desc: "Schedule access by time/location" },
-          { icon: ChartBarIcon, title: "Audit Logs", desc: "Real-time entry/exit tracking" },
-          { icon: DevicePhoneMobileIcon, title: "Mobile App", desc: "Manage access remotely" },
-          { icon: DevicePhoneMobileIcon, title: "Mobile App", desc: "Manage access remotely" }
-        ];
-      
-        const testimonials = [
-          { text: "Reduced our security costs by 40%", author: "Tech Corp CIO" },
-          { text: "Most reliable access system we've used", author: "SecureCo CTO" }
-        ];
-      
-        const handleSubmit = async (e) => {
-          e.preventDefault();
-          setIsSubmitting(true);
-        
-          try {
-            const response = await fetch('api/guest/create-company-request', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({
-                name: formData.company,
-                address: formData.address,
-                admins: [
-                  formData.admins.admin1,
-                  formData.admins.admin2
-                ]
-              }),
-            });
-        
-            const data = await response.json(); // Add this line to parse the response
-        
-            if (!response.ok) {
-              throw new Error(data.error || 'Submission failed');
-            }
-        
-            // Clear form on success
-            setFormData({
-              company: '',
-              address: '',
-              admins: {
-                admin1: { firstName: '', lastName: '', email: '' },
-                admin2: { firstName: '', lastName: '', email: '' }
-              }
-            });
-        
-            // Success toast - now using the properly parsed data
-            toast.success(data.message || 'Company request created successfully!', {
-              duration: 4000,
-              position: 'top-center',
-              icon: '✅',
-            });
-        
-          } catch (error) {
-            // Improved error handling
-            const errorMessage = error.message || 'Failed to submit request. Please try again.';
-            toast.error(errorMessage, {
-              duration: 4000,
-              position: 'top-center',
-              icon: '❌',
-            });
-          } finally {
-            setIsSubmitting(false);
-          }
-        };
+  
+      // Success toast - now using the properly parsed data
+      toast.success(data.message || 'Company request created successfully!', {
+        duration: 4000,
+        position: 'top-center',
+        icon: '✅',
+      });
+  
+    } catch (error) {
+      // Improved error handling
+      const errorMessage = error.message || 'Failed to submit request. Please try again.';
+      toast.error(errorMessage, {
+        duration: 4000,
+        position: 'top-center',
+        icon: '❌',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+ // Import icons
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("#home");
+  
+
+  const [openIndex, setOpenIndex] = useState(null);
   return (
       <div className="min-h-screen bg-gray-50">
       <Toaster />
-        {/* Header */}
-        <nav className="bg-white px-5 shadow-sm sticky top-0 z-50 ">
-        <div className="max-w-screen-2xl mx-auto sm:px-6 lg:px-1">
-          <div className="flex justify-between h-16 items-center">
-            <div className="flex-shrink-0 flex items-center mx-auto sm:mx-0">
-              <a href="/" className="flex items-center space-x-2">
+          <nav className="bg-white px-5 shadow-sm sticky top-0 z-50">
+          <div className="max-w-screen-2xl mx-auto sm:px-6 lg:px-1">
+            <div className="flex justify-between h-16 items-center">
+              {/* Logo & Name */}
+              <div className="flex items-center space-x-2">
+                <a href="/" className="flex items-center space-x-2">
                 <img src={logo_landing} alt="logo_landing" className="rounded-lg w-14" />
-                <span className="text-2xl font-bold text-[#184b81]">SecurePass AI</span>
-              </a>
-            </div>
-            
-            {/* Navigation Links & Button - Hidden on Mobile, Visible on md+ */}
-            <div className="hidden md:flex items-center space-x-4 lg:space-x-8">
-              <Link to="#home" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Home</Link>
-              <Link to="#features" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Features</Link>
-              <Link to="#pricing" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Pricing</Link>
-              <Link to="#about" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">About Us</Link>
-              <Link to="#ourteam" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Our Team</Link>
-              <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#133a66] whitespace-nowrap" onClick={() => window.location.href = '/signin'}>
-                Log in
+                  <span className="text-2xl font-bold text-[#184b81]">SecurePass AI</span>
+                </a>
+              </div>
+
+        
+
+              {/* Right Side: Buttons & Mobile Menu */}
+              <div className="hidden md:flex items-center space-x-10">
+                <button className="text-[#184b81] hover:text-[#319dd7]">Login</button>
+                <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/signin'}>
+                  Try For Free
+                </button>
+              </div>
+
+              {/* Hamburger Button - Mobile */}
+              <button className="md:hidden text-gray-700" onClick={() => setIsOpen(!isOpen)}>
+                {isOpen ? <X size={28} /> : <Menu size={28} />}
               </button>
             </div>
+
+            {/* Mobile Menu */}
+            {isOpen && (
+            <div className="items-center justify-between w-full lg:flex lg:w-auto lg:order-1" id="mobile-menu-2">
+              <ul className="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+
+
+                {/* Login and Try For Free Buttons */}
+                <li className="border-b border-gray-200 lg:border-0">
+                  <a href="/signin" className="block py-2 pl-3 pr-4 text-gray-700 lg:p-0 hover:text-[#319dd7]">
+                    Login
+                  </a>
+                </li>
+              </ul>
+            </div>
+          )}
           </div>
-        </div>
-      </nav>
+        </nav>     
       
 {/* Request Form Section */}
     <section className="bg-blue-900 text-white py-20">
@@ -269,12 +305,13 @@ function LimitedFeatures() {
                 isSubmitting ? 'bg-blue-400' : 'bg-blue-600 hover:bg-blue-700'
               } text-white py-4 rounded-lg font-semibold transition-colors`}
             >
-              {isSubmitting ? 'Submitting...' : 'Request for Free Trial'}
+              {isSubmitting ? 'Submitting...' : 'Request for Limited Plan'}
             </button>
             
           </form>
         </div>
       </section>
+
 
 
       {/* Footer Section */}  
@@ -318,4 +355,3 @@ function LimitedFeatures() {
   )
 }
 
-export default LimitedFeatures
