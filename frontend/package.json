@@ -16,6 +16,7 @@
     "face-api.js": "^0.22.2",
     "jwt-decode": "^4.0.0",
     "lodash.debounce": "^4.0.8",
+    "lucide-react": "^0.482.0",
     "moment-timezone": "^0.5.46",
     "mqtt": "^5.10.3",
     "react": "^18.3.1",
@@ -27,6 +28,7 @@
     "react-qr-reader": "^3.0.0-beta-1",
     "react-router-dom": "^6.27.0",
     "react-router-hash-link": "^2.4.3",
+    "react-scroll": "^1.9.3",
     "react-webcam": "^7.2.0"
   },
   "devDependencies": {

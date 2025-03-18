@@ -7,8 +7,14 @@ import { HashLink as Link } from 'react-router-hash-link';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { LockClosedIcon, UserIcon, UserGroupIcon, ChartBarIcon, DevicePhoneMobileIcon, QrCodeIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import { toast, Toaster } from 'react-hot-toast';
+import { Menu, X } from "lucide-react";
+import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
 
-export default function App() {
+
+
+export default function LandingPage() {
+
+
 const [formData, setFormData] = useState({
   company: '',
   address: '',
@@ -90,36 +96,150 @@ const features = [
     }
   };
 
+ // Import icons
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("#home");
+  
+
+  const [openIndex, setOpenIndex] = useState(null);
+  
+  const toggleFAQ = (index) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
+  const faqData = [
+    {
+      question: "What is SecurePass AI?",
+      answer:
+        "SecurePass AI is an innovative QR and Face Recognition-based room access solution that enables businesses to manage entry to rooms and facilities securely and efficiently. It eliminates the need for physical keycards by allowing users to unlock doors using their mobile devices.",
+    },
+    {
+      question: "How does SecurePass AI work?",
+      answer:
+        "SecurePass AI combines QR code scanning and facial recognition for identity verification. A user scans a unique QR code at the door using their mobile device, and the system then verifies their face using AI-powered facial recognition before granting access.",
+    },
+    {
+      question: "Is SecurePass AI compatible with all smartphones?",
+      answer:
+        "Yes, SecurePass AI is designed to work with both Android and iOS devices. Users can access the system through a web-based platform.",
+    },
+    {
+      question: "Can SecurePass AI be used for multiple doors and locations?",
+      answer:
+        "Yes! SecurePass AI supports multi-door and multi-location access, making it an ideal solution for businesses with multiple facilities.",
+    },
+    {
+      question: "Can SecurePass AI work offline?",
+      answer:
+        "No, SecurePass AI requires an active internet connection to function. Since it relies on cloud-based authentication, real-time QR code verification, and AI-driven facial recognition, an internet connection is essential for secure and efficient access management.",
+    },
+    {
+      question: "How does SecurePass AI help businesses in Sri Lanka?",
+      answer:
+        "As part of SLT’s mission to empower businesses, SecurePass AI enhances workplace security, improves efficiency, and promotes digital transformation by eliminating traditional access methods.",
+    },
+    {
+      question: "How can I get SecurePass AI for my business?",
+      answer:
+        "You can start with our Try For Free package to experience SecurePass AI. If you're satisfied, you can upgrade to a paid plan that best fits your needs.",
+    },
+  ];
+
+
+
+
+
+
+
+
+
   return (
 
 
       <div className="min-h-screen bg-gray-50">
       <Toaster />
-        {/* Header */}
-        <nav className="bg-white px-5 shadow-sm sticky top-0 z-50 ">
-        <div className="max-w-screen-2xl mx-auto sm:px-6 lg:px-1">
-          <div className="flex justify-between h-16 items-center">
-            <div className="flex-shrink-0 flex items-center mx-auto sm:mx-0">
-              <a href="/" className="flex items-center space-x-2">
+          <nav className="bg-white px-5 shadow-sm sticky top-0 z-50">
+          <div className="max-w-screen-2xl mx-auto sm:px-6 lg:px-1">
+            <div className="flex justify-between h-16 items-center">
+              {/* Logo & Name */}
+              <div className="flex items-center space-x-2">
+                <a href="/" className="flex items-center space-x-2">
                 <img src={logo_landing} alt="logo_landing" className="rounded-lg w-14" />
-                <span className="text-2xl font-bold text-[#184b81]">SecurePass AI</span>
-              </a>
-            </div>
-            
-            {/* Navigation Links & Button - Hidden on Mobile, Visible on md+ */}
-            <div className="hidden md:flex items-center space-x-4 lg:space-x-8">
-              <Link to="#home" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Home</Link>
-              <Link to="#features" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Features</Link>
-              <Link to="#pricing" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Pricing</Link>
-              <Link to="#about" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">About Us</Link>
-              <Link to="#ourteam" className="text-gray-700 hover:text-[#184b81] whitespace-nowrap">Our Team</Link>
-              <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#133a66] whitespace-nowrap" onClick={() => window.location.href = '/'}>
-                Try For Free
+                  <span className="text-2xl font-bold text-[#184b81]">SecurePass AI</span>
+                </a>
+              </div>
+
+              {/* Navigation Links - Desktop */}
+              <div className="hidden md:flex flex-1 justify-center space-x-10">
+                {["home", "features", "pricing", "About Us", "Our Team", "FAQ"].map((section) => (
+                  <ScrollLink
+                    key={section}
+                    to={section}
+                    smooth={true}
+                    duration={700}
+                    spy={true}
+                    offset={-70} // Adjust to match sticky navbar height
+                    className={`text-gray-700 cursor-pointer hover:text-[#319dd7] whitespace-nowrap ${
+                      activeSection === `#${section}` ? "text-[#184b81] font-semibold" : ""
+                    }`}
+                    onClick={() => setActiveSection(`#${section}`)}
+                  >
+                    {section.charAt(0).toUpperCase() + section.slice(1)}
+                  </ScrollLink>
+                ))}
+              </div>
+
+              {/* Right Side: Buttons & Mobile Menu */}
+              <div className="hidden md:flex items-center space-x-10">
+                <button className="text-[#184b81] hover:text-[#319dd7]">Login</button>
+                <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/freetrial'}>
+                  Try For Free
+                </button>
+              </div>
+
+              {/* Hamburger Button - Mobile */}
+              <button className="md:hidden text-gray-700" onClick={() => setIsOpen(!isOpen)}>
+                {isOpen ? <X size={28} /> : <Menu size={28} />}
               </button>
             </div>
+
+            {/* Mobile Menu */}
+            {isOpen && (
+            <div className="items-center justify-between w-full lg:flex lg:w-auto lg:order-1" id="mobile-menu-2">
+              <ul className="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+                {["home", "features", "pricing", "About Us", "Our Team", "FAQ"].map((section) => (
+                  <li key={section} className="border-b border-gray-200 lg:border-0">
+                    <ScrollLink
+                      to={section}
+                      smooth={true}
+                      duration={700}
+                      spy={true}
+                      offset={-70} // Adjust to match sticky navbar height
+                      className={`block py-2 pl-3 pr-4 rounded lg:p-0 ${
+                        activeSection === `#${section}` ? "bg-[#184b81] text-white" : "text-gray-700 hover:text-[#319dd7]"
+                      }`}
+                      onClick={() => {
+                        setActiveSection(`#${section}`);
+                        setIsOpen(false); // Close the mobile menu after clicking a link
+                      }}
+                    >
+                      {section.charAt(0).toUpperCase() + section.slice(1)}
+                    </ScrollLink>
+                  </li>
+                ))}
+
+                {/* Login and Try For Free Buttons */}
+                <li className="border-b border-gray-200 lg:border-0">
+                  <a href="/signin" className="block py-2 pl-3 pr-4 text-gray-700 lg:p-0 hover:text-[#319dd7]">
+                    Login
+                  </a>
+                </li>
+              </ul>
+            </div>
+          )}
           </div>
-        </div>
-      </nav>
+        </nav>         
 
        {/* Hero Section */}
        <section id="home">
@@ -266,7 +386,7 @@ const features = [
             </p>
             <p className="mt-8">
             <button type="button" 
-            className="py-5 px-16 text-lg bg-[#267cae] hover:bg-[#39b7ff] rounded-lg text-white" onClick={() => window.location.href = '/freetrial'}>
+            className="py-5 px-16 text-lg bg-[#267cae] hover:bg-[#319dd7] rounded-lg text-white" onClick={() => window.location.href = '/freetrial'}>
               Register for Free Version
             </button>
             </p>
@@ -289,7 +409,7 @@ const features = [
                 className="mt-12 space-y-3 sm:mt-16 sm:space-y-0 sm:grid sm:grid-cols-3 sm:gap-6 md:max-w-5xl md:mx-auto xl:grid-cols-3">
                 <div className="border border-slate-200 rounded-lg shadow-sm divide-y divide-slate-200">
                     <div className="p-6">
-                        <h2 className="text-xl leading-6 font-bold text-slate-900">7 Days Free Trial</h2>
+                        <h2 className="text-xl leading-6 font-bold text-slate-900">Starter Plan</h2>
                         <p className="mt-2 text-base text-slate-700 leading-tight">For new makers who want to fine-tune and test an
                             idea.</p>
                         <p className="mt-8">
@@ -297,7 +417,7 @@ const features = [
 
                             <span className="text-base font-medium text-slate-500">/mo</span>
                         </p><a href="/freetrial"
-                            className="mt-8 block w-full bg-[#184b81] rounded-md py-2 text-sm font-semibold text-white text-center">Start Free Trial</a>
+                            className="mt-8 block w-full bg-[#184b81] hover:bg-[#319dd7] rounded-md py-2 text-sm font-semibold text-white text-center">Start Free Trial</a>
                     </div>
                     <div className="pt-6 pb-8 px-6">
                         <h3 className="text-sm font-bold text-slate-900 tracking-wide uppercase">What's included</h3>
@@ -343,14 +463,14 @@ const features = [
                 </div>
                 <div className="border border-slate-200 rounded-lg shadow-sm divide-y divide-slate-200">
                     <div className="p-6">
-                        <h2 className="text-xl leading-6 font-bold text-slate-900">30 Days Limited Features</h2>
+                        <h2 className="text-xl leading-6 font-bold text-slate-900">Essential Plan </h2>
                         <p className="mt-2 text-base text-slate-700 leading-tight">More suitable for small companies with low price limited features.</p>
                         <p className="mt-8">
                             <span className="text-4xl font-bold text-slate-900 tracking-tighter">$20</span>
 
                             <span className="text-base font-medium text-slate-500">/mo</span>
                         </p><a href="/limitedfeatures"
-                            className="mt-8 block w-full bg-[#184b81] rounded-md py-2 text-sm font-semibold text-white text-center">Register now</a>
+                            className="mt-8 block w-full bg-[#184b81] hover:bg-[#319dd7] rounded-md py-2 text-sm font-semibold text-white text-center">Register now</a>
                     </div>
                     <div className="pt-6 pb-8 px-6">
                         <h3 className="text-sm font-bold text-slate-900 tracking-wide uppercase">What's included</h3>
@@ -396,14 +516,14 @@ const features = [
                 </div>
                 <div className="border border-slate-200 rounded-lg shadow-sm divide-y divide-slate-200">
                     <div className="p-6">
-                        <h2 className="text-xl leading-6 font-bold text-slate-900">Shipper</h2>
+                        <h2 className="text-xl leading-6 font-bold text-slate-900">Premium Plan</h2>
                         <p className="mt-2 text-base text-slate-700 leading-tight">More suitable for huge companies including unlimited features.</p>
                         <p className="mt-8">
                             <span className="text-4xl font-bold text-slate-900 tracking-tighter">$40</span>
 
                             <span className="text-base font-medium text-slate-500">/mo</span>
                         </p><a href="/unlimitedfeatures"
-                            className="mt-8 block w-full bg-[#184b81] rounded-md py-2 text-sm font-semibold text-white text-center">Register now</a>
+                            className="mt-8 block w-full bg-[#184b81] hover:bg-[#319dd7] rounded-md py-2 text-sm font-semibold text-white text-center">Register now</a>
                     </div>
                     <div className="pt-6 pb-8 px-6">
                         <h3 className="text-sm font-bold text-slate-900 tracking-wide uppercase">What's included</h3>
@@ -453,8 +573,8 @@ const features = [
 
 
         {/* AboutUs Section */}
-        <section id="about" className="pt-10 px-5 md:pt-10 ">
-          <div className="flex flex-col items-center leading-7 text-center text-gray-900 border-0 border-gray-200">
+        <section id="About Us" className="pt-10 px-5 md:pt-10 ">
+          <div className="flex flex-col items-center leading-7 text-center text-gray-900 border-0 border-gray-200 ">
             <h2 id="team" className="box-border m-0 text-3xl font-semibold leading-tight tracking-tight text-black border-solid sm:text-4xl md:text-5xl mb-10">
               About Us
             </h2>
@@ -484,7 +604,7 @@ const features = [
 
 
         {/* Team Section */}  
-        <section id="ourteam" className="text-gray-700 body-font border-t border-gray-200 px-5 mt-10 mb-10">
+        <section id="Our Team" className="text-gray-700 body-font border-t border-gray-200 px-5 mt-10 mb-10">
           <div className="container py-10 mx-auto">
             <div className="flex flex-col text-center w-full mb-10">
               <div className="flex flex-col items-center leading-7 text-center text-gray-900 border-0 border-gray-200">
@@ -575,6 +695,62 @@ const features = [
             </div>
           </div>
         </section>
+
+
+        {/* FAQ Section */}
+        <section id="FAQ" className="px-5 md:pt-10 mb-10 border-t border-gray-200 py-5">
+        <div className="container mx-auto">
+            <div className="flex flex-col text-center w-full mb-10">
+              <div className="flex flex-col items-center leading-7 text-center text-gray-900 border-0 border-gray-200">
+                <h2 id="team" className="box-border m-0 text-3xl font-semibold leading-tight tracking-tight text-black border-solid sm:text-4xl md:text-5xl">
+                Frequently Asked Questions
+                </h2>
+              </div>
+              </div>
+              <ul className="basis-1/2">
+                {faqData.map((faq, index) => (
+                  <li key={index}>
+                    <button
+                      className="relative flex gap-2 items-center w-full py-5 text-base font-semibold text-left border-t md:text-lg border-base-content/10"
+                      aria-expanded={openIndex === index}
+                      onClick={() => toggleFAQ(index)}
+                    >
+                      <span className="flex-1 text-base-content">{faq.question}</span>
+                      <svg
+                        className={`flex-shrink-0 w-4 h-4 ml-auto fill-current transform transition-transform duration-200 ${
+                          openIndex === index ? "rotate-0" : ""
+                        }`}
+                        viewBox="0 0 16 16"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        {/* Horizontal line (always visible) */}
+                        <rect y="7" width="16" height="2" rx="1" />
+                        {/* Vertical line (visible only when FAQ is closed) */}
+                        <rect
+                          x="7"
+                          width="2"
+                          height="16"
+                          rx="1"
+                          className={`transition-opacity duration-200 ${
+                            openIndex === index ? "opacity-0" : "opacity-100"
+                          }`}
+                        />
+                      </svg>
+                    </button>
+                    <div
+                      className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                        openIndex === index ? "max-h-[500px]" : "max-h-0"
+                      }`}
+                    >
+                      <div className="pb-5 leading-relaxed">
+                        <div className="space-y-2 leading-relaxed">{faq.answer}</div>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
 
 
 
