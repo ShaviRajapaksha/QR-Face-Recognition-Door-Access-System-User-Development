@@ -6,6 +6,8 @@ import { ThemeProvider } from "../context/ThemeContext";
 import { UserContextProvider } from "../context/userContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+
+// User app pages
 import AboutUs from "./pages/AboutUs";
 import AppInfo from "./pages/AppInfo";
 import AskPermission from "./pages/AskPermission";
@@ -33,6 +35,28 @@ import FreeTrial from './pages/FreeTrial';
 import LimitedFeatures from './pages/LimitedFeatures';
 import UnLimitedFeatures from './pages/UnlimitedFeatures';
 import LandingPage from './pages/LandingPage';
+
+
+// Landing app pages
+import AboutUsLanding from "./pages-landing/AboutUsLanding";
+import AppInfoLanding from "./pages-landing/AppInfoLanding";
+import AskPermissionLanding from "./pages-landing/AskPermissionLanding";
+import ContactUsLanding from "./pages-landing/ContactUsLanding";
+import EntrancePageLanding from "./pages-landing/EntrancePageLanding";
+import HomeLanding from "./pages-landing/HomeLanding";
+import LanguagesLanding from "./pages-landing/LanguagesLanding";
+import MarkLeaveLanding from "./pages-landing/MarkLeaveLanding";
+import MyLogbookLanding from "./pages-landing/MyLogbookLanding";
+import MyPermissionsLanding from "./pages-landing/MyPermissionsLanding";
+import NotificationLanding from "./pages-landing/NotificationLanding";
+import ProfileLanding from "./pages-landing/ProfileLanding";
+import SettingsLanding from "./pages-landing/SettingsLanding";
+import ThemeToggleLanding from "./pages-landing/ThemeToggleLanding";
+import TypeCodeLanding from "./pages-landing/TypeCodeLanding";
+
+
+
+
 // axios.defaults.baseURL = import.meta.env.VITE_API_URL;
 axios.defaults.withCredentials = true;
 
@@ -67,6 +91,28 @@ function App() {
             <Route path="/freetrial" element={<FreeTrial />} />
             <Route path="/limitedfeatures" element={<LimitedFeatures />} />
             <Route path="/unlimitedfeatures" element={<UnLimitedFeatures />} />
+
+
+            {/* Landing Page User App */}
+            <Route path="/AboutUsLanding" element={<AboutUsLanding />} />
+            <Route path="/AppInfoLanding" element={<AppInfoLanding />} />
+            <Route path="/AskPermissionLanding" element={<AskPermissionLanding />} />
+            <Route path="/ContactUsLanding" element={<ContactUsLanding />} />
+            <Route path="/EntrancePageLanding" element={<EntrancePageLanding />} />
+            <Route path="/HomeLanding" element={<HomeLanding />} />
+            <Route path="/LanguagesLanding" element={<LanguagesLanding />} />
+            <Route path="/MarkLeaveLanding" element={<MarkLeaveLanding />} />
+            <Route path="/MyLogbookLanding" element={<MyLogbookLanding />} />
+            <Route path="/MyPermissionsLanding" element={<MyPermissionsLanding />} />
+            <Route path="/NotificationLanding" element={<NotificationLanding />} />
+            <Route path="/ProfileLanding" element={<ProfileLanding />} />
+            <Route path="/SettingsLanding" element={<SettingsLanding />} />
+            <Route path="/ThemeToggleLanding" element={<ThemeToggleLanding />} />
+            <Route path="/TypeCodeLanding" element={<TypeCodeLanding />} />
+
+
+
+
 
             <Route
               path="/home"

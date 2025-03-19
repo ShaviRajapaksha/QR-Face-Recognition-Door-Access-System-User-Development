@@ -13,7 +13,8 @@ export const UserContextProvider = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation(); // Get the current route
 
-  const allowedPaths = ['/signin', '/limitedfeatures', '/unlimitedfeatures', '/freetrial']; // Add more pages as needed
+  const allowedPaths = ['/signin', '/limitedfeatures', '/unlimitedfeatures', '/freetrial', "/AboutUsLanding", "/AppInfoLanding", "/AskPermissionLanding", "/ChangePasswordLanding", "/ChangeUsernameLanding", "/ContactUsLanding", "/EntrancePageLanding", "/ForgotPasswordLanding", "/HomeLanding", "/LanguagesLanding", "/MarkLeaveLanding", "/MyLogbookLanding", "/MyPermissionsLanding", "/NotificationLanding", "/ProfileLanding", "/ProfilePictureUploadLanding", "/ResetPasswordLanding", "/SettingsLanding", "/SignInLanding", "/SuccessLanding", "/ThemeToggleLanding", "/TypeCodeLanding", "/FreeTrialLanding", "/LimitedFeaturesLanding", "/UnLimitedFeaturesLanding", "/LandingPageLanding"
+  ]; // Add more pages as needed
 
   useEffect(() => {
     const fetchUser = async () => {
