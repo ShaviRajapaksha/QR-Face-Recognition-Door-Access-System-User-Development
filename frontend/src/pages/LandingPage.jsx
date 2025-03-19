@@ -230,7 +230,7 @@ const features = [
                 ))}
 
                 {/* Login and Try For Free Buttons */}
-                <li className="border-b border-gray-200 lg:border-0">
+                <li className="border-gray-200 lg:border-0">
                   <a href="/signin" className="block py-2 pl-3 pr-4 text-gray-700 lg:p-0 hover:text-[#319dd7]">
                     Login
                   </a>
@@ -248,12 +248,12 @@ const features = [
 
           {/* Main Heading */}
           <h1 className="mx-auto max-w-4xl font-display text-4xl sm:text-7xl font-bold tracking-normal 
-                        text-white-300 dark:text-gray-300 leading-tight px-4">
+                        text-white-300 leading-tight px-4">
             Modernize Door Access with  
             <br className="block sm:hidden" /> {/* Forces new line on mobile */}
-            <span className="relative block sm:inline text-[#184b81] dark:text-[#184b81]/80">
+            <span className="relative block sm:inline text-[#184b81] ">
               <svg aria-hidden="true" viewBox="0 0 418 42" 
-                  className="absolute top-2/3 left-0 h-[0.58em] w-full fill-[#319dd7] dark:fill-[#319dd7]/60" 
+                  className="absolute top-2/3 left-0 h-[0.58em] w-full fill-[#319dd7]" 
                   preserveAspectRatio="none">
                 <path d="M203.371.916c-26.013-2.078-76.686 1.963-124.73 9.946L67.3 12.749C35.421 18.062 18.2 21.766 6.004 25.934 1.244 27.561.828 27.778.874 28.61c.07 1.214.828 1.121 9.595-1.176 9.072-2.377 17.15-3.92 39.246-7.496C123.565 7.986 157.869 4.492 195.942 5.046c7.461.108 19.25 1.696 19.17 2.582-.107 1.183-7.874 4.31-25.75 10.366-21.992 7.45-35.43 12.534-36.701 13.884-2.173 2.308-.202 4.407 4.442 4.734 2.654.187 3.263.157 15.593-.780 35.401-2.686 57.944-3.488 88.365-3.143 46.327.526 75.721 2.23 130.788 7.584 19.787 1.924 20.814 1.98 24.557 1.332l.066-.011c1.201-.203 1.53-1.825.399-2.335-2.911-1.31-4.893-1.604-22.048-3.261-57.509-5.556-87.871-7.36-132.059-7.842-23.239-.254-33.617-.116-50.627.674-11.629.540-42.371 2.494-46.696 2.967-2.359.259 8.133-3.625 26.504-9.810 23.239-7.825 27.934-10.149 28.304-14.005 .417-4.348-3.529-6-16.878-7.066Z"></path>
               </svg>
@@ -262,7 +262,7 @@ const features = [
           </h1>
 
           {/* Subheading */}
-          <h2 className="mx-auto mt-5 max-w-5xl text-lg text-center sm:text-center dark:text-gray-300 px-5 mb-5 py-5">
+          <h2 className="mx-auto mt-5 max-w-5xl text-lg text-center sm:text-center px-5 mb-5 py-5">
             Our advanced QR and Face Recognition technology offers a streamlined, contactless solution for door entry management. Enjoy enhanced security and convenience with a smart, efficient system that grants access instantly, ensuring peace of mind for your property or business.
           </h2>
 
@@ -293,7 +293,7 @@ const features = [
             User-Friendly Interface with Dark Mode for a Better Experience
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-lg text-center sm:text-left text-gray-500 dark:text-gray-300 px-5 mb-5">
+          <p className="mx-auto mt-5 max-w-xl text-lg text-center sm:text-left text-gray-500 px-5 mb-5">
             Explore our intuitive user interface that simplifies door entry management. Enjoy effortless setup and smooth operation for both administrators and users.
           </p>
 
@@ -380,7 +380,7 @@ const features = [
         </section>
 
        {/* Banner Section */}
-        <section class="container mx-auto my-20 px-5 py-24 bg-[#184b81] rounded-lg text-center text-white">
+        <section class="container mx-auto my-20 px-5 py-24 bg-[#184b81] lg:rounded-lg sm:rounded-none text-center text-white">
             <h3 className="text-5xl font-semibold">Ready to grow your business?</h3>
             <p className="mt-8 text-xl font-light">Streamline operations and boost efficiency with easy-to-use solutions.
             </p>
@@ -410,12 +410,11 @@ const features = [
                 <div className="border border-slate-200 rounded-lg shadow-sm divide-y divide-slate-200">
                     <div className="p-6">
                         <h2 className="text-xl leading-6 font-bold text-slate-900">Starter Plan</h2>
-                        <p className="mt-2 text-base text-slate-700 leading-tight">For new makers who want to fine-tune and test an
-                            idea.</p>
+                        <p className="mt-2 text-base text-slate-700 leading-tight">For new clients who want to get an idea about our system User Interface.</p>
                         <p className="mt-8">
-                            <span className="text-4xl font-bold text-slate-900 tracking-tighter">$0</span>
+                            <span className="text-4xl font-bold text-slate-900 tracking-tighter">$5</span>
 
-                            <span className="text-base font-medium text-slate-500">/mo</span>
+                            <span className="text-base font-medium text-slate-500"> Only</span>
                         </p><a href="/freetrial"
                             className="mt-8 block w-full bg-[#184b81] hover:bg-[#319dd7] rounded-md py-2 text-sm font-semibold text-white text-center">Start Free Trial</a>
                     </div>
@@ -429,7 +428,7 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Maximum admins limited to One</span>
+                                <span className="text-base text-slate-700">Offer all User Interfaces in User app and Admin app</span>
                             </li>
                             <li className="flex space-x-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
@@ -447,7 +446,7 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Admin can create five users</span>
+                                <span className="text-base text-slate-700">Maximum admin creation limited to One</span>
                             </li>
                             <li className="flex space-x-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
@@ -590,11 +589,11 @@ const features = [
               <p className="text-base text-slate-700 text-justify mt-4">
                 As part of SLT's mission to empower Sri Lankan businesses, SecurePass AI offers an advanced and seamless way to manage access to rooms and facilities, ensuring enhanced security, ease of use, and improved workflows.
               </p>
-              <h2 className="text-lg font-semibold text-gray-800 mb-3 dark:text-slate-100 mt-5">Our Mission</h2>
+              <h2 className="text-lg font-semibold text-gray-800 mb-3 mt-5">Our Mission</h2>
               <p className="text-base text-slate-700 text-justify">
                 To revolutionize room access management by providing businesses with a hassle-free, efficient, and modern solution that promotes smooth workflows and eliminates the need for physical tools.
               </p>
-              <h2 className="text-lg font-semibold text-gray-800 mb-3 dark:text-slate-100 mt-5">Our Vision</h2>
+              <h2 className="text-lg font-semibold text-gray-800 mb-3 mt-5">Our Vision</h2>
               <p className="text-base text-slate-700 text-justify">
                 Our vision is to deliver a secure, user-friendly, and efficient room access system that simplifies access management for enterprises. By integrating QR code and facial recognition technology, we aim to help Sri Lankan businesses enhance workplace security, streamline daily operations, and transition to a more modern and digital approach, reducing the dependence on physical tools.
               </p>

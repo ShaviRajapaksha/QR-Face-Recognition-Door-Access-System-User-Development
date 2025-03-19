@@ -1,4 +1,6 @@
 import avatar from "../assets/avatar.png";
+import login from "../assets-landing/login.png";
+import { useNavigate } from "react-router-dom";
 import logo_landing from "../assets/logo_landing.png";
 import UI4 from "../assets/UI4.jpg";
 import logo from "../assets/logo.png";
@@ -14,15 +16,7 @@ import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
 
 export default function FreeTrial() {
 
-
-const [formData, setFormData] = useState({
-  company: '',
-  address: '',
-  admins: {
-    admin1: { firstName: '', lastName: '', email: '' },
-    admin2: { firstName: '', lastName: '', email: '' }
-  }
-});
+  const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
 const features = [
@@ -35,66 +29,7 @@ const features = [
 ];
 
 
-  const testimonials = [
-    { text: "Reduced our security costs by 40%", author: "Tech Corp CIO" },
-    { text: "Most reliable access system we've used", author: "SecureCo CTO" }
-  ];
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-  
-    try {
-      const response = await fetch('api/guest/create-company-request', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.company,
-          address: formData.address,
-          admins: [
-            formData.admins.admin1,
-            formData.admins.admin2
-          ]
-        }),
-      });
-  
-      const data = await response.json(); // Add this line to parse the response
-  
-      if (!response.ok) {
-        throw new Error(data.error || 'Submission failed');
-      }
-  
-      // Clear form on success
-      setFormData({
-        company: '',
-        address: '',
-        admins: {
-          admin1: { firstName: '', lastName: '', email: '' },
-          admin2: { firstName: '', lastName: '', email: '' }
-        }
-      });
-  
-      // Success toast - now using the properly parsed data
-      toast.success(data.message || 'Company request created successfully!', {
-        duration: 4000,
-        position: 'top-center',
-        icon: '✅',
-      });
-  
-    } catch (error) {
-      // Improved error handling
-      const errorMessage = error.message || 'Failed to submit request. Please try again.';
-      toast.error(errorMessage, {
-        duration: 4000,
-        position: 'top-center',
-        icon: '❌',
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+ 
 
  // Import icons
 
@@ -122,7 +57,7 @@ const features = [
               {/* Right Side: Buttons & Mobile Menu */}
               <div className="hidden md:flex items-center space-x-10">
                 <button className="text-[#184b81] hover:text-[#319dd7]">Login</button>
-                <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/signin'}>
+                <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/freetrial'}>
                   Try For Free
                 </button>
               </div>
@@ -140,7 +75,7 @@ const features = [
 
 
                 {/* Login and Try For Free Buttons */}
-                <li className="border-b border-gray-200 lg:border-0">
+                <li className=" border-gray-200 lg:border-0">
                   <a href="/signin" className="block py-2 pl-3 pr-4 text-gray-700 lg:p-0 hover:text-[#319dd7]">
                     Login
                   </a>
@@ -151,167 +86,90 @@ const features = [
           </div>
         </nav>     
       
-{/* Request Form Section */}
-    <section className="bg-blue-900 text-white py-20">
-         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-           <div className="text-center mb-12">
-             <h2 className="text-3xl font-bold mb-4">Get Started Free Trial Version</h2>
-             <p className="text-blue-200">Set up your company's secure access system today</p>
-           </div>
-          
-           <form onSubmit={handleSubmit} className="space-y-6">
-             {/* Company Information */}
-             <div className="grid md:grid-cols-2 gap-6">
-               <input
-                type="text"
-                placeholder="Company Name"
-                className="p-3 rounded-lg bg-blue-800 border border-blue-700"
-                required
-                value={formData.company}
-                onChange={(e) => setFormData({...formData, company: e.target.value})}
-              />
-              <input
-                type="text"
-                placeholder="Company Address"
-                className="p-3 rounded-lg bg-blue-800 border border-blue-700"
-                required
-                value={formData.address}
-                onChange={(e) => setFormData({...formData, address: e.target.value})}
-              />
+        <div class="max-h-lvh  bg-gray-100 text-gray-900 flex justify-center">
+    <div class="max-w-screen-xl m-0 sm:m-10 bg-white shadow sm:rounded-lg flex justify-center flex-1">
+        <div class="lg:w-1/2 xl:w-6/12 p-6 sm:p-12">
+            <div>
             </div>
+            <div class="mt-12 flex flex-col items-center">
+                <h1 class="text-2xl xl:text-3xl font-extrabold">
+                    Sign up
+                </h1>
+                <div class="w-full flex-1 mt-8">
+                    <div class="flex flex-col items-center">
+                        <button onClick={() => navigate('#')}
+                            class="w-full max-w-xs font-bold shadow-sm rounded-lg py-3 bg-[#184b8171] text-gray-800 flex items-center justify-center transition-all duration-300 ease-in-out focus:outline-none hover:shadow focus:shadow-sm focus:shadow-outline">
+                            <div class="bg-white p-2 rounded-full">
+                                <svg class="w-4" viewBox="0 0 533.5 544.3">
+                                    <path
+                                        d="M533.5 278.4c0-18.5-1.5-37.1-4.7-55.3H272.1v104.8h147c-6.1 33.8-25.7 63.7-54.4 82.7v68h87.7c51.5-47.4 81.1-117.4 81.1-200.2z"
+                                        fill="#4285f4" />
+                                    <path
+                                        d="M272.1 544.3c73.4 0 135.3-24.1 180.4-65.7l-87.7-68c-24.4 16.6-55.9 26-92.6 26-71 0-131.2-47.9-152.8-112.3H28.9v70.1c46.2 91.9 140.3 149.9 243.2 149.9z"
+                                        fill="#34a853" />
+                                    <path
+                                        d="M119.3 324.3c-11.4-33.8-11.4-70.4 0-104.2V150H28.9c-38.6 76.9-38.6 167.5 0 244.4l90.4-70.1z"
+                                        fill="#fbbc04" />
+                                    <path
+                                        d="M272.1 107.7c38.8-.6 76.3 14 104.4 40.8l77.7-77.7C405 24.6 339.7-.8 272.1 0 169.2 0 75.1 58 28.9 150l90.4 70.1c21.5-64.5 81.8-112.4 152.8-112.4z"
+                                        fill="#ea4335" />
+                                </svg>
+                            </div>
+                            <span class="ml-4">
+                                Sign Up with Google
+                            </span>
+                        </button>
+                        <button onClick={() => navigate('/HomeLanding')}
+                            class="mt-5 w-full max-w-xs font-bold shadow-sm rounded-lg py-3 bg-[#184b8171] text-gray-800 flex items-center justify-center transition-all duration-300 ease-in-out focus:outline-none hover:shadow focus:shadow-sm focus:shadow-outline">
+                            <span class="ml-4">
+                                Try User App
+                            </span>
+                        </button>
+                        <button onClick={() => navigate('/HomeLanding')}
+                            class="mt-5 w-full max-w-xs font-bold shadow-sm rounded-lg py-3 bg-[#184b8171] text-gray-800 flex items-center justify-center transition-all duration-300 ease-in-out focus:outline-none hover:shadow focus:shadow-sm focus:shadow-outline">
+                            <span class="ml-4">
+                                Try Admin App
+                            </span>
+                        </button>
 
-            {/* Admin 1 Details */}
-            <div className="bg-blue-800 p-6 rounded-xl">
-              <h3 className="text-lg font-semibold mb-4">Primary Admin Details</h3>
-              <div className="grid md:grid-cols-3 gap-4">
-                <input
-                  type="text"
-                  placeholder="First Name"
-                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
-                  required
-                  value={formData.admins.admin1.firstName}
-                  onChange={(e) => setFormData({
-                    ...formData,
-                    admins: {
-                      ...formData.admins,
-                      admin1: {
-                        ...formData.admins.admin1,
-                        firstName: e.target.value
-                      }
-                    }
-                  })}
-                />
-                <input
-                  type="text"
-                  placeholder="Last Name"
-                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
-                  required
-                  value={formData.admins.admin1.lastName}
-                  onChange={(e) => setFormData({
-                    ...formData,
-                    admins: {
-                      ...formData.admins,
-                      admin1: {
-                        ...formData.admins.admin1,
-                        lastName: e.target.value
-                      }
-                    }
-                  })}
-                />
-                <input
-                  type="email"
-                  placeholder="Admin Email"
-                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
-                  required
-                  value={formData.admins.admin1.email}
-                  onChange={(e) => setFormData({
-                    ...formData,
-                    admins: {
-                      ...formData.admins,
-                      admin1: {
-                        ...formData.admins.admin1,
-                        email: e.target.value
-                      }
-                    }
-                  })}
-                />
-              </div>
+                    </div>
+
+                    <div class="my-12 border-b text-center">
+                        <div
+                            class="leading-none px-2 inline-block text-sm text-gray-600 tracking-wide font-medium bg-white transform translate-y-1/2">
+                            Or sign up with e-mail
+                        </div>
+                    </div>
+
+                    <div class="mx-auto max-w-xs">
+                        <input
+                            class="w-full px-8 py-4 rounded-lg font-medium bg-gray-100 border border-gray-200 placeholder-gray-500 text-sm focus:outline-none focus:border-gray-400 focus:bg-white"
+                            type="email" placeholder="Email" />
+                        <input
+                            class="w-full px-8 py-4 rounded-lg font-medium bg-gray-100 border border-gray-200 placeholder-gray-500 text-sm focus:outline-none focus:border-gray-400 focus:bg-white mt-5"
+                            type="password" placeholder="Password" />
+                        <button
+                            class="mt-5 tracking-wide font-semibold bg-[#184b81] text-gray-100 w-full py-4 rounded-lg hover:bg-[#319dd7] transition-all duration-300 ease-in-out flex items-center justify-center focus:shadow-outline focus:outline-none">
+                            <svg class="w-6 h-6 -ml-2" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                                <circle cx="8.5" cy="7" r="4" />
+                                <path d="M20 8v6M23 11h-6" />
+                            </svg>
+                            <span class="ml-3">
+                                Sign Up
+                            </span>
+                        </button>
+                    </div>
+                </div>
             </div>
-
-            {/* Admin 2 Details */}
-            {/* <div className="bg-blue-800 p-6 rounded-xl">
-              <h3 className="text-lg font-semibold mb-4">Secondary Admin Details</h3>
-              <div className="grid md:grid-cols-3 gap-4">
-                <input
-                  type="text"
-                  placeholder="First Name"
-                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
-                  required
-                  value={formData.admins.admin2.firstName}
-                  onChange={(e) => setFormData({
-                    ...formData,
-                    admins: {
-                      ...formData.admins,
-                      admin2: {
-                        ...formData.admins.admin2,
-                        firstName: e.target.value
-                      }
-                    }
-                  })}
-                />
-                <input
-                  type="text"
-                  placeholder="Last Name"
-                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
-                  required
-                  value={formData.admins.admin2.lastName}
-                  onChange={(e) => setFormData({
-                    ...formData,
-                    admins: {
-                      ...formData.admins,
-                      admin2: {
-                        ...formData.admins.admin2,
-                        lastName: e.target.value
-                      }
-                    }
-                  })}
-                />
-                <input
-                  type="email"
-                  placeholder="Admin Email"
-                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
-                  required
-                  value={formData.admins.admin2.email}
-                  onChange={(e) => setFormData({
-                    ...formData,
-                    admins: {
-                      ...formData.admins,
-                      admin2: {
-                        ...formData.admins.admin2,
-                        email: e.target.value
-                      }
-                    }
-                  })}
-                />
-              </div>
-            </div> */}
-
-            
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className={`w-full ${
-                isSubmitting ? 'bg-blue-400' : 'bg-blue-600 hover:bg-blue-700'
-              } text-white py-4 rounded-lg font-semibold transition-colors`}
-            >
-              {isSubmitting ? 'Submitting...' : 'Request for Free Trial'}
-            </button>
-            
-          </form>
         </div>
-      </section>
+          
+        <img src={login} alt="login" className="rounded-3xl w-136 px-5 py-5 hidden md:block" />
 
+
+    </div>
+</div>
 
       {/* Footer Section */}  
       <footer className="bg-[#184b81] text-white py-8">
