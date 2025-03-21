@@ -54,7 +54,15 @@ import SettingsLanding from "./pages-landing/SettingsLanding";
 import ThemeToggleLanding from "./pages-landing/ThemeToggleLanding";
 import TypeCodeLanding from "./pages-landing/TypeCodeLanding";
 
-
+//landing page admin app
+import Dashboard from "./pages-landing-admin/admin.Dashboard";
+import Users from "./pages-landing-admin/admin.Users";
+import UserProfile from "./pages-landing-admin/admin.UserProfile";
+import Doors from "./pages-landing-admin/admin.Doors";
+import DoorDetails from "./pages-landing-admin/admin.DoorDetails";
+import QRGenerator from "./pages-landing-admin/admin.QRGenerator";
+import adminSettings from "./pages-landing-admin/admin.Settings";
+import adminProfile from "./pages-landing-admin/admin.Profile";
 
 
 // axios.defaults.baseURL = import.meta.env.VITE_API_URL;
@@ -111,7 +119,16 @@ function App() {
             <Route path="/TypeCodeLanding" element={<TypeCodeLanding />} />
 
 
-
+          {/* Landing page admin app */}
+          <Route path="/admin" element={<Dashboard />} />
+          <Route path="/admin.dashboard" element={<Dashboard /> }/>
+          <Route path="/admin.users" element={<Users />} />
+          <Route path="/admin.usersprofile" element={<UserProfile />} />
+          <Route path="/admin.doors" element={<Doors />} />
+          <Route path="/admin.doorsprofile" element={<DoorDetails />} />
+          <Route path="/admin.create-door" element={<QRGenerator />} />
+          <Route path="/admin.settings" element={<adminSettings />} />
+          <Route path="/admin.profile" element={<adminProfile /> } />
 
 
             <Route
