@@ -125,7 +125,7 @@ export default function MarkLeave() {
   
       if (exitResponse.data.success) {
         toast.success("Exit time updated successfully!");
-        navigate("/"); // Redirect to home page
+        navigate('/home'); // Redirect to home page
   
         // Step 2.1: Manually update the `latestLog` state with the new exit time
         setLatestLog((prevLog) => ({
@@ -167,7 +167,7 @@ export default function MarkLeave() {
     <div>
       {/* Title Section */}
       <div className="title flex items-center space-x-2 mb-8 dark:text-white">
-        <Link to="/">
+        <Link to="/home">
           <GoChevronLeft className="cursor-pointer" />
         </Link>
         <span className="font-semibold">Leave</span>
