@@ -369,7 +369,7 @@ const Checkout = () => {
                         <span className="font-medium">{checkoutAttributes.order_id || "Generating..."}</span>
                       </div>
                       <div className="flex justify-between pb-4 border-b border-gray-200">
-                        <span className="text-gray-600">Item:</span>
+                        <span className="text-gray-600">package price:</span>
                         <span className="font-medium">{checkoutAttributes.items || "Not set"}</span>
                       </div>
                       <div className="flex justify-between pb-4 border-b border-gray-200">

@@ -119,7 +119,6 @@ function App() {
             <Route path="/ThemeToggleLanding" element={<ThemeToggleLanding />} />
             <Route path="/TypeCodeLanding" element={<TypeCodeLanding />} />
             <Route path="/checkout" element={<Checkout />} />
-            <Route path="/notify/:id" element={<PaymentSucess />} />
             <Route path="/notify" element={<PaymentSucess />} />
 
 
