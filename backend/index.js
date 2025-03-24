@@ -35,6 +35,7 @@ app.use('/api/door', require('./routes/doorRoutes'));
 app.use('/api/permission', require('./routes/permissionRoutes'))
 app.use('/api/contactus', require('./routes/contactRoutes'))
 app.use('/api/history', require('./routes/historyRoutes'));
+app.use('/api/payment', require('./routes/paymentRoute'));	
 
 const port =process.env.PORT;
 app.listen(port, () =>{console.log(`Server is running on port ${port}`)});
