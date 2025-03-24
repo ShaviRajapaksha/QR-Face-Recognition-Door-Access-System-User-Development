@@ -35,7 +35,8 @@ import FreeTrial from './pages/FreeTrial';
 import LimitedFeatures from './pages/LimitedFeatures';
 import UnLimitedFeatures from './pages/UnlimitedFeatures';
 import LandingPage from './pages/LandingPage';
-
+import Checkout from "./pages/payment/Checkout";
+import PaymentSucess from "./pages/payment/PaymentSucess";
 
 // Landing app pages
 import AboutUsLanding from "./pages-landing/AboutUsLanding";
@@ -117,6 +118,8 @@ function App() {
             <Route path="/SettingsLanding" element={<SettingsLanding />} />
             <Route path="/ThemeToggleLanding" element={<ThemeToggleLanding />} />
             <Route path="/TypeCodeLanding" element={<TypeCodeLanding />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/notify" element={<PaymentSucess />} />
 
 
           {/* Landing page admin app */}
