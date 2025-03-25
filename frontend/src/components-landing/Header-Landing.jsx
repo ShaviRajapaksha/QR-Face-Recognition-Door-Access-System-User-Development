@@ -33,7 +33,7 @@ function LandingPageHeader() {
 
               {/* Right Side: Buttons & Mobile Menu */}
               <div className="hidden md:flex items-center space-x-10">
-                <button className="text-[#184b81] hover:text-[#319dd7]">Login</button>
+                <button className="text-[#184b81] hover:text-[#319dd7]" onClick={() => window.location.href = '/signin'}>Login</button>
                 <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/freetrial'}>
                   Try For Free
                 </button>
@@ -51,9 +51,9 @@ function LandingPageHeader() {
               <ul className="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
                 {/* Login and Try For Free Buttons */}
                 <li className=" border-gray-200 lg:border-0">
-                  <a href="/signin" className="block py-2 pl-3 pr-4 text-gray-700 lg:p-0 hover:text-[#319dd7]">
+                  <button href="/signin" className="block py-2 pl-3 pr-4 text-gray-700 lg:p-0 hover:text-[#319dd7]" onClick={() => window.location.href = '/signin'}>
                     Login
-                  </a>
+                  </button>
                 </li>
               </ul>
             </div>
