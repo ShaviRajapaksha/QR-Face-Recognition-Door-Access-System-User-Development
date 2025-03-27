@@ -7,6 +7,7 @@ import { HashLink as Link } from 'react-router-hash-link';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { LockClosedIcon, UserIcon, UserGroupIcon, ChartBarIcon, DevicePhoneMobileIcon, QrCodeIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import { toast, Toaster } from 'react-hot-toast';
+import Swal from 'sweetalert2'
 import { Menu, X } from "lucide-react";
 import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
 import axios from 'axios';
@@ -67,7 +68,12 @@ const features = [
     e.preventDefault();
   
     if (!validateAdmins()) {
-      alert("All admin fields must be filled out.");
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "All admin fields must be filled out."
+      });
+      
       return;
     }
   
@@ -80,11 +86,21 @@ const features = [
       });
   
       console.log('Response:', response.data);
-      alert(response.data.message || "Company created successfully!");
+      Swal.fire({
+        title: "Company created successfully!",
+        icon: "success",
+        draggable: true
+      });
+      
     } catch (error) {
       console.error('Error creating company:', error.response || error);
       const errorMsg = error.response ? error.response.data.error || error.response.data.message : 'Something went wrong!';
-      alert(`Error: ${errorMsg}`);
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: `Error: ${errorMsg}`
+      });
+      
     }
     setIsSubmitting(true);
   };
@@ -148,7 +164,7 @@ const features = [
     <section className="bg-blue-900 text-white py-20">
          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
            <div className="text-center mb-12">
-             <h2 className="text-3xl font-bold mb-4">Get Started Limited Plan</h2>
+             <h2 className="text-3xl font-bold mb-4">Get Started Starter Plan</h2>
              <p className="text-blue-200">Set up your company's secure access system today</p>
            </div>
           

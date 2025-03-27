@@ -193,7 +193,7 @@ const features = [
               {/* Right Side: Buttons & Mobile Menu */}
               <div className="hidden md:flex items-center space-x-10">
                 <button className="text-[#184b81] hover:text-[#319dd7]">Login</button>
-                <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/freetrial'}>
+                <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = "/trialform"}>
                   Try For Free
                 </button>
               </div>
@@ -415,7 +415,7 @@ const features = [
                             <span className="text-4xl font-bold text-slate-900 tracking-tighter">$5</span>
 
                             <span className="text-base font-medium text-slate-500"> Only</span>
-                        </p><a href="/freetrial"
+                        </p><a href="/limitedfeatures"
                             className="mt-8 block w-full bg-[#184b81] hover:bg-[#319dd7] rounded-md py-2 text-sm font-semibold text-white text-center">Start Free Trial</a>
                     </div>
                     <div className="pt-6 pb-8 px-6">
@@ -468,7 +468,7 @@ const features = [
                             <span className="text-4xl font-bold text-slate-900 tracking-tighter">$20</span>
 
                             <span className="text-base font-medium text-slate-500">/mo</span>
-                        </p><a href="/limitedfeatures"
+                        </p><a href="/unlimitedfeatures"
                             className="mt-8 block w-full bg-[#184b81] hover:bg-[#319dd7] rounded-md py-2 text-sm font-semibold text-white text-center">Register now</a>
                     </div>
                     <div className="pt-6 pb-8 px-6">
@@ -521,7 +521,7 @@ const features = [
                             <span className="text-4xl font-bold text-slate-900 tracking-tighter">$40</span>
 
                             <span className="text-base font-medium text-slate-500">/mo</span>
-                        </p><a href="/unlimitedfeatures"
+                        </p><a href="/unlimited365features"
                             className="mt-8 block w-full bg-[#184b81] hover:bg-[#319dd7] rounded-md py-2 text-sm font-semibold text-white text-center">Register now</a>
                     </div>
                     <div className="pt-6 pb-8 px-6">

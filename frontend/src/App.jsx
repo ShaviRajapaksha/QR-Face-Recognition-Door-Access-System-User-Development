@@ -32,8 +32,10 @@ import Success from "./pages/Success";
 import ThemeToggle from "./pages/ThemeToggle";
 import TypeCode from "./pages/TypeCode";
 import FreeTrial from './pages/FreeTrial';
+import TrialForm from './pages/TrialForm';
 import LimitedFeatures from './pages/LimitedFeatures';
 import UnLimitedFeatures from './pages/UnlimitedFeatures';
+import UnLimited365Features from "./pages/Unlimited365Features";
 import LandingPage from './pages/LandingPage';
 import Checkout from "./pages/payment/Checkout";
 import PaymentSucess from "./pages/payment/PaymentSucess";
@@ -98,9 +100,10 @@ function App() {
 
             <Route path="/" element={<LandingPage />} />
             <Route path="/freetrial" element={<FreeTrial />} />
+            <Route path="/trialform" element={<TrialForm />} />
             <Route path="/limitedfeatures" element={<LimitedFeatures />} />
             <Route path="/unlimitedfeatures" element={<UnLimitedFeatures />} />
-
+            <Route path="/unlimited365features" element={<UnLimited365Features />} />
 
             {/* Landing Page User App */}
             <Route path="/AboutUsLanding" element={<AboutUsLanding />} />
