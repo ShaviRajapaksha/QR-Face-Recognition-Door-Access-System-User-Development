@@ -14,6 +14,7 @@ export default defineConfig({
       '/entrance': {
         target: 'https://securegate.slt.lk',
         changeOrigin: true,
+        secure: false,
         rewrite: (path) => path.replace(/^\/entrance/, ''),
       },
     },

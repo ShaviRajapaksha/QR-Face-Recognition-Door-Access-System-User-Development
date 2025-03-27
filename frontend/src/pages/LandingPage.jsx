@@ -9,7 +9,11 @@ import { LockClosedIcon, UserIcon, UserGroupIcon, ChartBarIcon, DevicePhoneMobil
 import { toast, Toaster } from 'react-hot-toast';
 import { Menu, X } from "lucide-react";
 import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
-
+import img1 from "../assets/Our Group/Chathura_Dissanayake.jpg";
+import img2 from "../assets/Our Group/Yoosuf_Aathil.jpg";
+import img3 from "../assets/Our Group/Shavindu_Rajapaksha.jpg";
+import img4 from "../assets/Our Group/Mohamed_Afraar.jpg";
+import img5 from "../assets/Our Group/Rashmi_Kavindya.jpeg";
 
 
 export default function LandingPage() {
@@ -192,8 +196,8 @@ const features = [
 
               {/* Right Side: Buttons & Mobile Menu */}
               <div className="hidden md:flex items-center space-x-10">
-                <button className="text-[#184b81] hover:text-[#319dd7]">Login</button>
-                <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = "/trialform"}>
+                <button className="text-[#184b81] hover:text-[#319dd7]" onClick={() => window.location.href = '/signin'}>Login</button>
+                <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/freetrial'}>
                   Try For Free
                 </button>
               </div>
@@ -231,9 +235,9 @@ const features = [
 
                 {/* Login and Try For Free Buttons */}
                 <li className="border-gray-200 lg:border-0">
-                  <a href="/signin" className="block py-2 pl-3 pr-4 text-gray-700 lg:p-0 hover:text-[#319dd7]">
+                  <button href="/signin" className="block py-2 pl-3 pr-4 text-gray-700 lg:p-0 hover:text-[#319dd7]" onClick={() => window.location.href = '/signin'}>
                     Login
-                  </a>
+                  </button>
                 </li>
               </ul>
             </div>
@@ -621,7 +625,7 @@ const features = [
 
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                  <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
+                  <img src={img1} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
                     <h2 className="text-gray-900 title-font font-medium px-4">Chathura Dissanayake</h2>
                     <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer, DevOps</p>
@@ -630,7 +634,7 @@ const features = [
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                  <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
+                  <img src={img3} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
                     <h2 className="text-gray-900 title-font font-medium px-4">Shavindu Rajapaksha</h2>
                     <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer, DevOps</p>
@@ -639,7 +643,7 @@ const features = [
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                  <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
+                  <img src={img2} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
                     <h2 className="text-gray-900 title-font font-medium px-4">Yoosuf Aathil</h2>
                     <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer</p>
@@ -648,7 +652,7 @@ const features = [
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                  <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
+                  <img src={img4} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
                     <h2 className="text-gray-900 title-font font-medium px-4">Mohamed Afraar</h2>
                     <p className="text-gray-500 px-4">UI/UX Designer, Frontend Developer, QA Tester</p>
@@ -675,7 +679,7 @@ const features = [
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                  <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
+                  <img src={img5} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
                     <h2 className="text-gray-900 title-font font-medium px-4">Rashmi Kavindya</h2>
                     <p className="text-gray-500 px-4">DevOps</p>
