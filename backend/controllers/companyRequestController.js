@@ -1,5 +1,6 @@
 const bcrypt = require('bcrypt');
 const CompanyRequest = require('../models/CompanyRequest');
+const payment = require('../models/payment');
 
 // Create Company Request
 const createCompanyRequest = async (req, res) => {

@@ -10,13 +10,14 @@ import { toast, Toaster } from 'react-hot-toast';
 import { Menu, X } from "lucide-react";
 import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
 import axios from 'axios';
-
+import { useNavigate } from 'react-router-dom';
 
 export default function LimitedFeatures() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [companyName, setCompanyName] = useState('');
   const [address, setAddress] = useState('');
   const [admins, setAdmins] = useState([{ firstName: '', lastName: '', email: '' }]);
+  const navigate = useNavigate(); // Add this line
 
   const handleChange = (e, index, field) => {
     const value = e.target.value;
@@ -81,6 +82,9 @@ const features = [
   
       console.log('Response:', response.data);
       alert(response.data.message || "Company created successfully!");
+      
+      // Navigate to checkout page with package details
+      navigate('/checkout', { state: { packageName: 'Essential Plan', price: 6000 } });
     } catch (error) {
       console.error('Error creating company:', error.response || error);
       const errorMsg = error.response ? error.response.data.error || error.response.data.message : 'Something went wrong!';

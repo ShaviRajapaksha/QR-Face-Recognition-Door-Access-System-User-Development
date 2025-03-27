@@ -81,6 +81,9 @@ const features = [
   
       console.log('Response:', response.data);
       alert(response.data.message || "Company created successfully!");
+      // Navigate to checkout page with package details
+      navigate('/checkout', { state: { packageName: 'Essential Plan', price: 12000 } });
+
     } catch (error) {
       console.error('Error creating company:', error.response || error);
       const errorMsg = error.response ? error.response.data.error || error.response.data.message : 'Something went wrong!';

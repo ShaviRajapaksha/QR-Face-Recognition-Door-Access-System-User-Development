@@ -1,30 +1,69 @@
 const Payment = require('../models/payment');
 
 exports.processPayment = async (req, res) => {
-  const { orderId, amount, currency } = req.body;
-
-  if (!orderId || !amount || !currency) {
-    return res.status(400).json({ message: 'Order ID, amount, and currency are required' });
-  }
-
   try {
-    const payment = new Payment({
-      orderId,
+    const {
+      paymentID,
       amount,
       currency,
-      status: 'pending'
+      paymentMethod,
+      billingFirstName,
+      billingLastName,
+      billingPhone,
+      billingEmail,
+      billingAddress,
+      billingCity,
+      billingCountry,
+    } = req.body;
+
+    // Validate required fields
+    if (
+      !paymentID ||
+      !amount ||
+      !currency ||
+      !paymentMethod ||
+      !billingFirstName ||
+      !billingLastName ||
+      !billingPhone ||
+      !billingEmail ||
+      !billingAddress ||
+      !billingCity ||
+      !billingCountry
+    ) {
+      return res.status(400).json({ error: "All fields are required." });
+    }
+
+    // Save payment details to the database
+    const paymentRecord = new Payment({
+      orderId: paymentID,
+      amount,
+      currency,
+      paymentMethod,
+      billingFirstName,
+      billingLastName,
+      billingPhone,
+      billingEmail,
+      billingAddress,
+      billingCity,
+      billingCountry,
+      createdAt: new Date(),
     });
 
-    await payment.save();
+    await paymentRecord.save(); // Save to the database
 
-    res.status(201).json({ message: 'Payment processing', payment });
+    // Respond with success
+    res.status(201).json({
+      message: "Payment processed successfully.",
+      paymentID,
+    });
   } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message });
+    console.error("Error processing payment:", error);
+    res.status(500).json({ error: "Internal server error." });
   }
 };
 
 exports.paymentSuccess = async (req, res) => {
-  const orderId = req.query.order_id;
+  const orderId = req.params.orderId; // Use req.params to get the orderId
   if (!orderId) {
     return res.status(400).json({ message: 'Order ID is missing' });
   }
@@ -41,5 +80,39 @@ exports.paymentSuccess = async (req, res) => {
     res.status(200).json({ message: 'Payment successful', orderId: orderId });
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
+  }
+};
+
+exports.checkPaymentIdExists = async (req, res) => {
+  try {
+    let uniquePaymentId;
+    let attempts = 0;
+    const MAX_ATTEMPTS = 5;
+
+    do {
+      // Generate timestamp-based ID with random suffix
+      const timestampPart = Date.now().toString(); // 13-digit timestamp
+      const randomPart = Math.floor(100 + Math.random() * 900).toString(); // 3-digit random number
+      uniquePaymentId = timestampPart + randomPart; // 16-digit total
+
+      attempts++;
+      
+      // Safety check to prevent infinite loops
+      if(attempts > MAX_ATTEMPTS) {
+        throw new Error('Max attempts reached generating payment ID');
+      }
+
+    } while (await Payment.exists({ orderId: uniquePaymentId }));
+
+    res.status(200).json({
+      uniquePaymentId,
+      message: 'Unique payment ID generated successfully'
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Server error',
+      error: error.message
+    });
   }
 };
