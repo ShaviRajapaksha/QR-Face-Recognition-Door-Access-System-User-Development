@@ -15,6 +15,7 @@ export default function TrialForm() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
+  const [registeredEmail, setRegisteredEmail] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const navigate = useNavigate();  // Initialize useNavigate
@@ -37,6 +38,9 @@ export default function TrialForm() {
         break;
       case 'email':
         setEmail(value);
+        break;
+        case 'registeredEmail':  // Updated case for registeredEmail
+        setRegisteredEmail(value);
         break;
       default:
         break;
@@ -112,6 +116,48 @@ export default function TrialForm() {
     }
   };
 
+  const handleNavigate = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+  
+    try {
+      // Check if email exists in the database
+      const response = await axios.post('/api/guest/check-email', { registeredEmail }, {
+        headers: { 'Content-Type': 'application/json' },
+      });
+  
+      // If the email exists and trial period is valid
+      if (response.data.message === 'Trial period is valid') {
+        Swal.fire({
+          title: "Email is available!",
+          icon: "success",
+          text: "You can proceed with this email.",
+        });
+  
+        // Navigate to the next page
+        navigate('/freetrial');  // Redirect to the next page after successful validation
+      } else {
+        // If trial has expired
+        Swal.fire({
+          icon: "error",
+          title: "Trial period expired",
+          text: "Your trial period has expired. Please contact support or sign up again.",
+        });
+      }
+      setIsSubmitting(false);
+    } catch (error) {
+      console.error('Error:', error.response || error);
+      const errorMsg = error.response ? error.response.data.error || error.response.data.message : 'Something went wrong!';
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: `Error: ${errorMsg}`,
+      });
+      setIsSubmitting(false);
+    }
+  };
+  
+  
   const [isOpen, setIsOpen] = useState(false);
   
   return (
@@ -166,6 +212,32 @@ export default function TrialForm() {
             <h2 className="text-3xl font-bold mb-4">Get Started Free Trial</h2>
             <p className="text-blue-200">Set up your company's secure access system today</p>
           </div>
+          <label className="text-lg font-semibold mb-4">Already Requested</label>
+          <form onSubmit={handleNavigate} className="space-y-6">
+            <div>
+              <input
+                type="email"
+                name="registeredEmail"
+                placeholder="E-mail"
+                required
+                value={registeredEmail}
+                onChange={handleChange}
+                disabled={isSubmitting}
+                className="w-full p-3 rounded-lg bg-blue-800 border border-blue-700 text-white focus:ring-2 focus:ring-blue-500 focus:outline-none disabled:bg-gray-400"
+              />
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className={`w-full ${isSubmitting ? 'bg-blue-400' : 'bg-blue-600 hover:bg-blue-700'} text-white py-4 rounded-lg font-semibold transition-colors`}
+            >
+              {isSubmitting ? 'Submitting...' : 'Check Email'}
+            </button>
+          </form>
+          <br></br>
+          <label className="text-lg font-semibold mb-4">Make new Request</label>
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Company Information */}
             <div className="grid md:grid-cols-2 gap-6">
