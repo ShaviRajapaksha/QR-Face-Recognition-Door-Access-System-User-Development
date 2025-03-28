@@ -30,7 +30,18 @@ const createCompanyRequest = async (req, res) => {
   try {
     const companyRequest = new CompanyRequest({ name, address, admins, package });
     await companyRequest.save();
-    res.status(201).json({ message: 'Company created successfully', companyRequest });
+
+    // Include the ObjectId in the response
+    res.status(201).json({
+      message: 'Company created successfully',
+      companyRequest: {
+        id: companyRequest._id, // ObjectId
+        name: companyRequest.name,
+        address: companyRequest.address,
+        admins: companyRequest.admins,
+        package: companyRequest.package,
+      },
+    });
   } catch (error) {
     console.error('Error creating company request:', error);
     res.status(500).json({ error: 'Server error' });

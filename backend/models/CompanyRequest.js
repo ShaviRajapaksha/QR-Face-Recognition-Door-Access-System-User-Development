@@ -12,7 +12,6 @@ const companyRequestSchema = new Schema(
         email: { type: String, required: true, unique: true } // Ensure emails are unique
       }
     ],
-    status: {type: String, default: 'Pending' },
     package: { type: String, required: true },
     payment: { type: Boolean, default: false },
   },

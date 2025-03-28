@@ -6,7 +6,7 @@ import { useLocation } from 'react-router-dom';
 
 const Checkout = () => {
   const location = useLocation();
-  const { packageName, price } = location.state || {};
+  const { packageName, price, companyId } = location.state || {};
 
   // State for the unique payment id and checkout attributes
   const [payId, setPayId] = useState("");
@@ -133,6 +133,7 @@ const Checkout = () => {
       setIsLoading(true);
       await axios.post("api/payment/", {
         paymentID: payId,
+        companyId: companyId,
         amount: checkoutAttributes.amount,
         currency: checkoutAttributes.currency,
         paymentMethod: "Payhere",

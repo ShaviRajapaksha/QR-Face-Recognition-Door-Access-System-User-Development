@@ -82,7 +82,7 @@ const features = [
       console.log('Response:', response.data);
       alert(response.data.message || "Company created successfully!");
       // Navigate to checkout page with package details
-      navigate('/checkout', { state: { packageName: 'Essential Plan', price: 12000 } });
+      navigate('/checkout', { state: { packageName: 'Essential Plan', price: 12000, companyId:response.data.companyRequest.id } });
 
     } catch (error) {
       console.error('Error creating company:', error.response || error);

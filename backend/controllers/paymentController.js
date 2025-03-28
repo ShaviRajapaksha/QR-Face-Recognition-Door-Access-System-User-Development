@@ -1,9 +1,11 @@
 const Payment = require('../models/payment');
+const CompanyRequest = require('../models/CompanyRequest');
 
 exports.processPayment = async (req, res) => {
   try {
     const {
       paymentID,
+      companyId,
       amount,
       currency,
       paymentMethod,
@@ -19,6 +21,7 @@ exports.processPayment = async (req, res) => {
     // Validate required fields
     if (
       !paymentID ||
+      !companyId ||
       !amount ||
       !currency ||
       !paymentMethod ||
@@ -36,6 +39,7 @@ exports.processPayment = async (req, res) => {
     // Save payment details to the database
     const paymentRecord = new Payment({
       orderId: paymentID,
+      companyId,
       amount,
       currency,
       paymentMethod,
@@ -69,16 +73,38 @@ exports.paymentSuccess = async (req, res) => {
   }
 
   try {
+    // Find the payment record by orderId
     const payment = await Payment.findOne({ orderId: orderId });
     if (!payment) {
       return res.status(404).json({ message: 'Payment not found' });
     }
 
+    // Update the payment status to 'completed'
     payment.status = 'completed';
     await payment.save();
 
-    res.status(200).json({ message: 'Payment successful', orderId: orderId });
+    // Retrieve the companyId from the payment record
+    const companyId = payment.companyId;
+
+    // Update the payment attribute in the CompanyRequest model
+    const companyRequest = await CompanyRequest.findOneAndUpdate(
+      { _id: companyId }, // Find the company request by companyId
+      { payment: true },  // Set the payment attribute to true
+      { new: true }       // Return the updated document
+    );
+
+    if (!companyRequest) {
+      return res.status(404).json({ message: 'Company request not found' });
+    }
+
+    // Respond with success
+    res.status(200).json({
+      message: 'Payment successful and company request updated',
+      orderId: orderId,
+      companyId: companyId,
+    });
   } catch (error) {
+    console.error('Error in paymentSuccess:', error);
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };

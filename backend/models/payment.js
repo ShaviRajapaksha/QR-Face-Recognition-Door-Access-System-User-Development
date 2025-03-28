@@ -6,6 +6,11 @@ const paymentSchema = new mongoose.Schema({
     required: true,
     unique: true
   },
+  companyId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'CompanyRequest',
+    required: true
+  },
   amount: {
     type: Number,
     required: true
