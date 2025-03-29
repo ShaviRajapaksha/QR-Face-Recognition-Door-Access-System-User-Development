@@ -2,8 +2,12 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Payhere, AccountCategory } from "@payhere-js-sdk/client";
 import md5 from "crypto-js/md5";
+import { useLocation } from 'react-router-dom';
 
 const Checkout = () => {
+  const location = useLocation();
+  const { packageName, price, companyId } = location.state || {};
+
   // State for the unique payment id and checkout attributes
   const [payId, setPayId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -12,14 +16,15 @@ const Checkout = () => {
     cancelUrl: "http://localhost:3001/notify",
     notifyUrl: "http://localhost:3001/notify",
     order_id: "",
-    items: "",
+    items: packageName || "",
     currency: "LKR",
-    amount: "",
+    amount: price || "",
     merchant_id: 1226643, // Replace with your merchant ID
     merchant_secret:
       "MjM3ODE4NDE0MzU5NzQ4NTM4MzI4NTAzMTE3NjUyODA1MzY4MjIw", // Replace with your merchant secret
     hash: "",
   });
+
   // State for customer details that will be manually entered
   const [customerAttributes, setCustomerAttributes] = useState({
     first_name: "",
@@ -40,29 +45,41 @@ const Checkout = () => {
   const generateUniqueId = async () => {
     try {
       setIsLoading(true);
-      // For the sake of demonstration, we simulate fetching existing IDs from an API
-      const response = await axios.get("http://localhost:5006/api/payment/");
-      const existingIds = response.data.data.map(
-        (payment) => payment.paymentID
-      );
+      const response = await axios.get('/api/payment/generateid'); // Ensure correct endpoint
+      console.log('Generated Order ID:', response.data.uniquePaymentId);
+      // Verify response structure matches your backend
+      if (!response.data?.uniquePaymentId) {
+        throw new Error('Invalid order ID format from server');
+      }
 
-      let newId;
-      do {
-        newId = Math.floor(1000 + Math.random() * 9000).toString();
-      } while (existingIds.includes(newId));
-      setPayId(newId);
-      // Update checkout attributes with new order id
-      setCheckoutAttributes((prev) => ({ ...prev, order_id: newId }));
+      const backendOrderId = response.data.uniquePaymentId;
+      
+      // Update both payId and checkoutAttributes
+      setPayId(backendOrderId);
+      setCheckoutAttributes(prev => ({
+        ...prev,
+        order_id: backendOrderId
+      }));
+
     } catch (error) {
-      console.error("Error generating unique ID:", error);
-      // Fallback if API call fails
-      const fallbackId = Math.floor(1000 + Math.random() * 9000).toString();
+      console.error('Order ID fetch failed:', error);
+      // Fallback mechanism
+      const fallbackId = Date.now().toString() + Math.floor(100 + Math.random() * 900);
       setPayId(fallbackId);
-      setCheckoutAttributes((prev) => ({ ...prev, order_id: fallbackId }));
+      setCheckoutAttributes(prev => ({
+        ...prev,
+        order_id: fallbackId
+      }));
+      // Show error to user
+      setError('Failed to get server-generated ID. Using temporary identifier.');
     } finally {
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    generateUniqueId();
+  }, []);
 
   useEffect(() => {
     generateUniqueId();
@@ -104,26 +121,19 @@ const Checkout = () => {
   // Form input handler for customer details and manual checkout inputs
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    // If the field belongs to checkout attributes (e.g., items or amount)
-    if (name === "items" || name === "amount") {
-      setCheckoutAttributes((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-    } else {
-      setCustomerAttributes((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-    }
+    setCustomerAttributes((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   // Payment submission function
   const addPayment = async () => {
     try {
       setIsLoading(true);
-      await axios.post("http://localhost:5006/api/payment/add", {
+      await axios.post("api/payment/", {
         paymentID: payId,
+        companyId: companyId,
         amount: checkoutAttributes.amount,
         currency: checkoutAttributes.currency,
         paymentMethod: "Payhere",
@@ -230,29 +240,26 @@ const Checkout = () => {
                 value={checkoutAttributes.hash}
               />
 
-              {/* Manual input fields for product/items and amount */}
+              {/* Display package name and amount */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="md:col-span-2">
-                  <label className="block text-gray-700 font-medium mb-1">Item Description</label>
+                  <label className="block text-gray-700 font-medium mb-1">Package Name</label>
                   <input
                     type="text"
                     name="items"
-                    onChange={handleInputChange}
-                    className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
-                    placeholder="Enter item description"
-                    required
+                    value={checkoutAttributes.items}
+                    readOnly
+                    className="w-full p-3 border border-gray-300 rounded-md bg-gray-100"
                   />
                 </div>
                 <div className="md:col-span-2">
                   <label className="block text-gray-700 font-medium mb-1">Amount (LKR)</label>
                   <input
                     type="number"
-                    step="0.01"
                     name="amount"
-                    onChange={handleInputChange}
-                    className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
-                    placeholder="Enter amount"
-                    required
+                    value={checkoutAttributes.amount}
+                    readOnly
+                    className="w-full p-3 border border-gray-300 rounded-md bg-gray-100"
                   />
                 </div>
               </div>
@@ -366,10 +373,12 @@ const Checkout = () => {
                     <div className="space-y-4">
                       <div className="flex justify-between pb-4 border-b border-gray-200">
                         <span className="text-gray-600">Order ID:</span>
-                        <span className="font-medium">{checkoutAttributes.order_id || "Generating..."}</span>
+                        <span className="font-medium">
+        {checkoutAttributes.order_id || "Generating..."}
+      </span>
                       </div>
                       <div className="flex justify-between pb-4 border-b border-gray-200">
-                        <span className="text-gray-600">package price:</span>
+                        <span className="text-gray-600">Package Name:</span>
                         <span className="font-medium">{checkoutAttributes.items || "Not set"}</span>
                       </div>
                       <div className="flex justify-between pb-4 border-b border-gray-200">

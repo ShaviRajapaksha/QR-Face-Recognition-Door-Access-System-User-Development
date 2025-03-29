@@ -1,11 +1,14 @@
 const express = require('express');
 const router = express.Router();
-const { processPayment, paymentSuccess } = require('../controllers/paymentController');
+const { processPayment, paymentSuccess, checkPaymentIdExists } = require('../controllers/paymentController');
 
 // Payment processing route
-router.post('/process', processPayment);
+router.post('/', processPayment);
 
 // Payment success route
-router.get('/notify', paymentSuccess);
+router.put('/succes/:orderId', paymentSuccess);
+
+//check existing payment is
+router.get('/generateid',checkPaymentIdExists);
 
 module.exports = router;
