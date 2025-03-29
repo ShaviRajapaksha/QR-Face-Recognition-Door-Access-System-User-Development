@@ -6,11 +6,48 @@ const paymentSchema = new mongoose.Schema({
     required: true,
     unique: true
   },
+  companyId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'CompanyRequest',
+    required: true
+  },
   amount: {
     type: Number,
     required: true
   },
   currency: {
+    type: String,
+    required: true
+  },
+  paymentMethod: {
+    type: String,
+    required: true
+  },
+  billingFirstName: {
+    type: String,
+    required: true
+  },
+  billingLastName: {
+    type: String,
+    required: true
+  },
+  billingPhone: {
+    type: String,
+    required: true
+  },
+  billingEmail: {
+    type: String,
+    required: true
+  },
+  billingAddress: {
+    type: String,
+    required: true
+  },
+  billingCity: {
+    type: String,
+    required: true
+  },
+  billingCountry: {
     type: String,
     required: true
   },
