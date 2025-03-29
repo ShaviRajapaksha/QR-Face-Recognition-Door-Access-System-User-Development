@@ -92,6 +92,9 @@ const features = [
         draggable: true
       });
       
+      // Navigate to checkout page with package details
+      navigate('/checkout', { state: { packageName: 'Premium Plan', price: 12000, companyId:response.data.companyRequest.id } });
+
     } catch (error) {
       console.error('Error creating company:', error.response || error);
       const errorMsg = error.response ? error.response.data.error || error.response.data.message : 'Something went wrong!';
