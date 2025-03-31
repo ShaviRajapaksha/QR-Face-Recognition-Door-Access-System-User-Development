@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { FaCheckCircle, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
+import { Button } from 'react-scroll';
 
 const PaymentSuccess = () => {
   const location = useLocation();
@@ -89,7 +90,9 @@ const PaymentSuccess = () => {
               </p>
               <p className="text-sm text-gray-500">A confirmation email has been sent to your registered address.</p>
             </div>
-
+            <div className="mb-6">
+            <a  href='/'> Back to Home</a> 
+            </div>
             <div className="border-t pt-6">
               <h3 className="text-sm font-semibold text-gray-600 mb-3">Need Help?</h3>
               <div className="flex justify-center space-x-6">

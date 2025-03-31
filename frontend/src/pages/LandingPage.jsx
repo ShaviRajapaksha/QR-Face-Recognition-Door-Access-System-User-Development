@@ -617,77 +617,79 @@ const features = [
 
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <a href="https://www.linkedin.com/in/chathura-dissanayake/" target="_blank" rel="noopener noreferrer">
                 <img src={img1} alt="Profile" className="w-14 h-14 object-cover rounded-full" />
-                </a>
                   <div className="flex-grow">
+                  <a href="https://www.linkedin.com/in/chathura-dissanayake/" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Chathura Dissanayake</h2>
+                  </a>
                     <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer, DevOps</p>
                   </div>
                 </div>
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <a href="http://www.linkedin.com/in/shavindu-rajapaksha-953007223" target="_blank" rel="noopener noreferrer">
                   <img src={img3} className="w-14 h-14 object-cover rounded-full" />
-                </a>
                   <div className="flex-grow">
-                    <h2 className="text-gray-900 title-font font-medium px-4">Shavindu Rajapaksha</h2>
+                  <a href="http://www.linkedin.com/in/shavindu-rajapaksha-953007223" target="_blank" rel="noopener noreferrer">
+                  <h2 className="text-gray-900 title-font font-medium px-4 cursor-pointer">
+                    Shavindu Rajapaksha
+                  </h2>
+                </a>
                     <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer, DevOps</p>
                   </div>
                 </div>
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <a href="https://www.linkedin.com/in/yoosuf-aathil/" target="_blank" rel="noopener noreferrer">
                   <img src={img2} className="w-14 h-14 object-cover rounded-full" />
-                </a>
                   <div className="flex-grow">
+                  <a href="https://www.linkedin.com/in/yoosuf-aathil/" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Yoosuf Aathil</h2>
+                    </a>
                     <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer</p>
                   </div>
                 </div>
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <a href="https://www.linkedin.com/in/mohamed-afraar/" target="_blank" rel="noopener noreferrer">
                   <img src={img4} className="w-14 h-14 object-cover rounded-full" />
-                </a>  
                   <div className="flex-grow">
+                  <a href="https://www.linkedin.com/in/mohamed-afraar/" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Mohamed Afraar</h2>
+                    </a>
                     <p className="text-gray-500 px-4">UI/UX Designer, Frontend Developer, QA Tester</p>
                   </div>
                 </div>
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <a href="https://www.linkedin.com/in/ravindukarunarathne/" target="_blank" rel="noopener noreferrer"> 
                   <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
-                </a> 
                   <div className="flex-grow">
+                  <a href="https://www.linkedin.com/in/ravindukarunarathne/" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Ravindu Rashmika</h2>
+                    </a>
                     <p className="text-gray-500 px-4">Full Stack Developer</p>
                   </div>
                 </div>
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <a href="" target="_blank" rel="noopener noreferrer">
                   <img src={img6} className="w-14 h-14 object-cover rounded-full" />
-                </a>  
                   <div className="flex-grow">
+                  <a href="" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Malisha Sandeep</h2>
+                    </a>
                     <p className="text-gray-500 px-4">Full Stack Developer</p>
                   </div>
                 </div>
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                <a href="https://lk.linkedin.com/in/rashmi-kavindya-8a8a4225b" target="_blank" rel="noopener noreferrer"> 
                   <img src={img5} className="w-14 h-14 object-cover rounded-full" />
-                </a>  
                   <div className="flex-grow">
+                  <a href="https://lk.linkedin.com/in/rashmi-kavindya-8a8a4225b" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Rashmi Kavindya</h2>
+                    </a>
                     <p className="text-gray-500 px-4">DevOps</p>
                   </div>
                 </div>
@@ -696,7 +698,9 @@ const features = [
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
                   <img src={img7} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
-                    <h2 className="text-gray-900 title-font font-medium px-4">Supipi Jayasinghe</h2>
+                  <a href="" target="_blank" rel="noopener noreferrer">
+                  <h2 className="text-gray-900 title-font font-medium px-4">Supipi Jayasinghe</h2>
+                  </a>
                     <p className="text-gray-500 px-4">QA Tester</p>
                   </div>
                 </div>
