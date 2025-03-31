@@ -4,7 +4,11 @@
     }
 
     handle_path /entrance/* {
-        reverse_proxy https://securegate.slt.lk
+        reverse_proxy https://securegate.slt.lk {
+            transport http {
+                tls_insecure_skip_verify
+            }
+        }
     }
 
     handle {
@@ -13,3 +17,4 @@
         file_server
     }
 }
+

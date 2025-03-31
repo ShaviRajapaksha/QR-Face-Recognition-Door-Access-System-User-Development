@@ -31,7 +31,7 @@ const SignIn = () => {
         toast.success('Logged in successfully');
         localStorage.setItem('token', data.token);
         setUser(data.user); // Store the user data in context
-        navigate('/'); // Redirect to the homepage
+        navigate('/home'); // Redirect to the homepage
       } else {
         toast.error('Login failed. No token received.');
       }

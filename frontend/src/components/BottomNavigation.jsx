@@ -19,7 +19,7 @@ const BottomNavigation = () => {
                 
                 
                 <button 
-                    onClick={() => navigate("/")} 
+                    onClick={() => navigate('/home')} 
                     className={`inline-flex flex-col items-center justify-center px-5 hover:bg-blue-200 dark:hover:bg-gray-800 
                         group ${location.pathname === "/" ? "text-blue-600 dark:text-blue-500" : "text-gray-500 dark:text-gray-400"
                     }`}>

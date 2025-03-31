@@ -6,6 +6,8 @@ import { ThemeProvider } from "../context/ThemeContext";
 import { UserContextProvider } from "../context/userContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 
+
+// User app pages
 import AboutUs from "./pages/AboutUs";
 import AppInfo from "./pages/AppInfo";
 import AskPermission from "./pages/AskPermission";
@@ -29,6 +31,42 @@ import SignIn from "./pages/SignIn";
 import Success from "./pages/Success";
 import ThemeToggle from "./pages/ThemeToggle";
 import TypeCode from "./pages/TypeCode";
+import FreeTrial from './pages/FreeTrial';
+import TrialForm from './pages/TrialForm';
+import LimitedFeatures from './pages/LimitedFeatures';
+import UnLimitedFeatures from './pages/UnlimitedFeatures';
+import UnLimited365Features from "./pages/Unlimited365Features";
+import LandingPage from './pages/LandingPage';
+import Checkout from "./pages/payment/Checkout";
+import PaymentSucess from "./pages/payment/PaymentSucess";
+
+// Landing app pages
+import AboutUsLanding from "./pages-landing/AboutUsLanding";
+import AppInfoLanding from "./pages-landing/AppInfoLanding";
+import AskPermissionLanding from "./pages-landing/AskPermissionLanding";
+import ContactUsLanding from "./pages-landing/ContactUsLanding";
+import EntrancePageLanding from "./pages-landing/EntrancePageLanding";
+import HomeLanding from "./pages-landing/HomeLanding";
+import LanguagesLanding from "./pages-landing/LanguagesLanding";
+import MarkLeaveLanding from "./pages-landing/MarkLeaveLanding";
+import MyLogbookLanding from "./pages-landing/MyLogbookLanding";
+import MyPermissionsLanding from "./pages-landing/MyPermissionsLanding";
+import NotificationLanding from "./pages-landing/NotificationLanding";
+import ProfileLanding from "./pages-landing/ProfileLanding";
+import SettingsLanding from "./pages-landing/SettingsLanding";
+import ThemeToggleLanding from "./pages-landing/ThemeToggleLanding";
+import TypeCodeLanding from "./pages-landing/TypeCodeLanding";
+
+//landing page admin app
+import Dashboard from "./pages-landing-admin/admin.Dashboard";
+import Users from "./pages-landing-admin/admin.Users";
+import UserProfile from "./pages-landing-admin/admin.UserProfile";
+import Doors from "./pages-landing-admin/admin.Doors";
+import DoorDetails from "./pages-landing-admin/admin.DoorDetails";
+import QRGenerator from "./pages-landing-admin/admin.QRGenerator";
+import adminSettings from "./pages-landing-admin/admin.Settings";
+import adminProfile from "./pages-landing-admin/admin.Profile";
+
 
 // axios.defaults.baseURL = import.meta.env.VITE_API_URL;
 axios.defaults.withCredentials = true;
@@ -60,8 +98,47 @@ function App() {
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/verify-code" element={<TypeCode />} />
 
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/freetrial" element={<FreeTrial />} />
+            <Route path="/trialform" element={<TrialForm />} />
+            <Route path="/limitedfeatures" element={<LimitedFeatures />} />
+            <Route path="/unlimitedfeatures" element={<UnLimitedFeatures />} />
+            <Route path="/unlimited365features" element={<UnLimited365Features />} />
+
+            {/* Landing Page User App */}
+            <Route path="/AboutUsLanding" element={<AboutUsLanding />} />
+            <Route path="/AppInfoLanding" element={<AppInfoLanding />} />
+            <Route path="/AskPermissionLanding" element={<AskPermissionLanding />} />
+            <Route path="/ContactUsLanding" element={<ContactUsLanding />} />
+            <Route path="/EntrancePageLanding" element={<EntrancePageLanding />} />
+            <Route path="/HomeLanding" element={<HomeLanding />} />
+            <Route path="/LanguagesLanding" element={<LanguagesLanding />} />
+            <Route path="/MarkLeaveLanding" element={<MarkLeaveLanding />} />
+            <Route path="/MyLogbookLanding" element={<MyLogbookLanding />} />
+            <Route path="/MyPermissionsLanding" element={<MyPermissionsLanding />} />
+            <Route path="/NotificationLanding" element={<NotificationLanding />} />
+            <Route path="/ProfileLanding" element={<ProfileLanding />} />
+            <Route path="/SettingsLanding" element={<SettingsLanding />} />
+            <Route path="/ThemeToggleLanding" element={<ThemeToggleLanding />} />
+            <Route path="/TypeCodeLanding" element={<TypeCodeLanding />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/notify" element={<PaymentSucess />} />
+
+
+          {/* Landing page admin app */}
+          <Route path="/admin" element={<Dashboard />} />
+          <Route path="/admin.dashboard" element={<Dashboard /> }/>
+          <Route path="/admin.users" element={<Users />} />
+          <Route path="/admin.usersprofile" element={<UserProfile />} />
+          <Route path="/admin.doors" element={<Doors />} />
+          <Route path="/admin.doorsprofile" element={<DoorDetails />} />
+          <Route path="/admin.create-door" element={<QRGenerator />} />
+          <Route path="/admin.settings" element={<adminSettings />} />
+          <Route path="/admin.profile" element={<adminProfile /> } />
+
+
             <Route
-              path="/"
+              path="/home"
               element={
                 <ProtectedRoute>
                   <Home />
