@@ -7,6 +7,7 @@ import { UserContext } from "../../context/userContext";
 import ApprovedPermissionCard from "../components/ApprovedPermissionCard";
 import DeniedPermissionCard from "../components/DeniedPermissionCard";
 import PendingPermissionCard from "../components/PendingPermissionCard";
+import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const MyPermissions = () => {
   const { user } = useContext(UserContext);
@@ -70,10 +71,10 @@ const MyPermissions = () => {
 
   return (
     <div>
-    
+            <ScrollToTop />
       <Toaster position="top-center" reverseOrder={false} />
         <div className="title flex items-center space-x-2 mb-8 dark:text-white">
-          <Link to="/">
+          <Link to="/home">
             <GoChevronLeft className="cursor-pointer" />
           </Link>
           <span className='font-semibold'>My Permissions</span>
