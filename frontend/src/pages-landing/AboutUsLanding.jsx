@@ -6,6 +6,14 @@ import FooterLanding from "../components-landing/Footer-Landing";
 import LandingPageHeader from "../components-landing/Header-Landing";
 import { toast, Toaster } from "react-hot-toast";
 import ScrollToTop from "../components-landing/ScrollToTop-Landing";
+import img1 from "../assets/Our Group/Chathura_Dissanayake.jpg";
+import img2 from "../assets/Our Group/Yoosuf_Aathil.jpg";
+import img3 from "../assets/Our Group/Shavindu_Rajapaksha.jpg";
+import img4 from "../assets/Our Group/Mohamed_Afraar.jpg";
+import img5 from "../assets/Our Group/Rashmi_Kavindya.jpeg";
+import nodp from "../assets/Our Group/no-dp.jpg";
+import img6 from "../assets/Our Group/Malisha_Sandeep.jpeg";
+import img7 from "../assets/Our Group/Supipi_Jayasinghe.jpeg";
 
 const AboutUs = () => {
   const navigate = useNavigate();
@@ -13,28 +21,6 @@ const AboutUs = () => {
     navigate(-1); // Go back to the previous page
   };
 
-  const items = [
-    { 
-      img: "https://github.com/chathuradissanayake/SecurePassAI-Developers/blob/main/Developers/Chathura_Dissanayake.jpg?raw=true", 
-      text: "Chathura Dissanayake", 
-      link: "https://www.linkedin.com/in/chathura-dissanayake/" 
-    },
-    { 
-      img: "https://github.com/chathuradissanayake/SecurePassAI-Developers/blob/main/Developers/Yoosuf_Aathil.jpg?raw=true", 
-      text: "Yoosuf Aathil", 
-      link: "https://www.linkedin.com/in/yoosuf-aathil/" 
-    },
-    { 
-      img: "https://github.com/chathuradissanayake/SecurePassAI-Developers/blob/main/Developers/Shavindu_Rajapaksha.jpg?raw=true", 
-      text: "Shavindu Rajapaksha", 
-      link: "http://www.linkedin.com/in/shavindu-rajapaksha-953007223" 
-    },
-    { 
-      img: "https://github.com/chathuradissanayake/SecurePassAI-Developers/blob/main/Developers/Mohamed_Afraar.jpg?raw=true", 
-      text: "Mohamed Afraar", 
-      link: "https://www.linkedin.com/in/mohamed-afraar/" 
-    },
-  ];
 
   return (
     <div className="min-h-screen bg-gray-50 mt-10 ">
@@ -70,25 +56,38 @@ const AboutUs = () => {
           Our mission is to deliver a secure, user-friendly, and efficient room access system that simplifies access management for enterprises. By integrating QR code and facial recognition technology, we aim to help Sri Lankan businesses enhance workplace security, streamline daily operations, and transition to a more modern and digital approach, reducing the dependence on physical tools.
       </p>
 
-      <h3 className="text-lg font-semibold text-gray-800 mb-3 dark:text-slate-100">Meet the Developers</h3>
-      <div className="flex justify-center rounded-full space-x-4 mt-6">
-        {items.map((item, index) => (
-          <div key={index} className="text-center">
-            <img
-              src={item.img}
-              alt={item.text}
-              className="w-36 h-36 object-cover rounded-md shadow-md"
-            />
-            <a 
-              href={item.link} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="mt-2 text-gray-500 hover:underline text-xs"
-            >
-              {item.text}
-            </a>
-          </div>
-        ))}
+      <h3 className="text-lg font-semibold text-gray-800 mb-3 dark:text-slate-100">Meet Our Team</h3>
+
+      {/* First Row */}
+      <div className="flex justify-center space-x-4 mt-6">
+        {[{ img: img1, name: "Chathura Dissanayake", link: "https://www.linkedin.com/in/chathura-dissanayake/" },
+          { img: img3, name: "Shavindu Rajapaksha", link: "http://www.linkedin.com/in/shavindu-rajapaksha-953007223" },
+          { img: img2, name: "Yoosuf Aathil", link: "https://www.linkedin.com/in/yoosuf-aathil/" },
+          { img: img4, name: "Mohamed Afraar", link: "https://www.linkedin.com/in/mohamed-afraar/" }].map((dev, index) => (
+            <div key={index} className="text-center">
+              <img src={dev.img} alt={dev.name} className="w-36 h-36 object-cover rounded-md shadow-md" />
+              <a href={dev.link} target="_blank" rel="noopener noreferrer" className="mt-2 text-gray-500 hover:underline text-xs">
+                {dev.name}
+              </a>
+            </div>
+          ))
+        }
+      </div>
+
+      {/* Second Row */}
+      <div className="flex justify-center space-x-4 mt-6">
+        {[{ img: img6, name: "Malisha Sandeep", link: "" },
+          { img: nodp, name: "Ravindu Rashmika", link: "https://www.linkedin.com/in/ravindukarunarathne/" },
+          { img: img5, name: "Rashmi Kavindya", link: "https://lk.linkedin.com/in/rashmi-kavindya-8a8a4225b" },
+          { img: img7, name: "Supipi Jayasinghe", link: "" }].map((dev, index) => (
+            <div key={index} className="text-center">
+              <img src={dev.img} alt={dev.name} className="w-36 h-36 object-cover rounded-md shadow-md" />
+              <a href={dev.link} target="_blank" rel="noopener noreferrer" className="mt-2 text-gray-500 hover:underline text-xs">
+                {dev.name}
+              </a>
+            </div>
+          ))
+        }
       </div>
     </div>
     </div>

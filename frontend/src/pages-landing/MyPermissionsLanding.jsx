@@ -14,7 +14,7 @@ export default function MyPermissions() {
   const [activeTab, setActiveTab] = useState("Pending");
 
   const dummyPermissions = [
-    { _id: "1", status: "Approved", name: "John Doe", roomName: "Main Entrance", location: "Building A", door: { roomName: "Main Entrance", doorCode: "1234" }, date: "2025-03-19", inTime: "09:00", outTime: "18:00", message: "Access for maintenance" },
+    { _id: "1", status: "Approved", name: "Kasun Perera", roomName: "Main Entrance", location: "Building A", door: { roomName: "Main Entrance", doorCode: "1234" }, date: "2025-03-19", inTime: "09:00", outTime: "18:00", message: "Access for maintenance" },
     { _id: "2", status: "Pending", name: "Jane Smith", roomName: "Side Gate", location: "Building B", door: { roomName: "Side Gate", doorCode: "5678" }, date: "2025-03-20", inTime: "10:00", outTime: "16:00", message: "Need access for delivery" },
     { _id: "3", status: "Rejected", name: "Alice Johnson", roomName: "Back Door", location: "Building C", door: { roomName: "Back Door", doorCode: "9101" }, date: "2025-03-18", inTime: "08:00", outTime: "17:00" },
   ];
