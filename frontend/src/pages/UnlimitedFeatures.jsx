@@ -11,9 +11,10 @@ import Swal from 'sweetalert2'
 import { Menu, X } from "lucide-react";
 import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
 import axios from "axios";
-
+import { useNavigate } from 'react-router-dom';
 
 export default function UnLimitedFeatures() {
+  const navigate = useNavigate(); // Add this line
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [companyName, setCompanyName] = useState('');
   const [address, setAddress] = useState('');
