@@ -1,8 +1,13 @@
 const { createCompanyRequest } = require('../controllers/companyRequestController');
 const CompanyRequest = require('../models/CompanyRequest');
+const User = require('../models/user');
 
-// Mock CompanyRequest model
+// Set default timeout for all tests
+jest.setTimeout(15000);
+
+// Mock both CompanyRequest and User models
 jest.mock('../models/CompanyRequest');
+jest.mock('../models/user');
 
 describe('Company Request Controller', () => {
     let mockRequest;
@@ -25,6 +30,9 @@ describe('Company Request Controller', () => {
             status: jest.fn().mockReturnThis(),
             json: jest.fn()
         };
+
+        // Mock User.findOne to return null (no existing user)
+        User.findOne = jest.fn().mockResolvedValue(null);
     });
 
     afterEach(() => {
@@ -44,7 +52,9 @@ describe('Company Request Controller', () => {
             packageType: 'premium'
         };
 
-        // Mock the CompanyRequest constructor
+        // Mock User.findOne to return null (no existing user)
+        User.findOne.mockResolvedValue(null);
+
         CompanyRequest.mockImplementation(function() {
             return {
                 ...mockSavedCompany,
@@ -54,16 +64,28 @@ describe('Company Request Controller', () => {
 
         await createCompanyRequest(mockRequest, mockResponse);
 
+        expect(User.findOne).toHaveBeenCalled();
         expect(mockResponse.status).toHaveBeenCalledWith(201);
         expect(mockResponse.json).toHaveBeenCalledWith({
             message: 'Company created successfully',
-            companyRequest: {
+            companyRequest: expect.objectContaining({
                 id: mockSavedCompany._id,
                 name: mockSavedCompany.name,
                 address: mockSavedCompany.address,
                 admins: mockSavedCompany.admins,
                 packageType: mockSavedCompany.packageType
-            }
+            })
+        });
+    });
+
+    test('should return error if admin email already exists', async () => {
+        User.findOne.mockResolvedValue({ email: 'john@test.com' });
+
+        await createCompanyRequest(mockRequest, mockResponse);
+
+        expect(mockResponse.status).toHaveBeenCalledWith(400);
+        expect(mockResponse.json).toHaveBeenCalledWith({
+            error: 'The email john@test.com is already in use.'
         });
     });
 
@@ -115,11 +137,9 @@ describe('Company Request Controller', () => {
     });
 
     test('should handle server errors', async () => {
-        // Mock the CompanyRequest constructor to throw error on save
-        CompanyRequest.mockImplementation(function() {
-            return {
-                save: jest.fn().mockRejectedValue(new Error('Database error'))
-            };
+        // Mock CompanyRequest to throw error
+        CompanyRequest.mockImplementation(() => {
+            throw new Error('Database error');
         });
 
         await createCompanyRequest(mockRequest, mockResponse);

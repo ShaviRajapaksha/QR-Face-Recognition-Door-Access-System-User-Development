@@ -11,9 +11,10 @@ import Swal from 'sweetalert2'
 import { Menu, X } from "lucide-react";
 import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
-
-export default function UnLimitedFeatures() {
+export default function UnLimited365Features() {
+  const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [companyName, setCompanyName] = useState('');
   const [address, setAddress] = useState('');
@@ -66,7 +67,8 @@ const features = [
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-  
+    setIsSubmitting(true);
+    
     if (!validateAdmins()) {
       Swal.fire({
         icon: "error",
@@ -105,7 +107,7 @@ const features = [
       });
       
     }
-    setIsSubmitting(true);
+    setIsSubmitting(false);
   };
 
 

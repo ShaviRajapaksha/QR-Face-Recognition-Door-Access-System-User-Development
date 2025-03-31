@@ -67,6 +67,7 @@ const features = [
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
   
     if (!validateAdmins()) {
       Swal.fire({
@@ -107,7 +108,7 @@ const features = [
       });
       
     }
-    setIsSubmitting(true);
+    setIsSubmitting(false);
   };
 
 
