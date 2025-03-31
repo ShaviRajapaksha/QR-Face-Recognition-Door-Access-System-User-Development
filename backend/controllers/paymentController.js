@@ -39,7 +39,7 @@ exports.processPayment = async (req, res) => {
     // Save payment details to the database
     const paymentRecord = new Payment({
       orderId: paymentID,
-      companyId,
+      companyRequestId: companyId,
       amount,
       currency,
       paymentMethod,
@@ -84,7 +84,7 @@ exports.paymentSuccess = async (req, res) => {
     await payment.save();
 
     // Retrieve the companyId from the payment record
-    const companyId = payment.companyId;
+    const companyId = payment.companyRequestId;
 
     // Update the payment attribute in the CompanyRequest model
     const companyRequest = await CompanyRequest.findOneAndUpdate(
