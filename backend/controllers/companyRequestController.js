@@ -4,7 +4,7 @@ const payment = require('../models/payment');
 
 // Create Company Request
 const createCompanyRequest = async (req, res) => {
-  const { name, address, admins, package } = req.body;
+  const { name, address, admins, packageType } = req.body;
 
   // Check for required fields
   if (!name) {
@@ -16,7 +16,7 @@ const createCompanyRequest = async (req, res) => {
   if (!admins || !Array.isArray(admins) || admins.length === 0) {
     return res.status(400).json({ error: 'At least one admin is required' });
   }
-  if (!package) {
+  if (!packageType) {
     return res.status(400).json({ error: 'Company package is required' });
   }
 
@@ -28,7 +28,7 @@ const createCompanyRequest = async (req, res) => {
   }
 
   try {
-    const companyRequest = new CompanyRequest({ name, address, admins, package });
+    const companyRequest = new CompanyRequest({ name, address, admins, packageType });
     await companyRequest.save();
 
     // Include the ObjectId in the response
@@ -39,7 +39,7 @@ const createCompanyRequest = async (req, res) => {
         name: companyRequest.name,
         address: companyRequest.address,
         admins: companyRequest.admins,
-        package: companyRequest.package,
+        packageType: companyRequest.packageType,
       },
     });
   } catch (error) {

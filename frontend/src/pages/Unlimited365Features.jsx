@@ -77,7 +77,7 @@ const features = [
       return;
     }
   
-    const data = { name: companyName, address, admins, package: 'Premium' };
+    const data = { name: companyName, address, admins, packageType: 'Premium' };
     console.log("Payload being sent to backend:", data);
   
     try {
