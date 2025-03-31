@@ -72,15 +72,15 @@ export default function MyLogbook() {
         />
 
         {/* Date Picker */}
-        <input
-          type={selectedDate ? "date" : "text"} // Dynamically switch between "text" and "date"
-          className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-800 dark:text-white dark:border-slate-600"
-          value={selectedDate}
-          onChange={(e) => setSelectedDate(e.target.value)}
-          onFocus={(e) => (e.target.type = "date")} // Switch to "date" on focus
-          onBlur={(e) => (e.target.type = selectedDate ? "date" : "text")} // Switch back if no date
-          placeholder="Select a date"
-        />
+      {/* Date Picker */}
+      <input
+        type="date"
+        className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-slate-800 dark:text-white dark:border-slate-600"
+        value={selectedDate}
+        onChange={(e) => setSelectedDate(e.target.value)}
+        placeholder="Select a date"
+      />
+
       </div>
       
 

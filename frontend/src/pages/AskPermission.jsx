@@ -4,6 +4,7 @@ import { toast } from 'react-hot-toast';
 import { GoChevronLeft } from "react-icons/go";
 import { useNavigate } from 'react-router-dom';
 import { UserContext } from "../../context/userContext";
+import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const AskPermission = () => {
   const { user } = useContext(UserContext);
@@ -150,6 +151,7 @@ const AskPermission = () => {
 
   return (
     <div>
+      <ScrollToTop />
       <div className="title flex items-center space-x-2 mb-8 dark:text-white">
         <GoChevronLeft className="cursor-pointer" onClick={handleBackNavigation} />
         <span className="font-semibold">Ask Permission</span>
