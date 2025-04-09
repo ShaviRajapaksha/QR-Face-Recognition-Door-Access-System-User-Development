@@ -77,6 +77,64 @@ export default function Notification() {
     }
   };
 
+  const handlePermissionClick = async (id) => {
+    try {
+      const token = localStorage.getItem("token");
+      await axios.put(`/api/permission/notification-status/${id}`, 
+        { notificationStatus: "read" },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+          withCredentials: true,
+        }
+      );
+      
+      // Update the local state to reflect the change immediately
+      setPermissions((prev) =>
+        prev.map((item) => (item._id === id ? { ...item, notificationStatus: "read" } : item))
+      );
+    } catch (error) {
+      console.error("Error updating permission notification status:", error);
+    }
+  };
+
+  // Helper function to determine the card class based on item type and status
+  const getCardClass = (item) => {
+    if (item.type === "permission") {
+      let baseClass = "p-5 rounded-lg shadow-md space-y-4 transition-all duration-300 ";
+      
+      // Base styling based on approval status
+      if (item.status === "Approved") {
+        baseClass += "bg-green-50 dark:bg-slate-700 ";
+        // Only add colored border for unread notifications
+        if (item.notificationStatus === "unread") {
+          baseClass += "border-l-4 border-green-500 ";
+        }
+      } else if (item.status === "Rejected") {
+        baseClass += "bg-red-50 dark:bg-slate-700 ";
+        // Only add colored border for unread notifications
+        if (item.notificationStatus === "unread") {
+          baseClass += "border-l-4 border-red-500 ";
+        }
+      } else {
+        baseClass += "bg-gray-100 dark:bg-slate-700 ";
+      }
+      
+      // Add unread styling if needed
+      if (item.notificationStatus === "unread") {
+        baseClass += "bg-blue-50 dark:bg-slate-600 ";
+      }
+      
+      return baseClass;
+    } else {
+      // For regular notifications
+      return `p-5 rounded-lg shadow-md space-y-4 transition-all duration-300 ${
+        item.userstatus === "unread" 
+          ? "bg-blue-50 dark:bg-slate-700 border-l-4 border-blue-500" 
+          : "bg-gray-100 dark:bg-slate-700"
+      }`;
+    }
+  };
+
   return (
     <div>
       <ScrollToTop />
@@ -105,30 +163,32 @@ export default function Notification() {
             combinedData.map((item, index) => (
               <div
                 key={index}
-                className={`p-5 rounded-lg shadow-md space-y-4 transition-all duration-300 
-                  ${item.type === "permission" ? 
-                    (item.status === "Approved" ? "bg-green-50 dark:bg-slate-700 border-l-4 border-green-500" : 
-                      item.status === "Rejected" ? "bg-red-50 dark:bg-slate-700 border-l-4 border-red-500" : "bg-gray-100 dark:bg-slate-700") : 
-                    (item.userstatus === "unread" ? "bg-blue-50 dark:bg-slate-700 border-l-4 border-blue-500" : "bg-gray-100 dark:bg-slate-700")}`}
-                // onClick={() => item.type === "notification" && handleNotificationClick(item._id)}
+                className={getCardClass(item)}
+                onClick={() => {
+                  if (item.type === "notification" && item.userstatus === "unread") {
+                    handleNotificationClick(item._id);
+                  } else if (item.type === "permission" && item.notificationStatus === "unread") {
+                    handlePermissionClick(item._id);
+                  }
+                }}
               >
-              <h2 className="text-lg font-bold text-slate-700 dark:text-slate-300 flex justify-between items-center">
-                {item.type === "permission" ? "Permission Request" : "Admin Response"}
-                {item.type === "permission" && item.door?.doorCode && (
-                  <span className="text-sm text-gray-500 dark:text-gray-300">
-                    {item.door.doorCode}
-                  </span>
-                )}
-              </h2>
-
+                <h2 className="text-lg font-bold text-slate-700 dark:text-slate-300 flex justify-between items-center">
+                  {item.type === "permission" ? "Permission Request" : "Admin Response"}
+                  {item.type === "permission" && item.door?.doorCode && (
+                    <span className="text-sm text-gray-500 dark:text-gray-300">
+                      {item.door.doorCode}
+                    </span>
+                  )}
+                </h2>
 
                 <div className="bg-gray-50 dark:bg-slate-800 p-4 rounded-md">
                   {item.type === "permission" ? (
                     <p className="text-sm text-gray-600 dark:text-gray-400">
-                    <span className="font-medium">
-                      Your request for {item.roomName} access is  
-                    </span> 
-                    <span className="font-semibold"> {item.status}.</span>                  </p>
+                      <span className="font-medium">
+                        Your request for {item.roomName} access is  
+                      </span> 
+                      <span className="font-semibold"> {item.status}.</span>
+                    </p>
                   ) : (
                     <p className="text-sm text-gray-600 dark:text-gray-400 pb-6">
                       <span className="font-medium">Message:</span> {item.message}
