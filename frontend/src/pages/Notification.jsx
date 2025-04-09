@@ -3,6 +3,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { GoChevronLeft } from "react-icons/go";
 import { Link } from "react-router-dom";
 import { UserContext } from "../../context/userContext";
+import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 export default function Notification() {
   const { user } = useContext(UserContext);
@@ -78,6 +79,7 @@ export default function Notification() {
 
   return (
     <div>
+      <ScrollToTop />
       <div className="title flex items-center space-x-2 mb-8 dark:text-white">
         <Link to="/home">
           <GoChevronLeft className="cursor-pointer" />
@@ -110,9 +112,15 @@ export default function Notification() {
                     (item.userstatus === "unread" ? "bg-blue-50 dark:bg-slate-700 border-l-4 border-blue-500" : "bg-gray-100 dark:bg-slate-700")}`}
                 // onClick={() => item.type === "notification" && handleNotificationClick(item._id)}
               >
-                <h2 className="text-lg font-bold text-slate-700 dark:text-slate-300">
-                  {item.type === "permission" ? "Permission Request" : "Admin Response"}
-                </h2>
+              <h2 className="text-lg font-bold text-slate-700 dark:text-slate-300 flex justify-between items-center">
+                {item.type === "permission" ? "Permission Request" : "Admin Response"}
+                {item.type === "permission" && item.door?.doorCode && (
+                  <span className="text-sm text-gray-500 dark:text-gray-300">
+                    {item.door.doorCode}
+                  </span>
+                )}
+              </h2>
+
 
                 <div className="bg-gray-50 dark:bg-slate-800 p-4 rounded-md">
                   {item.type === "permission" ? (
