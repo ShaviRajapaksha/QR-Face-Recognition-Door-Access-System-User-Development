@@ -18,22 +18,20 @@ const Home = () => {
   const { user } = useContext(UserContext);
   const navigate = useNavigate();
   
-  // Room and time tracking states
   const [logs, setLogs] = useState([]);
   const logsRef = useRef([]);
   const [roomLoading, setRoomLoading] = useState(true);
   
-  // Notification states
   const [notificationCount, setNotificationCount] = useState(0);
   const [permissionCount, setPermissionCount] = useState({ approved: 0, rejected: 0 });
   const [notificationLoading, setNotificationLoading] = useState(true);
   const [isDataFetched, setIsDataFetched] = useState(false);
   
-  // Separate error states
   const [roomError, setRoomError] = useState(null);
   const [notificationError, setNotificationError] = useState(null);
+  const [doorStatus, setDoorStatus] = useState(null);
+  const [doorStatusLoading, setDoorStatusLoading] = useState(true);
 
-  // Fetch notifications and permissions
   useEffect(() => {
     const fetchNotifications = async () => {
       if (!user?._id) {
@@ -45,7 +43,6 @@ const Home = () => {
         setNotificationLoading(true);
         const token = localStorage.getItem("token");
 
-        // Fetch permissions
         const permissionResponse = await axios.get("/api/permission/my-requests", {
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true,
@@ -57,7 +54,6 @@ const Home = () => {
           setPermissionCount({ approved: approvedCount, rejected: rejectedCount });
         }
 
-        // Fetch notifications
         const logResponse = await axios.get(`/api/contactus/user/${user._id}`);
         const logData = logResponse.data;
         const filteredNotificationCount = logData.filter(
@@ -77,7 +73,6 @@ const Home = () => {
     fetchNotifications();
   }, [user?._id]);
 
-  // Fetch room logs separately
   useEffect(() => {
     if (!user?.userId) {
       setRoomLoading(false);
@@ -111,11 +106,51 @@ const Home = () => {
     return latest;
   }, null);
 
+  useEffect(() => {
+    // Fetch door status when we have a latest log with a doorCode
+    const fetchDoorStatus = async () => {
+      if (!latestLog?.doorCode) {
+        setDoorStatusLoading(false);
+        return;
+      }
+
+      try {
+        setDoorStatusLoading(true);
+        const response = await fetch(`/status/apislt/api/user/btnstatus/${latestLog.doorCode}`);
+        if (!response.ok) {
+          throw new Error('Failed to fetch door status');
+        }
+        const data = await response.json();
+        setDoorStatus(data.status); // expect status as 1 (online) or 0 (offline)
+      } catch (error) {
+        console.error('Error fetching door status:', error);
+        setDoorStatus('error');
+      } finally {
+        setDoorStatusLoading(false);
+      }
+    };
+
+    if (latestLog?.doorCode) {
+      fetchDoorStatus();
+    }
+  }, [latestLog]);
+
+  const getStatusColor = () => {
+    if (doorStatusLoading) return 'bg-red-500';
+    if (doorStatus === 1) return 'bg-green-500'; // Online
+    if (doorStatus === 0) return 'bg-red-500'; // Offline// For unknown/error
+  };
+
+  const getStatusText = () => {
+    if (doorStatus === 1) return 'Online';
+    if (doorStatus === 0) return 'Offline';
+  };
+
+
   return (
     <div>
       <div>
         <ScrollToTop />
-        {/* Header */}
         <div className="flex justify-between items-center mb-4">
           <div>
             <p className="text-gray-500 dark:text-slate-400">Hello,</p>
@@ -148,7 +183,7 @@ const Home = () => {
             />
           </div>
         </div>
-        {/* Show message if face registration is not complete (user.faceCount = 0) */}
+
         {user?.faceCount === 0 && (
           <div className="bg-red-200 text-red-700 p-4 mb-6 rounded-lg">
             Face Registration not complete. Please complete the registration process.{" "}
@@ -160,24 +195,34 @@ const Home = () => {
             </button>
           </div>
         )}
-        {/* Room Information */}
+
         {roomLoading ? (
           <p className="text-center text-gray-500"></p>
         ) : roomError ? (
           <p className="text-center text-red-500">{roomError}</p>
         ) : latestLog ? (
           <div>
-            <p className="text-gray-600 dark:text-slate-300 mb-2">Dashboard</p>
-            <div className="bg-slate-700 dark:bg-slate-900 text-white rounded-lg p-4 mb-6">
-              <div className="flex justify-between items-center">
-                <span className="text-sm">
+            
+            <div className="flex justify-between items-center px-1 mb-3">
+            <p className="text-gray-600 dark:text-slate-300 ">Dashboard</p><span className="text-gray-600 dark:text-slate-300">
                   {new Date().toLocaleDateString("en-US", { 
                     weekday: "long", 
                     day: "numeric", 
                     month: "long" 
                   })}
                 </span>
-                <i className="fas fa-calendar-alt"></i>
+                
+              </div>
+            <div className="bg-slate-700 dark:bg-slate-900 text-white rounded-lg p-4 mb-6">
+
+              <div className="flex justify-between items-center mt-2">
+                <p>
+                  Door ID: {latestLog.doorCode || "Unknown Door"}{" "}
+                </p>
+                <div className="flex items-center gap-2">
+                  <span className={`inline-block w-3 h-3 rounded-full ${getStatusColor()}`}></span>
+                  <span className="text-base text-white">{getStatusText()}</span>
+                </div>
               </div>
               <p className="mt-2">Room: {latestLog.roomName || "Unknown Room"}</p>
               <p>
@@ -204,7 +249,6 @@ const Home = () => {
           <p className="text-center text-gray-500"></p>
         )}
 
-        {/* Dashboard Tabs */}
         <div className="space-y-4">
           <DashboardTab title="Go In" description="Scan the QR and Face" href="/entrancepage" image={goin} />
           <DashboardTab title="Leave" description="Mark the Leave" href="/markleave" image={leave} />
