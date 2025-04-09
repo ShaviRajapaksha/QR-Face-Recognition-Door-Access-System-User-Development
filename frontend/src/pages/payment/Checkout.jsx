@@ -8,13 +8,16 @@ const Checkout = () => {
   const location = useLocation();
   const { packageName, price, companyId } = location.state || {};
 
-  // State for the unique payment id and checkout attributes
+  // Use environment variables to dynamically set the BASE_URL
+  const BASE_URL = "http://localhost:3001" || "https://securepass.sltdigitallab.lk";
+
+  // State for the unique payment ID and checkout attributes
   const [payId, setPayId] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [checkoutAttributes, setCheckoutAttributes] = useState({
-    returnUrl: "http://localhost:3001/notify",
-    cancelUrl: "http://localhost:3001/notify",
-    notifyUrl: "http://localhost:3001/notify",
+    returnUrl: `${BASE_URL}/notify`,
+    cancelUrl: `${BASE_URL}/notify`,
+    notifyUrl: `${BASE_URL}/notify`,
     order_id: "",
     items: packageName || "",
     currency: "LKR",

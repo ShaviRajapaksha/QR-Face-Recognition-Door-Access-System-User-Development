@@ -135,8 +135,8 @@ const features = [
 
               {/* Right Side: Buttons & Mobile Menu */}
               <div className="hidden md:flex items-center space-x-10">
-                <button className="text-[#184b81] hover:text-[#319dd7]">Login</button>
-                <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/signin'}>
+                <a href="/signin" className="text-[#184b81] hover:text-[#319dd7]">Login</a>
+                <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/trialform'}>
                   Try For Free
                 </button>
               </div>

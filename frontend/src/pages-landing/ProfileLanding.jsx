@@ -79,7 +79,7 @@ const Profile = () => {
         </div>
         <div className="flex justify-between items-center py-2 border-b border-gray-300 cursor-pointer">
           <span className="text-gray-500 dark:text-slate-200">User Name</span>
-          <span className="text-gray-600 dark:text-slate-300">{user.firstName} {user.lastName}</span>
+          <span className="text-gray-600 dark:text-slate-300">Kasun Perera</span>
         </div>
         <div className="flex justify-between items-center py-2 border-b border-gray-300 cursor-pointer">
           <span className="text-gray-500 dark:text-slate-200">Password</span>

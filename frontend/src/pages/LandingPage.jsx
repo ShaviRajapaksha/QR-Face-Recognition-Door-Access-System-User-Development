@@ -14,7 +14,8 @@ import img2 from "../assets/Our Group/Yoosuf_Aathil.jpg";
 import img3 from "../assets/Our Group/Shavindu_Rajapaksha.jpg";
 import img4 from "../assets/Our Group/Mohamed_Afraar.jpg";
 import img5 from "../assets/Our Group/Rashmi_Kavindya.jpeg";
-
+import img6 from "../assets/Our Group/Malisha_Sandeep.jpeg";
+import img7 from "../assets/Our Group/Supipi_Jayasinghe.jpeg";
 
 export default function LandingPage() {
 
@@ -390,7 +391,7 @@ const features = [
             </p>
             <p className="mt-8">
             <button type="button" 
-            className="py-5 px-16 text-lg bg-[#267cae] hover:bg-[#319dd7] rounded-lg text-white" onClick={() => window.location.href = '/freetrial'}>
+            className="py-5 px-16 text-lg bg-[#267cae] hover:bg-[#319dd7] rounded-lg text-white" onClick={() => window.location.href = '/trialform'}>
               Register for Free Version
             </button>
             </p>
@@ -409,18 +410,18 @@ const features = [
             <p className="box-border mt-2 text-xl text-gray-900 border-solid sm:text-2xl">
             </p>
         </div>
-            <div
+        <div
                 className="mt-12 space-y-3 sm:mt-16 sm:space-y-0 sm:grid sm:grid-cols-3 sm:gap-6 md:max-w-5xl md:mx-auto xl:grid-cols-3">
                 <div className="border border-slate-200 rounded-lg shadow-sm divide-y divide-slate-200">
                     <div className="p-6">
                         <h2 className="text-xl leading-6 font-bold text-slate-900">Starter Plan</h2>
-                        <p className="mt-2 text-base text-slate-700 leading-tight">For new clients who want to get an idea about our system User Interface.</p>
+                        <p className="mt-2 text-base text-slate-700 leading-tight">Ideal for small businesses, offering an affordable monthly payment plan with limited features.</p>
                         <p className="mt-8">
-                            <span className="text-4xl font-bold text-slate-900 tracking-tighter">$5</span>
+                            <span className="text-4xl font-bold text-slate-900 tracking-tighter">5,000 LKR</span>
 
-                            <span className="text-base font-medium text-slate-500"> Only</span>
+                            <span className="text-base font-medium text-slate-500"> /mo</span>
                         </p><a href="/limitedfeatures"
-                            className="mt-8 block w-full bg-[#184b81] hover:bg-[#319dd7] rounded-md py-2 text-sm font-semibold text-white text-center">Start Free Trial</a>
+                            className="mt-8 block w-full bg-[#184b81] hover:bg-[#319dd7] rounded-md py-2 text-sm font-semibold text-white text-center">Register Now</a>
                     </div>
                     <div className="pt-6 pb-8 px-6">
                         <h3 className="text-sm font-bold text-slate-900 tracking-wide uppercase">What's included</h3>
@@ -432,7 +433,7 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Offer all User Interfaces in User app and Admin app</span>
+                                <span className="text-base text-slate-700">Limited features</span>
                             </li>
                             <li className="flex space-x-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
@@ -441,7 +442,7 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Maximum door creation limited to One</span>
+                                <span className="text-base text-slate-700">Maximum admin creation limited to Five</span>
                             </li>
                             <li className="flex space-x-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
@@ -450,26 +451,18 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Maximum admin creation limited to One</span>
-                            </li>
-                            <li className="flex space-x-3">
-                                <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
-                                    height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
-                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                                    <path d="M5 12l5 5l10 -10"></path>
-                                </svg>
-                                <span className="text-base text-slate-700">Real-time analytics</span>
+                                <span className="text-base text-slate-700">Maximum door creation limited to Twenty</span>
                             </li>
                         </ul>
                     </div>
                 </div>
+
                 <div className="border border-slate-200 rounded-lg shadow-sm divide-y divide-slate-200">
                     <div className="p-6">
                         <h2 className="text-xl leading-6 font-bold text-slate-900">Essential Plan </h2>
-                        <p className="mt-2 text-base text-slate-700 leading-tight">More suitable for small companies with low price limited features.</p>
+                        <p className="mt-2 text-base text-slate-700 leading-tight">Ideal for medium-sized businesses, offering an affordable monthly payment.</p>
                         <p className="mt-8">
-                            <span className="text-4xl font-bold text-slate-900 tracking-tighter">$20</span>
+                            <span className="text-4xl font-bold text-slate-900 tracking-tighter">8,000 LKR</span>
 
                             <span className="text-base font-medium text-slate-500">/mo</span>
                         </p><a href="/unlimitedfeatures"
@@ -494,7 +487,7 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Maximum admins limited to Five</span>
+                                <span className="text-base text-slate-700">Unlimited admins</span>
                             </li>
                             <li className="flex space-x-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
@@ -503,7 +496,7 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Maximum door creations limited to Twenty</span>
+                                <span className="text-base text-slate-700">Unlimited doors</span>
                             </li>
                             <li className="flex space-x-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
@@ -520,11 +513,11 @@ const features = [
                 <div className="border border-slate-200 rounded-lg shadow-sm divide-y divide-slate-200">
                     <div className="p-6">
                         <h2 className="text-xl leading-6 font-bold text-slate-900">Premium Plan</h2>
-                        <p className="mt-2 text-base text-slate-700 leading-tight">More suitable for huge companies including unlimited features.</p>
+                        <p className="mt-2 text-base text-slate-700 leading-tight">More suitable for large enterprises, offering unlimited features with an annual payment plan.</p>
                         <p className="mt-8">
-                            <span className="text-4xl font-bold text-slate-900 tracking-tighter">$40</span>
+                            <span className="text-4xl font-bold text-slate-900 tracking-tighter">80,000 LKR</span>
 
-                            <span className="text-base font-medium text-slate-500">/mo</span>
+                            <span className="text-base font-medium text-slate-500">/yr</span>
                         </p><a href="/unlimited365features"
                             className="mt-8 block w-full bg-[#184b81] hover:bg-[#319dd7] rounded-md py-2 text-sm font-semibold text-white text-center">Register now</a>
                     </div>
@@ -573,7 +566,6 @@ const features = [
             </div>
         </div>
         </section>
-
 
         {/* AboutUs Section */}
         <section id="About Us" className="pt-10 px-5 md:pt-10 ">
@@ -625,9 +617,11 @@ const features = [
 
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                  <img src={img1} className="w-14 h-14 object-cover rounded-full" />
+                <img src={img1} alt="Profile" className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
+                  <a href="https://www.linkedin.com/in/chathura-dissanayake/" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Chathura Dissanayake</h2>
+                  </a>
                     <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer, DevOps</p>
                   </div>
                 </div>
@@ -636,7 +630,11 @@ const features = [
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
                   <img src={img3} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
-                    <h2 className="text-gray-900 title-font font-medium px-4">Shavindu Rajapaksha</h2>
+                  <a href="http://www.linkedin.com/in/shavindu-rajapaksha-953007223" target="_blank" rel="noopener noreferrer">
+                  <h2 className="text-gray-900 title-font font-medium px-4 cursor-pointer">
+                    Shavindu Rajapaksha
+                  </h2>
+                </a>
                     <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer, DevOps</p>
                   </div>
                 </div>
@@ -645,7 +643,9 @@ const features = [
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
                   <img src={img2} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
+                  <a href="https://www.linkedin.com/in/yoosuf-aathil/" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Yoosuf Aathil</h2>
+                    </a>
                     <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer</p>
                   </div>
                 </div>
@@ -654,7 +654,9 @@ const features = [
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
                   <img src={img4} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
+                  <a href="https://www.linkedin.com/in/mohamed-afraar/" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Mohamed Afraar</h2>
+                    </a>
                     <p className="text-gray-500 px-4">UI/UX Designer, Frontend Developer, QA Tester</p>
                   </div>
                 </div>
@@ -663,16 +665,20 @@ const features = [
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
                   <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
-                    <h2 className="text-gray-900 title-font font-medium px-4">Malisha Sandeep</h2>
+                  <a href="https://www.linkedin.com/in/ravindukarunarathne/" target="_blank" rel="noopener noreferrer">
+                    <h2 className="text-gray-900 title-font font-medium px-4">Ravindu Rashmika</h2>
+                    </a>
                     <p className="text-gray-500 px-4">Full Stack Developer</p>
                   </div>
                 </div>
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                  <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
+                  <img src={img6} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
-                    <h2 className="text-gray-900 title-font font-medium px-4">Ravindu Rashmika</h2>
+                  <a href="" target="_blank" rel="noopener noreferrer">
+                    <h2 className="text-gray-900 title-font font-medium px-4">Malisha Sandeep</h2>
+                    </a>
                     <p className="text-gray-500 px-4">Full Stack Developer</p>
                   </div>
                 </div>
@@ -681,16 +687,20 @@ const features = [
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
                   <img src={img5} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
+                  <a href="https://lk.linkedin.com/in/rashmi-kavindya-8a8a4225b" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Rashmi Kavindya</h2>
+                    </a>
                     <p className="text-gray-500 px-4">DevOps</p>
                   </div>
                 </div>
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                  <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
+                  <img src={img7} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
-                    <h2 className="text-gray-900 title-font font-medium px-4">Supipi Jayas</h2>
+                  <a href="" target="_blank" rel="noopener noreferrer">
+                  <h2 className="text-gray-900 title-font font-medium px-4">Supipi Jayasinghe</h2>
+                  </a>
                     <p className="text-gray-500 px-4">QA Tester</p>
                   </div>
                 </div>
@@ -698,7 +708,6 @@ const features = [
             </div>
           </div>
         </section>
-
 
         {/* FAQ Section */}
         <section id="FAQ" className="px-5 md:pt-10 mb-10 border-t border-gray-200 py-5">

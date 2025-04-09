@@ -35,8 +35,8 @@ const UserList = () => {
   const dummyUsers = [
     {
       _id: '1',
-      firstName: 'John',
-      lastName: 'Doe',
+      firstName: 'Kasun',
+      lastName: 'Perera',
       userId: 'InSP/2023/001',
       email: 'john.doe@example.com',
       createdAt: '2023-10-01T14:30:00Z',

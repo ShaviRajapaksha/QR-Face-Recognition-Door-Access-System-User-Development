@@ -12,6 +12,7 @@ import permissions from "../assets/DashbordIcons/permissions.png";
 import settings from "../assets/DashbordIcons/settings.png";
 import DashboardTab from "../components/DashboardTab";
 import axios from "axios";
+import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const Home = () => {
   const { user } = useContext(UserContext);
@@ -113,6 +114,7 @@ const Home = () => {
   return (
     <div>
       <div>
+        <ScrollToTop />
         {/* Header */}
         <div className="flex justify-between items-center mb-4">
           <div>
