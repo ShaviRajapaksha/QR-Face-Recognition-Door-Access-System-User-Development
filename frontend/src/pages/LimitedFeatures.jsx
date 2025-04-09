@@ -67,6 +67,7 @@ const features = [
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
   
     if (!validateAdmins()) {
       Swal.fire({
@@ -78,7 +79,7 @@ const features = [
       return;
     }
   
-    const data = { name: companyName, address, admins, package: 'Essential' };
+    const data = { name: companyName, address, admins, packageType: 'Essential' };
     console.log("Payload being sent to backend:", data);
   
     try {
@@ -107,7 +108,7 @@ const features = [
       });
       
     }
-    setIsSubmitting(true);
+    setIsSubmitting(false);
   };
 
  // Import icons

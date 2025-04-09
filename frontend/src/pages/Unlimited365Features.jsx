@@ -11,9 +11,10 @@ import Swal from 'sweetalert2'
 import { Menu, X } from "lucide-react";
 import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
-
-export default function UnLimitedFeatures() {
+export default function UnLimited365Features() {
+  const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [companyName, setCompanyName] = useState('');
   const [address, setAddress] = useState('');
@@ -66,7 +67,8 @@ const features = [
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-  
+    setIsSubmitting(true);
+    
     if (!validateAdmins()) {
       Swal.fire({
         icon: "error",
@@ -77,7 +79,7 @@ const features = [
       return;
     }
   
-    const data = { name: companyName, address, admins, package: 'Premium' };
+    const data = { name: companyName, address, admins, packageType: 'Premium' };
     console.log("Payload being sent to backend:", data);
   
     try {
@@ -92,6 +94,9 @@ const features = [
         draggable: true
       });
       
+      // Navigate to checkout page with package details
+      navigate('/checkout', { state: { packageName: 'Premium Plan', price: 12000, companyId:response.data.companyRequest.id } });
+
     } catch (error) {
       console.error('Error creating company:', error.response || error);
       const errorMsg = error.response ? error.response.data.error || error.response.data.message : 'Something went wrong!';
@@ -102,7 +107,7 @@ const features = [
       });
       
     }
-    setIsSubmitting(true);
+    setIsSubmitting(false);
   };
 
 

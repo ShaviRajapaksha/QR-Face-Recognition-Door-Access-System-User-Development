@@ -19,6 +19,12 @@ const loginUser = async (req, res) => {
       return res.status(401).json({ error: 'Your company is inactive or blocked. Please contact support.' });
     }
 
+    if (user.company && user.company.expiredDate && new Date(user.company.expiredDate) <= new Date()) {
+      return res.status(403).json({ error: 'Company subscription has expired. Cannot log in.' });
+    }
+    console.log('Expired Date:', user.company.expiredDate);
+    console.log('Current Date:', new Date());
+    
     // Compare the password
     const isMatch = await comparePassword(password, user.password);
     if (!isMatch) {
