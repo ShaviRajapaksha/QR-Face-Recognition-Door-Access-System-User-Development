@@ -1,18 +1,18 @@
 const PermissionRequest = require('../models/PermissionRequest');
-const User = require('../models/user'); 
+const User = require('../models/user');
 
 // Create a new permission request
 const createPermissionRequest = async (req, res) => {
   try {
     const { door, name, roomName, location, inTime, outTime, date, message } = req.body;
     const userId = req.user._id; // Use the user._id from the request object
-
+    
     // Fetch the user object from the database
     const user = await User.findById(userId).populate('company'); // Ensure company is populated
     if (!user) {
       return res.status(404).json({ error: 'User not found' });
     }
-
+    
     const newRequest = new PermissionRequest({
       user: userId,
       company: user.company._id, // Include the company ID from the user object
@@ -25,20 +25,19 @@ const createPermissionRequest = async (req, res) => {
       date,
       message,
     });
-
+    
     const savedRequest = await newRequest.save();
-
+    
     // Update the user's pendingRequests array
     user.pendingRequests.push(savedRequest._id);
     await user.save();
-
+    
     res.status(201).json(newRequest);
   } catch (error) {
     console.error('Error creating permission request:', error); // Log the error to the console
     res.status(500).json({ error: 'Error creating permission request' });
   }
 };
-
 
 // Get all permission requests for the logged-in user
 const getUserPermissionRequests = async (req, res) => {
@@ -69,8 +68,32 @@ const deletePermissionRequest = async (req, res) => {
   }
 };
 
+// Update notification status for a permission request
+const updateNotificationStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { notificationStatus } = req.body;
+    
+    const updatedRequest = await PermissionRequest.findByIdAndUpdate(
+      id,
+      { notificationStatus },
+      { new: true }
+    );
+    
+    if (!updatedRequest) {
+      return res.status(404).json({ error: 'Permission request not found' });
+    }
+    
+    res.status(200).json(updatedRequest);
+  } catch (error) {
+    console.error('Error updating notification status:', error);
+    res.status(500).json({ error: 'Error updating notification status' });
+  }
+};
+
 module.exports = {
   createPermissionRequest,
   getUserPermissionRequests,
   deletePermissionRequest,
+  updateNotificationStatus,
 };

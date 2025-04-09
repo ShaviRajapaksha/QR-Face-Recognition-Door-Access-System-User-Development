@@ -23,7 +23,7 @@ const Home = () => {
   const [roomLoading, setRoomLoading] = useState(true);
   
   const [notificationCount, setNotificationCount] = useState(0);
-  const [permissionCount, setPermissionCount] = useState({ approved: 0, rejected: 0 });
+  const [unreadPermissionsCount, setUnreadPermissionsCount] = useState(0);
   const [notificationLoading, setNotificationLoading] = useState(true);
   const [isDataFetched, setIsDataFetched] = useState(false);
   
@@ -49,9 +49,11 @@ const Home = () => {
         });
 
         if (permissionResponse.status === 200) {
-          const approvedCount = permissionResponse.data.filter(p => p.status === "Approved").length;
-          const rejectedCount = permissionResponse.data.filter(p => p.status === "Rejected").length;
-          setPermissionCount({ approved: approvedCount, rejected: rejectedCount });
+          // Count only permissions with notificationStatus === "unread"
+          const unreadCount = permissionResponse.data.filter(
+            p => p.status !== "Pending" && p.notificationStatus === "unread"
+          ).length;
+          setUnreadPermissionsCount(unreadCount);
         }
 
         const logResponse = await axios.get(`/api/contactus/user/${user._id}`);
@@ -146,6 +148,8 @@ const Home = () => {
     if (doorStatus === 0) return 'Offline';
   };
 
+  // Calculate total unread notifications
+  const totalUnreadNotifications = notificationCount + unreadPermissionsCount;
 
   return (
     <div>
@@ -167,9 +171,9 @@ const Home = () => {
                 className="text-yellow-400 text-3xl mt-1"
               >
                 <FaBell />
-                { (
+                {totalUnreadNotifications > 0 && (
                   <span className="absolute top-0 right-0 text-xs text-white bg-red-500 rounded-full w-4 h-4 flex items-center justify-center">
-                    {notificationCount + permissionCount.approved + permissionCount.rejected}
+                    {totalUnreadNotifications}
                   </span>
                 )}
               </button>
