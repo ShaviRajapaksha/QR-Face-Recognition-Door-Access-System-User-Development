@@ -53,11 +53,13 @@ const SignIn = () => {
       <div className="bg-white shadow-md rounded-lg p-8 w-full max-w-md">
         {/* Logo */}
         <div className="flex justify-center ">
+          <a href="/">
           <img
             src={logo}
             alt="Logo"
             className="h-48"
           />
+          </a>
         </div>
         
         {/* Title */}
@@ -110,6 +112,9 @@ const SignIn = () => {
         <div className="text-center mt-6 text-sm text-gray-600">
           Having trouble logging in?{" "}
           <a href="mailto:support@sltmobitel.com" className="text-blue-500 underline">Contact Us</a>
+        </div>
+        <div className="text-center mt-6 text-sm text-blue-500 underline">
+        <h2><a href="/">Go Back to Home</a></h2>
         </div>
       </div>
     </div>
