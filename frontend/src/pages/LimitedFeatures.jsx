@@ -79,7 +79,7 @@ const features = [
       return;
     }
   
-    const data = { name: companyName, address, admins, packageType: 'Essential' };
+    const data = { name: companyName, address, admins, packageType: 'Starter' };
     console.log("Payload being sent to backend:", data);
   
     try {
@@ -96,7 +96,7 @@ const features = [
       });
       
       // Navigate to checkout page with package details
-      navigate('/checkout', { state: { packageName: 'Essential Plan', price: 6000, companyId:response.data.companyRequest.id } });
+      navigate('/checkout', { state: { packageName: 'Starter Plan', price: 5000, companyId:response.data.companyRequest.id } });
 
     } catch (error) {
       console.error('Error creating company:', error.response || error);
