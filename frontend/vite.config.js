@@ -17,6 +17,12 @@ export default defineConfig({
         secure: false,
         rewrite: (path) => path.replace(/^\/entrance/, ''),
       },
+      '/status': {
+        target: 'https://securegate.slt.lk',
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\/status/, ''),
+      },
     },
   },
 })

@@ -1,6 +1,7 @@
 import React from 'react';
 import { GoChevronLeft, GoChevronRight } from "react-icons/go";
 import { useNavigate } from 'react-router-dom';
+import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const Settings = () => {
     const navigate = useNavigate();
@@ -12,7 +13,7 @@ const Settings = () => {
   return (
     <>
     <div >
-    
+    <ScrollToTop />
 
     
         <div className="title flex items-center space-x-2 mb-8 dark:text-slate-100">

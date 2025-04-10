@@ -16,6 +16,7 @@ import img4 from "../assets/Our Group/Mohamed_Afraar.jpg";
 import img5 from "../assets/Our Group/Rashmi_Kavindya.jpeg";
 import img6 from "../assets/Our Group/Malisha_Sandeep.jpeg";
 import img7 from "../assets/Our Group/Supipi_Jayasinghe.jpeg";
+import img8 from "../assets/Our Group/Ravindu_Rashmika.png"
 
 export default function LandingPage() {
 
@@ -663,7 +664,7 @@ const features = [
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                  <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
+                  <img src={img8} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
                   <a href="https://www.linkedin.com/in/ravindukarunarathne/" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Ravindu Rashmika</h2>
