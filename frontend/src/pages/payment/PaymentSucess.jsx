@@ -27,7 +27,7 @@ const PaymentSuccess = () => {
       }
 
       try {
-        const response = await fetch(`/api/payment/succes/${orderId}`, {
+        const response = await fetch(`https://securepass.sltdigitallab.lk/api/payment/succes/${orderId}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',

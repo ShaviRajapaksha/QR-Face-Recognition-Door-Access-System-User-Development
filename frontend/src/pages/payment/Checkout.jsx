@@ -11,7 +11,7 @@ const Checkout = () => {
   const { packageName, price, companyId } = location.state || {};
 
   // Use environment variables to dynamically set the BASE_URL
-  const BASE_URL = "http://localhost:3001" || "https://securepass.sltdigitallab.lk";
+  const BASE_URL = "https://securepass.sltdigitallab.lk";
 
   // State for the unique payment ID and checkout attributes
   const [payId, setPayId] = useState("");
@@ -55,7 +55,7 @@ const Checkout = () => {
   const generateUniqueId = async () => {
     try {
       setIsLoading(true);
-      const response = await axios.get('/api/payment/generateid'); // Ensure correct endpoint
+      const response = await axios.get('https://securepass.sltdigitallab.lk/api/payment/generateid'); // Ensure correct endpoint
       console.log('Generated Order ID:', response.data.uniquePaymentId);
       // Verify response structure matches your backend
       if (!response.data?.uniquePaymentId) {
@@ -141,7 +141,7 @@ const Checkout = () => {
   const addPayment = async () => {
     try {
       setIsLoading(true);
-      await axios.post("api/payment/", {
+      await axios.post("https://securepass.sltdigitallab.lk/api/payment/", {
         paymentID: payId,
         companyId: companyId,
         amount: checkoutAttributes.amount,
