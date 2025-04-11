@@ -96,7 +96,7 @@ const features = [
       });
       
       // Navigate to checkout page with package details
-      navigate('/checkout', { state: { packageName: 'Essential Plan', price: 12000, companyId:response.data.companyRequest.id } });
+      navigate('/checkout', { state: { packageName: 'Essential Plan', price: 8000, companyId:response.data.companyRequest.id } });
 
     } catch (error) {
       console.error('Error creating company:', error.response || error);
