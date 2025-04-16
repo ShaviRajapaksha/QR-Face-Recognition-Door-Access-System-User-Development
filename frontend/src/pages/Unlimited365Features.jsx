@@ -203,7 +203,9 @@ const features = [
             {admins.map((admin, index) => (
               <div key={index} className="bg-blue-800 p-6 rounded-xl">
                 <h3 className="text-lg font-semibold mb-4">Admin {index + 1} Details</h3>
-                <div className="grid md:grid-cols-3 gap-4">
+                <p6 className="text-base">Provide the details of your company admins to whom you would like to grant access to the SecurePass AI Admin application.
+                Note: Please ensure that you enter valid and active email addresses.</p6>
+                <div className="grid md:grid-cols-3 gap-4 my-4">
                   <input
                     type="text"
                     placeholder="First Name"
@@ -243,7 +245,7 @@ const features = [
           >
             Add More Admins
           </button>
-            {/* Demo Request Checkbox */}
+            {/* Demo Request Checkbox
             <div className="flex items-center space-x-2">
               <input
                 type="checkbox"
@@ -251,7 +253,7 @@ const features = [
                 //onChange={(e) => setFormData({...formData, requestDemo: e.target.checked})}
               />
               <span>Request a personalized demo</span>
-            </div>
+            </div> */}
             
             {/* Submit Button */}
             <button
