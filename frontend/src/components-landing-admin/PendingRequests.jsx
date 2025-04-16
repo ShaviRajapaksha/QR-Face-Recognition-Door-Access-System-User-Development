@@ -11,9 +11,9 @@ const PendingRequests = () => {
         _id: '1',
         user: {
           _id: 'user1',
-          firstName: 'John',
-          lastName: 'Doe',
-          userId: 'johndoe123',
+          firstName: 'James',
+          lastName: 'Johnson',
+          userId: 'john123',
         },
         door: {
           doorCode: 'D101',

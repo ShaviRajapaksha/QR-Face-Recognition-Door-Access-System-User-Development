@@ -224,7 +224,7 @@ const Checkout = () => {
         
         <div className="flex flex-col lg:flex-row gap-8">
           <div className="w-full lg:w-2/3 bg-white shadow-lg rounded-lg overflow-hidden">
-            <div className="bg-blue-800 text-white py-4 px-6">
+            <div className="bg-[#184b81] text-white py-4 px-6">
               <h2 className="text-xl font-semibold">Payment Details</h2>
             </div>
             <form
@@ -380,7 +380,7 @@ const Checkout = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full bg-blue-800 text-white py-4 px-6 rounded-md hover:bg-blue-900 transition-colors font-semibold text-lg flex justify-center items-center"
+                className="w-full bg-[#184b81] text-white py-4 px-6 rounded-md hover:bg-blue-900 transition-colors font-semibold text-lg flex justify-center items-center"
               >
                 {isLoading ? "Processing..." : "Complete Payment"}
               </button>
@@ -390,7 +390,7 @@ const Checkout = () => {
           {/* Order Summary */}
           <div className="w-full lg:w-1/3">
             <div className="bg-white shadow-lg rounded-lg overflow-hidden sticky top-8">
-              <div className="bg-blue-800 text-white py-4 px-6">
+              <div className="bg-[#184b81] text-white py-4 px-6">
                 <h2 className="text-xl font-semibold">Order Summary</h2>
               </div>
               <div className="p-6">

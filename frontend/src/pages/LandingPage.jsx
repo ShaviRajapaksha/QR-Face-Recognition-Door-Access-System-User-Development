@@ -636,7 +636,7 @@ const features = [
                     Shavindu Rajapaksha
                   </h2>
                 </a>
-                    <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer, DevOps</p>
+                    <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer, DevOps, QA Tester</p>
                   </div>
                 </div>
               </div>
@@ -664,12 +664,12 @@ const features = [
               </div>
               <div className="p-2 lg:w-1/3 md:w-1/2 w-full">
                 <div className="h-full flex items-center border-gray-200 border p-4 rounded-lg">
-                  <img src={img8} className="w-14 h-14 object-cover rounded-full" />
+                  <img src={avatar} className="w-14 h-14 object-cover rounded-full" />
                   <div className="flex-grow">
                   <a href="https://www.linkedin.com/in/ravindukarunarathne/" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Ravindu Rashmika</h2>
                     </a>
-                    <p className="text-gray-500 px-4">Full Stack Developer</p>
+                    <p className="text-gray-500 px-4">Full Stack Developer, QA Tester</p>
                   </div>
                 </div>
               </div>
