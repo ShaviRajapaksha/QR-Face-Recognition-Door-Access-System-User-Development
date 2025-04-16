@@ -10,6 +10,7 @@ import img5 from "../assets/Our Group/Rashmi_Kavindya.jpeg";
 import nodp from "../assets/Our Group/no-dp.jpg";
 import img6 from "../assets/Our Group/Malisha_Sandeep.jpeg";
 import img7 from "../assets/Our Group/Supipi_Jayasinghe.jpeg";
+import img8 from "../assets/Our Group/Ravindu_Rashmika.png"
 
 const AboutUs = () => {
   const navigate = useNavigate();
@@ -63,7 +64,7 @@ const AboutUs = () => {
       {/* Second Row */}
       <div className="flex justify-center space-x-4 mt-6">
         {[{ img: img6, name: "Malisha Sandeep", link: "" },
-          { img: nodp, name: "Ravindu Rashmika", link: "https://www.linkedin.com/in/ravindukarunarathne/" },
+          { img: img8, name: "Ravindu Rashmika", link: "https://www.linkedin.com/in/ravindukarunarathne/" },
           { img: img5, name: "Rashmi Kavindya", link: "https://lk.linkedin.com/in/rashmi-kavindya-8a8a4225b" },
           { img: img7, name: "Supipi Jayasinghe", link: "" }].map((dev, index) => (
             <div key={index} className="text-center">

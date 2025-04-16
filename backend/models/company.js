@@ -12,6 +12,7 @@ const companySchema = new Schema({
     default: 'inactive',  // Default value is 'active', you can change this as needed
     required: true 
   },
+  expiredDate: { type: Date },
 
 }, { timestamps: true });
 

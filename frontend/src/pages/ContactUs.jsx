@@ -38,7 +38,7 @@ const ContactUs = () => {
           message: '',
         });
         toast.success('Message sent successfully');
-        navigate('/');
+        navigate('/home');
       } else {
         toast.error(response.message);
       }

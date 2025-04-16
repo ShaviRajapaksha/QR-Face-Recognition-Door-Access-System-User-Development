@@ -33,7 +33,7 @@ export const UserContextProvider = ({ children }) => {
             localStorage.removeItem('token');
             setUser(null);
             if (!allowedPaths.includes(location.pathname)) {
-              navigate('/');
+              navigate('/signin');
             }
           } else {
             const { data } = await axios.get('/api/profile', {

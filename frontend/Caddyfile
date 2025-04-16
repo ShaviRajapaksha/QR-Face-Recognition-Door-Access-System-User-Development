@@ -11,6 +11,14 @@
         }
     }
 
+    handle_path /status/* {
+        reverse_proxy https://securegate.slt.lk {
+            transport http {
+                tls_insecure_skip_verify
+            }
+        }
+    }    
+
     handle {
         root * /srv
         try_files {path} /index.html

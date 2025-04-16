@@ -16,6 +16,7 @@ import img4 from "../assets/Our Group/Mohamed_Afraar.jpg";
 import img5 from "../assets/Our Group/Rashmi_Kavindya.jpeg";
 import img6 from "../assets/Our Group/Malisha_Sandeep.jpeg";
 import img7 from "../assets/Our Group/Supipi_Jayasinghe.jpeg";
+import img8 from "../assets/Our Group/Ravindu_Rashmika.png"
 
 export default function LandingPage() {
 
@@ -635,7 +636,7 @@ const features = [
                     Shavindu Rajapaksha
                   </h2>
                 </a>
-                    <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer, DevOps</p>
+                    <p className="text-gray-500 px-4">UI/UX Designer, Full Stack Developer, DevOps, QA Tester</p>
                   </div>
                 </div>
               </div>
@@ -668,7 +669,7 @@ const features = [
                   <a href="https://www.linkedin.com/in/ravindukarunarathne/" target="_blank" rel="noopener noreferrer">
                     <h2 className="text-gray-900 title-font font-medium px-4">Ravindu Rashmika</h2>
                     </a>
-                    <p className="text-gray-500 px-4">Full Stack Developer</p>
+                    <p className="text-gray-500 px-4">Full Stack Developer, QA Tester</p>
                   </div>
                 </div>
               </div>
