@@ -13,16 +13,12 @@ const ApprovedPermissionCard = ({ permission }) => {
       }
 
       try {
-        // Use the actual door code from the permission object
         const response = await fetch(`/status/apislt/api/user/btnstatus/${door.doorCode}`);
         if (!response.ok) {
           throw new Error('Failed to fetch door status');
         }
         
         const data = await response.json();
-        
-        // Set the status directly as it comes from the API
-        // 1 = online, 0 = offline
         setDoorStatus(data.status);
       } catch (error) {
         console.error('Error fetching door status:', error);
@@ -36,10 +32,10 @@ const ApprovedPermissionCard = ({ permission }) => {
   }, [door]);
 
   const getStatusColor = () => {
-    if (loading) return 'bg-gray-400'; // Use gray for loading
-    if (doorStatus === 1) return 'bg-green-500'; // Online
-    if (doorStatus === 0) return 'bg-red-500'; // Offline
-    return 'bg-yellow-500'; // For unknown/error
+    if (loading) return 'bg-gray-400';
+    if (doorStatus === 1) return 'bg-green-500';
+    if (doorStatus === 0) return 'bg-red-500';
+    return 'bg-yellow-500';
   };
 
   const getStatusText = () => {
@@ -50,8 +46,6 @@ const ApprovedPermissionCard = ({ permission }) => {
     return 'N/A';
   };
 
-  console.log('Door status:', doorStatus);
-  
   return (
     <div className="p-4 bg-slate-100 dark:bg-slate-700 rounded-lg shadow-md">
       <div className="flex justify-between items-center mb-4">
@@ -77,6 +71,11 @@ const ApprovedPermissionCard = ({ permission }) => {
         <div className="flex justify-between">
           <span>Location</span>
           <span className="text-gray-800 dark:text-slate-200">{location}</span>
+        </div>
+        {/* Add door type here */}
+        <div className="flex justify-between">
+          <span>Type</span>
+          <span className="text-gray-800 dark:text-slate-200">{door?.doorType || "N/A"}</span>
         </div>
         <div className="flex justify-between">
           <span>In Time</span>
