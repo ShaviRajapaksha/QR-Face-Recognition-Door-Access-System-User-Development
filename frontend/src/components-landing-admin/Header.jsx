@@ -8,7 +8,7 @@ const Header = () => {
   const { theme, toggleTheme } = useTheme();
   const [unreadCount, setUnreadCount] = useState(3); // Dummy value
   const [companyName, setCompanyName] = useState("Tech Corp"); // Dummy company name
-  const [userDetails, setUserDetails] = useState({ firstName: "John", lastName: "Doe" }); // Dummy user details
+  const [userDetails, setUserDetails] = useState({ firstName: "Nicolus", lastName: "Smith" }); // Dummy user details
 
   const isDarkTheme = theme === 'dark';
   const handleThemeToggle = () => {

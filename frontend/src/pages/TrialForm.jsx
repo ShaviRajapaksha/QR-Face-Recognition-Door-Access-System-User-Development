@@ -2,9 +2,9 @@ import avatar from "../assets/avatar.png";
 import logo_landing from "../assets/logo_landing.png";
 import logo from "../assets/logo.png";
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import { useNavigate } from 'react-router-dom';
 import { LockClosedIcon, UserIcon, UserGroupIcon, UserCircleIcon, DevicePhoneMobileIcon, QrCodeIcon } from '@heroicons/react/24/outline';
-import Swal from 'sweetalert2'
+import Swal from 'sweetalert2';
 import { Toaster } from 'react-hot-toast';
 import { Menu, X } from "lucide-react";
 import axios from 'axios';
@@ -15,10 +15,11 @@ export default function TrialForm() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
-  const [registeredEmail, setRegisteredEmail] = useState('')
+  const [registeredEmail, setRegisteredEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [activeTab, setActiveTab] = useState('login'); // 'login' or 'register'
 
-  const navigate = useNavigate();  // Initialize useNavigate
+  const navigate = useNavigate();
 
   // Generic handleChange function
   const handleChange = (e) => {
@@ -39,7 +40,7 @@ export default function TrialForm() {
       case 'email':
         setEmail(value);
         break;
-        case 'registeredEmail':  // Updated case for registeredEmail
+      case 'registeredEmail':
         setRegisteredEmail(value);
         break;
       default:
@@ -93,7 +94,7 @@ export default function TrialForm() {
         icon: "success",
         draggable: true
       });
-      navigate('/freetrial'); // Redirect to /free-trial after success
+      navigate('/freetrial');
 
       // Reset form after successful submission
       setCompanyName('');
@@ -110,7 +111,7 @@ export default function TrialForm() {
       Swal.fire({
         icon: "error",
         title: "Oops...",
-        text: `Error: ${errorMsg}`
+        text: `Email Address is already used, try another one.`
       });
       setIsSubmitting(false);
     }
@@ -135,7 +136,7 @@ export default function TrialForm() {
         });
   
         // Navigate to the next page
-        navigate('/freetrial');  // Redirect to the next page after successful validation
+        navigate('/freetrial');
       } else {
         // If trial has expired
         Swal.fire({
@@ -157,11 +158,10 @@ export default function TrialForm() {
     }
   };
   
-  
   const [isOpen, setIsOpen] = useState(false);
   
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-100 flex flex-col">
       <Toaster />
       <nav className="bg-white px-5 shadow-sm sticky top-0 z-50">
         <div className="max-w-screen-2xl mx-auto sm:px-6 lg:px-1">
@@ -175,8 +175,8 @@ export default function TrialForm() {
             </div>
             {/* Right Side: Buttons & Mobile Menu */}
             <div className="hidden md:flex items-center space-x-10">
-              <button className="text-[#184b81] hover:text-[#319dd7]">Login</button>
-              <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/signin'}>
+              <a href="/signin" className="text-[#184b81] hover:text-[#319dd7]">Login</a>
+              <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/trialform'}>
                 Try For Free
               </button>
             </div>
@@ -193,7 +193,6 @@ export default function TrialForm() {
           {isOpen && (
             <div className="items-center justify-between w-full lg:flex lg:w-auto lg:order-1" id="mobile-menu-2">
               <ul className="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
-                {/* Login and Try For Free Buttons */}
                 <li className="border-b border-gray-200 lg:border-0">
                   <a href="/signin" className="block py-2 pl-3 pr-4 text-gray-700 lg:p-0 hover:text-[#319dd7]">
                     Login
@@ -205,124 +204,165 @@ export default function TrialForm() {
         </div>
       </nav>     
 
-      {/* Request Form Section */}
-      <section className="bg-blue-900 text-white py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Get Started Free Trial</h2>
-            <p className="text-blue-200">Set up your company's secure access system today</p>
-          </div>
-          <label className="text-lg font-semibold mb-4">Already Requested</label>
-          <form onSubmit={handleNavigate} className="space-y-6">
-            <div>
-              <input
-                type="email"
-                name="registeredEmail"
-                placeholder="E-mail"
-                required
-                value={registeredEmail}
-                onChange={handleChange}
-                disabled={isSubmitting}
-                className="w-full p-3 rounded-lg bg-blue-800 border border-blue-700 text-white focus:ring-2 focus:ring-blue-500 focus:outline-none disabled:bg-gray-400"
-              />
-            </div>
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className={`w-full ${isSubmitting ? 'bg-blue-400' : 'bg-blue-600 hover:bg-blue-700'} text-white py-4 rounded-lg font-semibold transition-colors`}
-            >
-              {isSubmitting ? 'Submitting...' : 'Check Email'}
-            </button>
-          </form>
-          <br></br>
-          <label className="text-lg font-semibold mb-4">Make new Request</label>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Company Information */}
-            <div className="grid md:grid-cols-2 gap-6">
-              <input
-                type="text"
-                name="companyName"
-                placeholder="Company Name"
-                className="p-3 rounded-lg bg-blue-800 border border-blue-700"
-                required
-                value={companyName}
-                onChange={handleChange}
-                disabled={isSubmitting}
-              />
-              <input
-                type="text"
-                name="address"
-                placeholder="Company Address"
-                value={address}
-                onChange={handleChange}
-                className="p-3 rounded-lg bg-blue-800 border border-blue-700"
-                required
-                disabled={isSubmitting}
-              />
-            </div>
-
-            <div className="bg-blue-800 p-6 rounded-xl">
-              <h3 className="text-lg font-semibold mb-4">User Details</h3>
-              <div className="grid md:grid-cols-3 gap-4">
-                <input
-                  type="text"
-                  name="firstName"
-                  placeholder="First Name"
-                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
-                  required
-                  value={firstName}
-                  onChange={handleChange}
-                  disabled={isSubmitting}
-                />
-                <input
-                  type="text"
-                  name="lastName"
-                  placeholder="Last Name"
-                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
-                  required
-                  value={lastName}
-                  onChange={handleChange}
-                  disabled={isSubmitting}
-                />
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Email"
-                  className="p-3 rounded-lg bg-blue-700 border border-blue-600"
-                  required
-                  value={email}
-                  onChange={handleChange}
-                  disabled={isSubmitting}
-                />
-              </div>
-            </div>
-
-            {/* Demo Request Checkbox */}
-            <div className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded text-blue-600"
-              />
-              <span>Request a personalized demo</span>
-            </div>
-            
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className={`w-full ${isSubmitting ? 'bg-blue-400' : 'bg-blue-600 hover:bg-blue-700'} text-white py-4 rounded-lg font-semibold transition-colors`}
-            >
-              {isSubmitting ? 'Submitting...' : 'Request Access'}
-            </button>
-            
-            <p className="text-center text-blue-200 text-sm">
-              We comply with GDPR regulations. Your data is 100% secure.
+      {/* Main Content */}
+      <div className="flex-1 flex items-center justify-center py-4 px-4 sm:px-6 lg:px-8 ">
+        <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-xl shadow-lg">
+          <div className="text-center">
+            <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+              SecurePass AI Free Trial
+            </h2>
+            <p className="mt-2 text-center text-sm text-gray-600">
+              Access the future of secure entry management
             </p>
-          </form>
+          </div>
+          
+          {/* Tabs */}
+          <div className="flex border-b border-gray-200">
+            <button
+              className={`flex-1 py-4 px-4 text-center ${activeTab === 'login' ? 'border-b-2 border-[#184b81] text-[#184b81] font-medium' : 'text-gray-500 hover:text-gray-700'}`}
+              onClick={() => setActiveTab('login')}
+            >
+              Existing User
+            </button>
+            <button
+              className={`flex-1 py-4 px-4 text-center ${activeTab === 'register' ? 'border-b-2 border-[#184b81] text-[#184b81] font-medium' : 'text-gray-500 hover:text-gray-700'}`}
+              onClick={() => setActiveTab('register')}
+            >
+              New Registration
+            </button>
+          </div>
+          
+          {/* Login Form */}
+          {activeTab === 'login' && (
+            <form onSubmit={handleNavigate} className="mt-8 space-y-6">
+              <div className="rounded-md shadow-sm">
+                <div>
+                  <label htmlFor="registeredEmail" className="sr-only">Email address</label>
+                  <input
+                    id="registeredEmail"
+                    name="registeredEmail"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={registeredEmail}
+                    onChange={handleChange}
+                    className="appearance-none rounded-lg relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#184b81] focus:border-[#184b81] focus:z-10 sm:text-sm"
+                    placeholder="Email address"
+                    disabled={isSubmitting}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white ${isSubmitting ? 'bg-[#184b81] opacity-70' : 'bg-[#184b81] hover:bg-[#319dd7]'} focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#184b81]`}
+                >
+                  {isSubmitting ? 'Checking...' : 'Access Trial'}
+                </button>
+              </div>
+            </form>
+          )}
+          
+          {/* Register Form */}
+          {activeTab === 'register' && (
+            <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+              <div className="rounded-md shadow-sm space-y-4">
+                <div>
+                  <label htmlFor="companyName" className="block text-sm font-medium text-gray-700">Company Name</label>
+                  <input
+                    id="companyName"
+                    name="companyName"
+                    type="text"
+                    required
+                    value={companyName}
+                    onChange={handleChange}
+                    className="appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#184b81] focus:border-[#184b81] focus:z-10 sm:text-sm"
+                    placeholder="Company Name"
+                    disabled={isSubmitting}
+                  />
+                </div>
+                
+                <div>
+                  <label htmlFor="address" className="block text-sm font-medium text-gray-700">Company Address</label>
+                  <input
+                    id="address"
+                    name="address"
+                    type="text"
+                    required
+                    value={address}
+                    onChange={handleChange}
+                    className="appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#184b81] focus:border-[#184b81] focus:z-10 sm:text-sm"
+                    placeholder="Company Address"
+                    disabled={isSubmitting}
+                  />
+                </div>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="firstName" className="block text-sm font-medium text-gray-700">First Name</label>
+                    <input
+                      id="firstName"
+                      name="firstName"
+                      type="text"
+                      required
+                      value={firstName}
+                      onChange={handleChange}
+                      className="appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#184b81] focus:border-[#184b81] focus:z-10 sm:text-sm"
+                      placeholder="First Name"
+                      disabled={isSubmitting}
+                    />
+                  </div>
+                  
+                  <div>
+                    <label htmlFor="lastName" className="block text-sm font-medium text-gray-700">Last Name</label>
+                    <input
+                      id="lastName"
+                      name="lastName"
+                      type="text"
+                      required
+                      value={lastName}
+                      onChange={handleChange}
+                      className="appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#184b81] focus:border-[#184b81] focus:z-10 sm:text-sm"
+                      placeholder="Last Name"
+                      disabled={isSubmitting}
+                    />
+                  </div>
+                </div>
+                
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email Address</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={handleChange}
+                    className="appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-[#184b81] focus:border-[#184b81] focus:z-10 sm:text-sm"
+                    placeholder="Email Address"
+                    disabled={isSubmitting}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white ${isSubmitting ? 'bg-[#184b81] opacity-70' : 'bg-[#184b81] hover:bg-[#319dd7]'} focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#184b81]`}
+                >
+                  {isSubmitting ? 'Registering...' : 'Register for Trial'}
+                </button>
+              </div>
+              
+
+            </form>
+          )}
         </div>
-      </section>
+      </div>
 
       {/* Footer Section */}
       <footer className="bg-[#184b81] text-white py-8">

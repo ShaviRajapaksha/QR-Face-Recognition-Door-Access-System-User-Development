@@ -55,6 +55,11 @@ const permissionRequestSchema = new Schema(
       enum: ["Pending", "Approved", "Rejected"],
       default: "Pending",
     },
+    notificationStatus: {
+      type: String,
+      enum: ["unread", "read"],
+      default: "unread",
+    },
   },
   { timestamps: true }
 );

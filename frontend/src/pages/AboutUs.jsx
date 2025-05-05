@@ -8,6 +8,9 @@ import img3 from "../assets/Our Group/Shavindu_Rajapaksha.jpg";
 import img4 from "../assets/Our Group/Mohamed_Afraar.jpg";
 import img5 from "../assets/Our Group/Rashmi_Kavindya.jpeg";
 import nodp from "../assets/Our Group/no-dp.jpg";
+import img6 from "../assets/Our Group/Malisha_Sandeep.jpeg";
+import img7 from "../assets/Our Group/Supipi_Jayasinghe.jpeg";
+import img8 from "../assets/Our Group/Ravindu_Rashmika.png"
 
 const AboutUs = () => {
   const navigate = useNavigate();
@@ -45,8 +48,8 @@ const AboutUs = () => {
       {/* First Row */}
       <div className="flex justify-center space-x-4 mt-6">
         {[{ img: img1, name: "Chathura Dissanayake", link: "https://www.linkedin.com/in/chathura-dissanayake/" },
-          { img: img2, name: "Yoosuf Aathil", link: "https://www.linkedin.com/in/yoosuf-aathil/" },
           { img: img3, name: "Shavindu Rajapaksha", link: "http://www.linkedin.com/in/shavindu-rajapaksha-953007223" },
+          { img: img2, name: "Yoosuf Aathil", link: "https://www.linkedin.com/in/yoosuf-aathil/" },
           { img: img4, name: "Mohamed Afraar", link: "https://www.linkedin.com/in/mohamed-afraar/" }].map((dev, index) => (
             <div key={index} className="text-center">
               <img src={dev.img} alt={dev.name} className="w-36 h-36 object-cover rounded-md shadow-md" />
@@ -60,10 +63,10 @@ const AboutUs = () => {
 
       {/* Second Row */}
       <div className="flex justify-center space-x-4 mt-6">
-        {[{ img: nodp, name: "Malisha Sandeep", link: "https://www.linkedin.com/in/chathura-dissanayake/" },
-          { img: nodp, name: "Ravindu Rashmika", link: "https://www.linkedin.com/in/yoosuf-aathil/" },
-          { img: img5, name: "Rashmi Kavindya", link: "http://www.linkedin.com/in/shavindu-rajapaksha-953007223" },
-          { img: nodp, name: "Supipi Jayas", link: "https://www.linkedin.com/in/mohamed-afraar/" }].map((dev, index) => (
+        {[{ img: img6, name: "Malisha Sandeep", link: "" },
+          { img: img8, name: "Ravindu Rashmika", link: "https://www.linkedin.com/in/ravindukarunarathne/" },
+          { img: img5, name: "Rashmi Kavindya", link: "https://lk.linkedin.com/in/rashmi-kavindya-8a8a4225b" },
+          { img: img7, name: "Supipi Jayasinghe", link: "" }].map((dev, index) => (
             <div key={index} className="text-center">
               <img src={dev.img} alt={dev.name} className="w-36 h-36 object-cover rounded-md shadow-md" />
               <a href={dev.link} target="_blank" rel="noopener noreferrer" className="mt-2 text-gray-500 hover:underline text-xs">
