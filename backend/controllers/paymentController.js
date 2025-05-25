@@ -18,25 +18,39 @@ exports.processPayment = async (req, res) => {
       billingCountry,
     } = req.body;
 
-    // Validate required fields
-    if (
-      !paymentID ||
-      !companyId ||
-      !amount ||
-      !currency ||
-      !paymentMethod ||
-      !billingFirstName ||
-      !billingLastName ||
-      !billingPhone ||
-      !billingEmail ||
-      !billingAddress ||
-      !billingCity ||
-      !billingCountry
-    ) {
-      return res.status(400).json({ error: "All fields are required." });
+    const missingFields = [];
+    const fields = {
+      paymentID,
+      companyId,
+      amount,
+      currency,
+      paymentMethod,
+      billingFirstName,
+      billingLastName,
+      billingPhone,
+      billingEmail,
+      billingAddress,
+      billingCity,
+      billingCountry,
+    };
+
+    for (const [key, value] of Object.entries(fields)) {
+      if (!value) missingFields.push(key);
     }
 
-    // Save payment details to the database
+    if (missingFields.length > 0) {
+      return res.status(400).json({
+        error: {
+          code: 400,
+          message: "Missing required fields",
+          details: missingFields.map(field => ({
+            field,
+            issue: "Field is required"
+          }))
+        }
+      });
+    }
+
     const paymentRecord = new Payment({
       orderId: paymentID,
       companyRequestId: companyId,
@@ -62,21 +76,49 @@ exports.processPayment = async (req, res) => {
     });
   } catch (error) {
     console.error("Error processing payment:", error);
-    res.status(500).json({ error: "Internal server error." });
+    res.status(500).json({
+      error: {
+        code: 500,
+        message: "Internal server error.",
+        details: [error.message]
+      }
+    });
   }
 };
 
 exports.paymentSuccess = async (req, res) => {
   const orderId = req.params.orderId; // Use req.params to get the orderId
   if (!orderId) {
-    return res.status(400).json({ message: 'Order ID is missing' });
+    return res.status(400).json({
+      error: {
+        code: 400,
+        message: 'Order ID is missing',
+        details: [{ field: "orderId", issue: "Required in path" }]
+      }
+    });
   }
 
   try {
     // Find the payment record by orderId
     const payment = await Payment.findOne({ orderId: orderId });
     if (!payment) {
-      return res.status(404).json({ message: 'Payment not found' });
+      return res.status(404).json({
+        error: {
+          code: 404,
+          message: "Payment not found",
+          details: [{ field: "orderId", issue: "No payment record found" }]
+        }
+      });
+    }
+
+    if (payment.status === "completed") {
+      return res.status(422).json({
+        error: {
+          code: 422,
+          message: "Payment already marked as completed",
+          details: null
+        }
+      });
     }
 
     // Update the payment status to 'completed'
@@ -94,7 +136,13 @@ exports.paymentSuccess = async (req, res) => {
     );
 
     if (!companyRequest) {
-      return res.status(404).json({ message: 'Company request not found' });
+      return res.status(404).json({
+        error: {
+          code: 404,
+          message: "Company request not found",
+          details: [{ field: "companyId", issue: "Invalid company ID" }]
+        }
+      });
     }
 
     // Respond with success
@@ -105,7 +153,13 @@ exports.paymentSuccess = async (req, res) => {
     });
   } catch (error) {
     console.error('Error in paymentSuccess:', error);
-    res.status(500).json({ message: 'Server error', error: error.message });
+    res.status(500).json({
+      error: {
+        code: 500,
+        message: "Server error",
+        details: [error.message]
+      }
+    });
   }
 };
 
@@ -137,8 +191,11 @@ exports.checkPaymentIdExists = async (req, res) => {
 
   } catch (error) {
     res.status(500).json({
-      message: 'Server error',
-      error: error.message
+      error: {
+        code: 500,
+        message: 'Failed to generate unique payment ID',
+        details: [error.message]
+      }
     });
   }
 };
