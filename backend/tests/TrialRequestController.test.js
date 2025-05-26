@@ -41,7 +41,7 @@ describe('TrialRequestController', () => {
 
       expect(res.status).toHaveBeenCalledWith(201);
       expect(res.json).toHaveBeenCalledWith({
-        message: 'Trial Request send successfully',
+        message: 'Trial request sent successfully',
         trialRequest: savedTrialRequest
       });
     });
