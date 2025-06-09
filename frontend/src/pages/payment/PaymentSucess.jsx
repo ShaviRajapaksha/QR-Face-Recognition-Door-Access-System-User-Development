@@ -27,10 +27,13 @@ const PaymentSuccess = () => {
       }
 
       try {
+        const apiKey = import.meta.env.VITE_MARKETPLACE_API_KEY; // Get API token from environment variables
+        
         const response = await fetch(`https://securepass.sltdigitallab.lk/api/payment/succes/${orderId}`, {
           method: 'PUT',
           headers: {
-            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${apiKey}`,
+            'Content-Type': 'application/json'
           },
           body: JSON.stringify({ status: 'completed' }),
         });
