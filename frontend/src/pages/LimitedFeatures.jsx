@@ -46,7 +46,6 @@ export default function LimitedFeatures() {
           // Handle non-2xx responses
           const errorData = await starterResponse.json();
           console.error("API Error:", errorData);
-          setMaxAdmins(4); // Default from database if API fails
           return;
         }
         
@@ -55,13 +54,9 @@ export default function LimitedFeatures() {
 
         if (responseData && responseData.maxAdmins) {
           setMaxAdmins(responseData.maxAdmins);
-        } else {
-          setMaxAdmins(4); // Default from database if response is missing expected data
         }
       } catch (error) {
         console.error('Error fetching plan limits:', error);
-        // Keep the default value from database if fetch fails
-        setMaxAdmins(4); 
       }
     };
 
