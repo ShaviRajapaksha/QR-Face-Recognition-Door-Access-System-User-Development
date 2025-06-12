@@ -161,9 +161,22 @@ const features = [
   useEffect(() => {
     const fetchPlanLimits = async () => {
       try {
-        const starterResponse = await fetch('api/guest/plan-limits/Starter');
-        const essentialResponse = await fetch('api/guest/plan-limits/Essential');
-        const premiumResponse = await fetch('api/guest/plan-limits/Premium');
+        // Use import.meta.env instead of process.env
+        const apiKey = import.meta.env.VITE_MARKETPLACE_API_KEY;
+        
+        if (!apiKey) {
+          console.warn('API KEY is missing in environment variables. Using default plan limits.');
+          return; // Keep the default values if apiKey is missing
+        }
+
+        const headers = {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        };
+
+        const starterResponse = await fetch('/api/guest/plan-limits/Starter', { headers });
+        const essentialResponse = await fetch('/api/guest/plan-limits/Essential', { headers });
+        const premiumResponse = await fetch('/api/guest/plan-limits/Premium', { headers });
         
         const starterData = await starterResponse.json();
         const essentialData = await essentialResponse.json();

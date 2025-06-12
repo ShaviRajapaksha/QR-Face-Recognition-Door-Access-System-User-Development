@@ -55,7 +55,16 @@ const Checkout = () => {
   const generateUniqueId = async () => {
     try {
       setIsLoading(true);
-      const response = await axios.get('https://securepass.sltdigitallab.lk/api/payment/generateid'); // Ensure correct endpoint
+      const apiKey = import.meta.env.VITE_MARKETPLACE_API_KEY; // Get API token from environment variables
+
+      const response = await axios.get('https://securepass.sltdigitallab.lk/api/payment/generateid',
+      {
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
       console.log('Generated Order ID:', response.data.uniquePaymentId);
       // Verify response structure matches your backend
       if (!response.data?.uniquePaymentId) {
@@ -141,6 +150,8 @@ const Checkout = () => {
   const addPayment = async () => {
     try {
       setIsLoading(true);
+      const apiKey = import.meta.env.VITE_MARKETPLACE_API_KEY; // Get API token from environment variables
+      
       await axios.post("https://securepass.sltdigitallab.lk/api/payment/", {
         paymentID: payId,
         companyId: companyId,
@@ -154,6 +165,11 @@ const Checkout = () => {
         billingAddress: customerAttributes.address,
         billingCity: customerAttributes.city,
         billingCountry: customerAttributes.country,
+      }, {
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        }
       });
     } catch (error) {
       console.error("Error adding payment:", error);

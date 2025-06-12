@@ -19,13 +19,26 @@ export default function UnLimitedFeatures() {
   const [companyName, setCompanyName] = useState('');
   const [address, setAddress] = useState('');
   const [admins, setAdmins] = useState([{ firstName: '', lastName: '', email: '' }]);
-  const [maxAdmins, setMaxAdmins] = useState(20); // Default value until fetched
+  const [maxAdmins, setMaxAdmins] = useState(1); // Default value until fetched
 
   useEffect(() => {
     // Fetch max admins limit for Essential package when component mounts
     const fetchPlanLimits = async () => {
       try {
-        const response = await axios.get('api/guest/plan-limits/Essential');
+        const apiKey = import.meta.env.VITE_MARKETPLACE_API_KEY;
+        
+        if (!apiKey) {
+          console.warn("API key not found in environment variables");
+          return;
+        }
+        
+        const response = await axios.get('api/guest/plan-limits/Essential', {
+          headers: {
+            'Authorization': `Bearer ${apiKey}`,
+            'Content-Type': 'application/json'
+          }
+        });
+        
         if (response.data && response.data.maxAdmins) {
           setMaxAdmins(response.data.maxAdmins);
         }
@@ -102,8 +115,13 @@ export default function UnLimitedFeatures() {
     console.log("Payload being sent to backend:", data);
   
     try {
+      const apiKey = import.meta.env.VITE_MARKETPLACE_API_KEY;
+      
       const response = await axios.post('api/guest/create-company-request', data, {
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`
+        }
       });
   
       console.log('Response:', response.data);

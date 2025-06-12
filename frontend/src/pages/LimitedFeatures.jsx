@@ -18,20 +18,45 @@ export default function LimitedFeatures() {
   const [companyName, setCompanyName] = useState('');
   const [address, setAddress] = useState('');
   const [admins, setAdmins] = useState([{ firstName: '', lastName: '', email: '' }]);
-  const [maxAdmins, setMaxAdmins] = useState(5); // Default value until fetched
+  const [maxAdmins, setMaxAdmins] = useState(1); // Default value until fetched
   const navigate = useNavigate();
 
   useEffect(() => {
     // Fetch max admins limit for Starter package when component mounts
     const fetchPlanLimits = async () => {
       try {
-        const response = await axios.get('api/guest/plan-limits/Starter');
-        if (response.data && response.data.maxAdmins) {
-          setMaxAdmins(response.data.maxAdmins);
+        const apiKey = import.meta.env.VITE_MARKETPLACE_API_KEY;
+        if (!apiKey) {
+          console.warn("API KEY is missing in environment variables");
+          setMaxAdmins(4); // Default from database if API key is missing
+          return;
+        }
+
+        // Fix the headers - they need to be passed as an object in the options parameter
+        const headers = {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        };
+
+        const starterResponse = await fetch('/api/guest/plan-limits/Starter', { 
+          headers: headers // Properly pass headers as an object
+        });
+        
+        if (!starterResponse.ok) {
+          // Handle non-2xx responses
+          const errorData = await starterResponse.json();
+          console.error("API Error:", errorData);
+          return;
+        }
+        
+        const responseData = await starterResponse.json();
+        console.log("Plan limits response:", responseData);
+
+        if (responseData && responseData.maxAdmins) {
+          setMaxAdmins(responseData.maxAdmins);
         }
       } catch (error) {
         console.error('Error fetching plan limits:', error);
-        // Keep the default value if fetch fails
       }
     };
 
@@ -102,8 +127,13 @@ export default function LimitedFeatures() {
     console.log("Payload being sent to backend:", data);
 
     try {
+      const apiKey = import.meta.env.VITE_MARKETPLACE_API_KEY;
       const response = await axios.post('api/guest/create-company-request', data, {
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`
+        },
+        withCredentials: true,
       });
 
       console.log('Response:', response.data);
