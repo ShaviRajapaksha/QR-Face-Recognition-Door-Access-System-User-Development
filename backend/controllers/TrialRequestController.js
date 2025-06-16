@@ -18,10 +18,19 @@ const createTrialRequest = async (req, res) => {
   try {
     const trialRequest = new TrialRequest({ companyName, address, firstName, lastName, email });
     await trialRequest.save();
-    res.status(201).json({ message: 'Trial Request send successfully', trialRequest });
+    res.status(201).json({
+      message: 'Trial request sent successfully',
+      trialRequest
+    });
   } catch (error) {
     console.error('Error creating trial request:', error);
-    res.status(500).json({ error: 'Server error' });
+    res.status(500).json({
+      error: {
+        code: 500,
+        message: 'Server error',
+        details: [error.message]
+      }
+    });
   }
 };
 

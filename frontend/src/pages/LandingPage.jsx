@@ -2,7 +2,7 @@ import avatar from "../assets/avatar.png";
 import logo_landing from "../assets/logo_landing.png";
 import UI4 from "../assets/UI4.jpg";
 import logo from "../assets/logo.png";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { HashLink as Link } from 'react-router-hash-link';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { LockClosedIcon, UserIcon, UserGroupIcon, ChartBarIcon, DevicePhoneMobileIcon, QrCodeIcon, UserCircleIcon } from '@heroicons/react/24/outline';
@@ -152,12 +152,60 @@ const features = [
     },
   ];
 
+  const [planLimits, setPlanLimits] = useState({
+    starter: { maxAdmins: 0, maxDoors: 0, maxUsers: 0 },
+    essential: { maxAdmins: 0, maxDoors: 0, maxUsers: 0 },
+    premium: { maxAdmins: 0, maxDoors: 0, maxUsers: 0 }
+  });
 
+  useEffect(() => {
+    const fetchPlanLimits = async () => {
+      try {
+        // Use import.meta.env instead of process.env
+        const apiKey = import.meta.env.VITE_MARKETPLACE_API_KEY;
+        
+        if (!apiKey) {
+          console.warn('API KEY is missing in environment variables. Using default plan limits.');
+          return; // Keep the default values if apiKey is missing
+        }
 
+        const headers = {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        };
 
-
-
-
+        const starterResponse = await fetch('/api/guest/plan-limits/Starter', { headers });
+        const essentialResponse = await fetch('/api/guest/plan-limits/Essential', { headers });
+        const premiumResponse = await fetch('/api/guest/plan-limits/Premium', { headers });
+        
+        const starterData = await starterResponse.json();
+        const essentialData = await essentialResponse.json();
+        const premiumData = await premiumResponse.json();
+        
+        setPlanLimits({
+          starter: { 
+            maxAdmins: starterData.maxAdmins, 
+            maxDoors: starterData.maxDoors,
+            maxUsers: starterData.maxUsers
+          },
+          essential: { 
+            maxAdmins: essentialData.maxAdmins, 
+            maxDoors: essentialData.maxDoors,
+            maxUsers: essentialData.maxUsers
+          },
+          premium: { 
+            maxAdmins: premiumData.maxAdmins, 
+            maxDoors: premiumData.maxDoors,
+            maxUsers: premiumData.maxUsers 
+          }
+        });
+      } catch (error) {
+        console.error('Error fetching plan limits:', error);
+      }
+    };
+    
+    fetchPlanLimits();
+  }, []);
 
 
   return (
@@ -328,7 +376,7 @@ const features = [
             <a class="text-gray-700 hover:text-[#184b81]" aria-label="Visit TrendyMinds Instagram" href="" target="_blank">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" className="h-8">
                     <path fill="currentColor"
-                        d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z">
+                        d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6-7.8 34.7-22.9 42.6-42.6 11.7-29.5-9-99.5-9-132.1s2.7-102.7-9-132.1z">
                     </path>
                 </svg>
             </a>
@@ -443,7 +491,7 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Maximum admin creation limited to Five</span>
+                                <span className="text-base text-slate-700">Maximum admin creation limited to {planLimits.starter.maxAdmins}</span>
                             </li>
                             <li className="flex space-x-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
@@ -452,7 +500,16 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Maximum door creation limited to Twenty</span>
+                                <span className="text-base text-slate-700">Maximum door creation limited to {planLimits.starter.maxDoors}</span>
+                            </li>
+                            <li className="flex space-x-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
+                                    height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                                    <path d="M5 12l5 5l10 -10"></path>
+                                </svg>
+                                <span className="text-base text-slate-700">Maximum user creation limited to {planLimits.starter.maxUsers}</span>
                             </li>
                         </ul>
                     </div>
@@ -488,7 +545,9 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Unlimited admins</span>
+                                <span className="text-base text-slate-700">
+                                    {`Maximum ${planLimits.essential.maxAdmins}`} admins
+                                </span>
                             </li>
                             <li className="flex space-x-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
@@ -497,7 +556,20 @@ const features = [
                                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                                     <path d="M5 12l5 5l10 -10"></path>
                                 </svg>
-                                <span className="text-base text-slate-700">Unlimited doors</span>
+                                <span className="text-base text-slate-700">
+                                    {`Maximum ${planLimits.essential.maxDoors}`} doors
+                                </span>
+                            </li>
+                            <li className="flex space-x-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
+                                    height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                                    <path d="M5 12l5 5l10 -10"></path>
+                                </svg>
+                                <span className="text-base text-slate-700">
+                                    {`Maximum ${planLimits.essential.maxUsers}`} users
+                                </span>
                             </li>
                             <li className="flex space-x-3">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0 h-5 w-5 text-green-400" width="24"
@@ -763,6 +835,11 @@ const features = [
                 ))}
               </ul>
             </div>
+            <center>
+              <a href="https://documenter.getpostman.com/view/33836712/2sB2x5JYZH" target="_blank" rel="noopener noreferrer">
+                API Documentation
+              </a>
+            </center>
           </section>
 
 
