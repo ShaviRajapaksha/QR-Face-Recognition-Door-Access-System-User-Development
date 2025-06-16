@@ -835,6 +835,11 @@ const features = [
                 ))}
               </ul>
             </div>
+            <center>
+              <a href="https://documenter.getpostman.com/view/33836712/2sB2x5JYZH" target="_blank" rel="noopener noreferrer">
+                API Documentation
+              </a>
+            </center>
           </section>
 
 
