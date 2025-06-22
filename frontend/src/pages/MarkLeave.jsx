@@ -3,11 +3,11 @@ import React, { useContext, useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { GoChevronLeft } from "react-icons/go";
 import { Link, useNavigate } from "react-router-dom";
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 import LogCard from "../components/LogCard";
 
 export default function MarkLeave() {
-  const { user } = useContext(UserContext); // Get logged-in user info
+  const { user } = useContext(useAuth); // Get logged-in user info
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [latestLog, setLatestLog] = useState(null);

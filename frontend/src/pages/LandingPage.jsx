@@ -17,9 +17,19 @@ import img5 from "../assets/Our Group/Rashmi_Kavindya.jpeg";
 import img6 from "../assets/Our Group/Malisha_Sandeep.jpeg";
 import img7 from "../assets/Our Group/Supipi_Jayasinghe.jpeg";
 import img8 from "../assets/Our Group/Ravindu_Rashmika.png"
+import { useNavigate } from "react-router-dom";
+import { useAuthContext } from "@asgardeo/auth-react";
 
 export default function LandingPage() {
+  const navigate = useNavigate();
 
+const { state, signIn, signOut, getDecodedIDToken } = useAuthContext();
+  useEffect(() => {
+    // If user is already authenticated, navigate to dashboard
+    if (state?.isAuthenticated) {
+      navigate("/home");
+    }
+  }, [state?.isAuthenticated, navigate]);
 
 const [formData, setFormData] = useState({
   company: '',
@@ -246,7 +256,7 @@ const features = [
 
               {/* Right Side: Buttons & Mobile Menu */}
               <div className="hidden md:flex items-center space-x-10">
-                <button className="text-[#184b81] hover:text-[#319dd7]" onClick={() => window.location.href = '/signin'}>Login</button>
+                <button className="text-[#184b81] hover:text-[#319dd7]" onClick={() => signIn()}>Login</button>
                 <button className="bg-[#184b81] text-white px-4 lg:px-6 py-2 rounded-lg hover:bg-[#319dd7]" onClick={() => window.location.href = '/trialform'}>
                   Try For Free
                 </button>

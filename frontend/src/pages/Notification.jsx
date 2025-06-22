@@ -2,11 +2,11 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import { GoChevronLeft } from "react-icons/go";
 import { Link } from "react-router-dom";
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 export default function Notification() {
-  const { user } = useContext(UserContext);
+  const { user } = useContext(useAuth);
   const [notifications, setNotifications] = useState([]);
   const [permissions, setPermissions] = useState([]);
   const [loading, setLoading] = useState(true);

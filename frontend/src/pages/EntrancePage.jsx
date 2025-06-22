@@ -5,7 +5,7 @@ import { FaQrcode } from "react-icons/fa";
 import { GoChevronLeft } from "react-icons/go";
 import { LuScanFace } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 import Faceicon from "../assets/go-in-facial.png";
 import Lock from "../assets/go-in-lock.png";
 import QRcode from "../assets/go-in-qr.png";
@@ -16,7 +16,7 @@ import QRScanner from "../components/QRScanner";
 
 
 const EntrancePage = () => {
-  const { user } = useContext(UserContext); // Access user from context
+  const { user } = useAuth(); // Access user from context
   const [doorCode, setDoorCode] = useState("");
   const [location, setlocation] = useState("");
   const [roomName, setroomName] = useState("");

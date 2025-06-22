@@ -4,7 +4,7 @@ import { FaQrcode } from "react-icons/fa";
 import { GoChevronLeft } from "react-icons/go";
 import { LuScanFace } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 import Faceicon from "../assets/go-in-facial.png";
 import Lock from "../assets/go-in-lock.png";
 import QRcode from "../assets/go-in-qr.png";
@@ -18,7 +18,7 @@ import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 
 const EntrancePage = () => {
-  const { user } = useContext(UserContext); // Access user from context
+  const { user } = useContext(useAuth); // Access user from context
   const [doorCode, setDoorCode] = useState("");
   const [location, setLocation] = useState("");
   const [roomName, setRoomName] = useState("");

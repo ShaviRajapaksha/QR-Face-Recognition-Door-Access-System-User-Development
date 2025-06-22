@@ -3,13 +3,13 @@ import React, { useContext, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaEnvelope, FaLock } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
-import { UserContext } from '../../context/userContext';
+import { useAuth } from '../../context/userContext';
 import logo from "../assets/logo.svg";
 
 const SignIn = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { setUser } = useContext(UserContext);
+  const { setUser } = useContext(useAuth);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {

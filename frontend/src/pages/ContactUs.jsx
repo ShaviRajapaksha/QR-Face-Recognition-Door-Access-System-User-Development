@@ -3,11 +3,11 @@ import React, { useContext, useState } from "react";
 import { toast } from 'react-hot-toast';
 import { GoChevronLeft } from "react-icons/go";
 import { useNavigate } from 'react-router-dom';
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const ContactUs = () => {
-  const { user } = useContext(UserContext); // Access the logged-in user from UserContext
+  const { user } = useAuth(); // Access the logged-in user from UserContext
   const navigate = useNavigate();
 
   // Initialize state with the logged-in user's userId

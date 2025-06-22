@@ -3,11 +3,11 @@ import React, { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { GoChevronLeft } from "react-icons/go";
 import { useNavigate } from 'react-router-dom';
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const AskPermission = () => {
-  const { user } = useContext(UserContext);
+  const { user } = useAuth();
   const [data, setData] = useState({
     name: `${user?.firstName || ''} ${user?.lastName || ''}`.trim(),
     location: '',

@@ -4,13 +4,13 @@ import React, { useContext, useState } from "react";
 import { toast } from 'react-hot-toast';
 import { GoChevronLeft } from "react-icons/go";
 import { useNavigate } from 'react-router-dom';
-import { UserContext } from "../../context/userContext"; // Ensure UserContext is defined
+import { useAuth } from "../../context/userContext"; // Ensure UserContext is defined
 
 
 const ProfilePictureUpload = () => {
   const [preview, setPreview] = useState(null);
   const [image, setImage] = useState(null);
-  const { user } = useContext(UserContext); // Get logged-in user's details
+  const { user } = useContext(useAuth); // Get logged-in user's details
 
   const navigate = useNavigate();
 

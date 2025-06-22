@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { FaBell } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 import avatar from "../assets/avatar.png";
 import askpermission from "../assets/DashbordIcons/askpermission.png";
 import contact from "../assets/DashbordIcons/contactus.png";
@@ -17,7 +17,7 @@ import { toast, Toaster } from "react-hot-toast";
 import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const Home = () => {
-  const { user } = useContext(UserContext);
+  const { user } = useContext(useAuth);
   const navigate = useNavigate();
 
   return (

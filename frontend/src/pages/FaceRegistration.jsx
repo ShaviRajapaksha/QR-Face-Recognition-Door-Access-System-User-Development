@@ -2,10 +2,10 @@ import axios from 'axios';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { GoChevronLeft } from "react-icons/go";
 import { Link } from 'react-router-dom';
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 
 const FaceRegistration = () => {
-    const { user, setUser } = useContext(UserContext);
+    const { user, setUser } = useAuth();
     const [nic, setNic] = useState('');
     const [imagePreview, setImagePreview] = useState(null);
     const [image, setImage] = useState(null);

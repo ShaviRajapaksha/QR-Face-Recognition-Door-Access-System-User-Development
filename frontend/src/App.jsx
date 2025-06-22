@@ -3,9 +3,8 @@ import React, { useEffect, useRef } from "react";
 import { Toaster } from "react-hot-toast";
 import { Route, BrowserRouter as Router, Routes, useLocation } from "react-router-dom";
 import { ThemeProvider } from "../context/ThemeContext";
-import { UserContextProvider } from "../context/userContext";
 import ProtectedRoute from "./components/ProtectedRoute";
-
+import { AuthProvider } from "@asgardeo/auth-react";
 
 // User app pages
 import AboutUs from "./pages/AboutUs";
@@ -75,21 +74,30 @@ const ScrollToTop = () => {
   const { pathname } = useLocation();
   const prevPathname = useRef(pathname);
 
-  useEffect(() => {
-    if (prevPathname.current !== pathname) {
-      prevPathname.current = pathname;
-      window.location.reload();
-    }
-  }, [pathname]);
+  // useEffect(() => {
+  //   if (prevPathname.current !== pathname) {
+  //     prevPathname.current = pathname;
+  //     window.location.reload();
+  //   }
+  // }, [pathname]);
 
   return null;
+};
+
+const config = {
+  signInRedirectURL: "http://localhost:3001/home",
+  signOutRedirectURL: "http://localhost:3001/",
+  clientID: "XQ4cDPSPgVYOcd0HFSBIK332CSMa",
+  baseUrl: "https://143.198.88.114:9443/t/securepass.sltdigitallab.lk",
+  scope: [ "openid", "profile", "roles" ],
+  orgHandle: "securepass.sltdigitallab.lk"
 };
 
 function App() {
   return (
     <ThemeProvider>
       <Router>
-        <UserContextProvider>
+      <AuthProvider config={config}>
           
           <Toaster position="top-center" toastOptions={{ duration: 2000 }} />
           <Routes>
@@ -291,7 +299,7 @@ function App() {
               }
             />
           </Routes>
-        </UserContextProvider>
+        </AuthProvider>
       </Router>
     </ThemeProvider>
   );

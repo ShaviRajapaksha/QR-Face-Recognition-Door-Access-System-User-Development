@@ -3,11 +3,11 @@ import { FaChevronRight } from 'react-icons/fa';
 import { FiEdit } from 'react-icons/fi';
 import { GoChevronLeft } from "react-icons/go";
 import { Link, useNavigate } from 'react-router-dom';
-import { UserContext } from '../../context/userContext';
+import { useAuth } from '../../context/userContext';
 import avatar from "../assets/avatar.png"; // Default avatar image
 
 const Profile = () => {
-  const { user } = useContext(UserContext);
+  const { user } = useContext(useAuth);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
 

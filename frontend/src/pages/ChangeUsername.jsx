@@ -3,10 +3,10 @@ import React, { useContext, useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { GoChevronLeft } from "react-icons/go";
 import { useNavigate } from "react-router-dom";
-import { UserContext } from '../../context/userContext';
+import { useAuth } from '../../context/userContext';
 
 const ChangeUsername = () => {
-  const { user, setUser } = useContext(UserContext);
+  const { user, setUser } = useContext(useAuth);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const navigate = useNavigate();

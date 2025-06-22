@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 
 const FaceScanner = ({ onSuccess }) => {
-    const { user } = useContext(UserContext);
+    const { user } = useContext(useAuth);
     const [message, setMessage] = useState('');
     const [isIOS, setIsIOS] = useState(false);
     const videoRef = useRef(null);

@@ -2,13 +2,13 @@ import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import { GoChevronLeft } from "react-icons/go";
 import { Link } from "react-router-dom";
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 import NotUsed from "../assets/notused.png";
 import Used from "../assets/used.png";
 import LogCard from "../components/LogCard";
 
 export default function MyLogbook() {
-  const { user } = useContext(UserContext); // Get logged-in user info
+  const { user } = useContext(useAuth); // Get logged-in user info
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState(""); // State for text search

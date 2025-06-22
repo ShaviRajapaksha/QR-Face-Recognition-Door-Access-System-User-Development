@@ -3,14 +3,14 @@ import React, { useContext, useEffect, useState } from "react";
 import { Toaster } from 'react-hot-toast';
 import { GoChevronLeft } from "react-icons/go";
 import { Link } from 'react-router-dom';
-import { UserContext } from "../../context/userContext";
+import { useAuth } from "../../context/userContext";
 import ApprovedPermissionCard from "../components/ApprovedPermissionCard";
 import DeniedPermissionCard from "../components/DeniedPermissionCard";
 import PendingPermissionCard from "../components/PendingPermissionCard";
 import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const MyPermissions = () => {
-  const { user } = useContext(UserContext);
+  const { user } = useContext(useAuth);
   const [permissions, setPermissions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
