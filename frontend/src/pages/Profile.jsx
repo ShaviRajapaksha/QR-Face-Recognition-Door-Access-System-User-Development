@@ -7,7 +7,7 @@ import { useAuth } from '../../context/userContext';
 import avatar from "../assets/avatar.png"; // Default avatar image
 
 const Profile = () => {
-  const { user } = useContext(useAuth);
+  const { user,token,logout } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
 
@@ -17,9 +17,9 @@ const Profile = () => {
     }
   }, [user]);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     localStorage.removeItem('token');
-    navigate('/signin');
+    await logout();
   };
 
   // Function to handle navigation

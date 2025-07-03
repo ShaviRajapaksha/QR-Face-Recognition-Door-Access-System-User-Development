@@ -10,7 +10,7 @@ import PendingPermissionCard from "../components/PendingPermissionCard";
 import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const MyPermissions = () => {
-  const { user } = useContext(useAuth);
+  const { user,token } = useAuth();
   const [permissions, setPermissions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

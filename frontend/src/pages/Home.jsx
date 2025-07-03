@@ -15,7 +15,8 @@ import axios from "axios";
 import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const Home = () => {
-  const { user } = useAuth();
+  const { user,token } = useAuth();
+  localStorage.setItem("token", token); // Store token in localStorage
   const navigate = useNavigate();
   
   const [logs, setLogs] = useState([]);

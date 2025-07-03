@@ -35,7 +35,7 @@ const createPermissionRequest = async (req, res) => {
     res.status(201).json(newRequest);
   } catch (error) {
     console.error('Error creating permission request:', error); // Log the error to the console
-    res.status(500).json({ error: 'Error creating permission request' });
+    res.status(500).json({ error:error.message});
   }
 };
 

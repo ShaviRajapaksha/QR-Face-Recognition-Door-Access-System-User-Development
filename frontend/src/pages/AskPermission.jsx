@@ -7,9 +7,11 @@ import { useAuth } from "../../context/userContext";
 import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const AskPermission = () => {
-  const { user } = useAuth();
+  const { username,token } = useAuth();
+  console.log('User in AskPermission:', token);
+  console.log('User in AskPermission:', username);
   const [data, setData] = useState({
-    name: `${user?.firstName || ''} ${user?.lastName || ''}`.trim(),
+    name: username,
     location: '',
     roomName: '',
     door: '',
@@ -20,11 +22,12 @@ const AskPermission = () => {
   });
   const [doors, setDoors] = useState([]);
   const navigate = useNavigate();
-
+  
   useEffect(() => {
+    const token = localStorage.getItem('token');
     const fetchDoors = async () => {
       try {
-        const token = localStorage.getItem('token');
+        
         const response = await axios.get('/api/door/doors', {
           headers: { Authorization: `Bearer ${token}` },
           withCredentials: true,
@@ -122,7 +125,7 @@ const AskPermission = () => {
         toast.error(response.error);
       } else {
         setData({
-          name: `${user?.firstName || ''} ${user?.lastName || ''}`.trim(),
+          name: `${username?.firstName || ''} ${username?.lastName || ''}`.trim(),
           location: '',
           roomName: '',
           door: '',
