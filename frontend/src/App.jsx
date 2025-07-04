@@ -85,8 +85,8 @@ const ScrollToTop = () => {
 };
 
 const config = {
-  signInRedirectURL: "http://localhost:3001/home",
-  signOutRedirectURL: "http://localhost:3001/",
+  signInRedirectURL: `${BASE_URL}/home`,
+  signOutRedirectURL: `${BASE_URL}/`,
   clientID: "XQ4cDPSPgVYOcd0HFSBIK332CSMa",
   baseUrl: "https://143.198.88.114:9443/t/securepass.sltdigitallab.lk",
   scope: [ "openid", "profile", "roles" ],
