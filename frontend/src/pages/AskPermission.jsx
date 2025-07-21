@@ -8,8 +8,6 @@ import ScrollToTop from "../components-landing/ScrollToTop-Landing";
 
 const AskPermission = () => {
   const { username,token } = useAuth();
-  console.log('User in AskPermission:', token);
-  console.log('User in AskPermission:', username);
   const [data, setData] = useState({
     name: username,
     location: '',
